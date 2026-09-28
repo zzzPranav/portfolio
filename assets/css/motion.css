@@ -371,6 +371,13 @@
 .featured-live.wip i {
   color: var(--accent);
 }
+.featured-media.sproutable-media img {
+  object-position: center top;
+  filter: none;
+}
+.lab-section > .featured-project:last-child {
+  margin-bottom: 0;
+}
 .lab-section .flip-grid {
   display: none;
 }
