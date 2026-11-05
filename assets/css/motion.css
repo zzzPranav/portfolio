@@ -825,14 +825,6 @@
   object-position: 52% 78%;
   filter: none;
 }
-.portrait-frame:hover .portrait-main,
-.portrait-frame:focus-within .portrait-main,
-.portrait-frame.signature-active .portrait-main {
-  filter: grayscale(100%);
-}
-.portrait-signature img {
-  width: 124% !important;
-}
 .lab-section.chapter {
   padding-top: 88px;
   padding-bottom: 88px;

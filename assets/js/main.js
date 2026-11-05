@@ -23,7 +23,6 @@
 
   // Ambient stripes stay; motion.css restores them.
 
-  document.querySelectorAll('.lens-copy .signature').forEach((signature) => signature.remove());
   document.querySelectorAll('.marquee-track').forEach((track) => {
     const items = [...track.children];
     const firstSet = document.createElement('span');
@@ -109,12 +108,6 @@
   const cursorDot = document.querySelector('#cursor-dot');
   const cursorRing = document.querySelector('#cursor-ring');
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  document.querySelectorAll('.portrait-frame').forEach((frame) => {
-    frame.addEventListener('mouseenter', () => frame.classList.add('signature-active'));
-    frame.addEventListener('mouseleave', () => frame.classList.remove('signature-active'));
-    frame.addEventListener('focusin', () => frame.classList.add('signature-active'));
-    frame.addEventListener('focusout', () => frame.classList.remove('signature-active'));
-  });
 
   const pointer = { x: window.innerWidth / 2, y: window.innerHeight / 2, tx: window.innerWidth / 2, ty: window.innerHeight / 2 };
   const mouseShift = { x: 0, y: 0, tx: 0, ty: 0 };
