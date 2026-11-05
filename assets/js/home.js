@@ -3,7 +3,24 @@
   'use strict';
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const visibleH2 = (scene) => $$('h2', scene).find((el) => el.offsetParent !== null);
   const body = document.body;
+
+  /* ---------------- analytics (GoatCounter, cookieless) ----------------
+     1. Sign up free at goatcounter.com and pick a site code (e.g. "pranavsrusti").
+     2. Paste it below. Leave empty to keep tracking off. */
+  const GOATCOUNTER_CODE = '';
+  const dnt = navigator.doNotTrack === '1' || window.doNotTrack === '1';
+  if (GOATCOUNTER_CODE && !dnt) {
+    const gc = document.createElement('script');
+    gc.async = true;
+    gc.src = 'https://gc.zgo.at/count.js';
+    gc.dataset.goatcounter = 'https://' + GOATCOUNTER_CODE + '.goatcounter.com/count';
+    document.head.append(gc);
+  }
+  function track(name, title) {
+    try { if (GOATCOUNTER_CODE && !dnt && window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'event/' + name, title: title || name, event: true }); } catch (e) { /* analytics must never break the page */ }
+  }
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const safe = {
@@ -27,12 +44,12 @@
     if (save) safe.set('localStorage', 'ps-lens', lens);
     updateTime();
   }
-  $$('[data-set-lens]').forEach((b) => b.addEventListener('click', () => setLens(b.dataset.setLens)));
+  $$('[data-set-lens]').forEach((b) => b.addEventListener('click', () => { setLens(b.dataset.setLens); track('lens-' + b.dataset.setLens, 'Lens: ' + b.dataset.setLens); }));
 
   /* ---------------- modes ---------------- */
   let mode = 'gate';
   function focusHeading(m) {
-    const target = m === 'gate' ? $('#gate-title') : m === 'roam' ? $('#roam-title') : scenes[idx] && $('h2', scenes[idx]);
+    const target = m === 'gate' ? $('#gate-title') : m === 'roam' ? $('#roam-title') : scenes[idx] && visibleH2(scenes[idx]);
     if (target) target.focus({ preventScroll: true });
   }
   function setMode(next, opts = {}) {
@@ -41,9 +58,9 @@
     body.dataset.mode = next;
     Object.keys(panes).forEach((k) => { panes[k].hidden = k !== next; });
     if (next !== 'roam') window.scrollTo(0, 0);
-    if (next === 'tour') { if (opts.restart !== false) goTo(0, true); document.body.style.overflow = 'hidden'; }
+    if (next === 'tour') { track('tour-start', 'Tour started'); if (opts.restart !== false) goTo(0, true); document.body.style.overflow = 'hidden'; }
     else document.body.style.overflow = '';
-    if (next === 'roam') { observeReveals(); safe.set('sessionStorage', 'ps-mode', 'roam'); }
+    if (next === 'roam') { track('roam-start', 'Free roam started'); observeReveals(); safe.set('sessionStorage', 'ps-mode', 'roam'); }
     else safe.set('sessionStorage', 'ps-mode', next);
     if (opts.push !== false) {
       const hash = next === 'gate' ? location.pathname + location.search : '#' + next;
@@ -88,6 +105,7 @@
     n = Math.max(0, Math.min(scenes.length - 1, n));
     const changed = n !== idx;
     idx = n;
+    if (mode === 'tour') { track('tour-stop-' + (n + 1), 'Tour stop ' + (n + 1)); if (n === scenes.length - 1) track('tour-complete', 'Tour completed'); }
     scenes.forEach((s, i) => {
       s.classList.toggle('is-active', i === n);
       s.classList.toggle('is-past', i < n);
@@ -108,7 +126,7 @@
     next.innerHTML = n === scenes.length - 1 ? 'Free roam <i class="bi bi-arrow-up-right" aria-hidden="true"></i>' : 'Next <i class="bi bi-arrow-right" aria-hidden="true"></i>';
     updateTime();
     countUp(scenes[n]);
-    if (changed && !silent) { const h = $('h2', scenes[n]); if (h) h.focus({ preventScroll: true }); }
+    if (changed && !silent) { const h = visibleH2(scenes[n]); if (h) h.focus({ preventScroll: true }); }
   }
   prev.addEventListener('click', () => goTo(idx - 1));
   next.addEventListener('click', () => { if (idx === scenes.length - 1) setMode('roam'); else goTo(idx + 1); });
@@ -149,7 +167,49 @@
   const marquee = $('#marquee');
   if (marquee) marquee.innerHTML += marquee.innerHTML;
 
-  if (window.GLightbox) window.GLightbox({ selector: '.glightbox' });
+  if (window.GLightbox) window.GLightbox({ selector: '.glightbox', touchNavigation: true, loop: true });
+
+  /* ---------------- outside-work carousel ---------------- */
+  const carousel = $('#carousel'), cTrack = $('#carousel-track'), cToggle = $('#carousel-toggle');
+  if (carousel && cTrack) {
+    const originals = $$('a', cTrack);
+    if (!reduced) {
+      originals.forEach((a, i) => {
+        const clone = a.cloneNode(true);
+        clone.classList.remove('glightbox');
+        clone.removeAttribute('data-gallery');
+        clone.setAttribute('href', '#');
+        clone.setAttribute('aria-hidden', 'true');
+        clone.setAttribute('tabindex', '-1');
+        $('img', clone).alt = '';
+        clone.addEventListener('click', (e) => { e.preventDefault(); originals[i].click(); });
+        cTrack.append(clone);
+      });
+    }
+    const SPEED = 55; // px per second
+    const sizeCarousel = () => cTrack.style.setProperty('--dur', Math.max(30, cTrack.scrollWidth / 2 / SPEED) + 's');
+    sizeCarousel();
+    window.addEventListener('resize', sizeCarousel);
+    window.addEventListener('load', sizeCarousel);
+    if (cToggle) cToggle.addEventListener('click', () => {
+      const paused = carousel.classList.toggle('paused');
+      cToggle.setAttribute('aria-pressed', String(paused));
+      $('span', cToggle).textContent = paused ? 'Play' : 'Pause';
+      $('i', cToggle).className = paused ? 'bi bi-play-fill' : 'bi bi-pause-fill';
+    });
+  }
+
+  /* ---------------- outbound click tracking ---------------- */
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    const href = a.getAttribute('href') || '';
+    if (a.hasAttribute('data-resume')) track('resume-' + body.dataset.lens, 'Resume download: ' + body.dataset.lens);
+    else if (href.startsWith('mailto:')) track('contact-email', 'Email click');
+    else if (href.includes('linkedin.com')) track('contact-linkedin', 'LinkedIn click');
+    else if (href.includes('cribcheck.html')) track('project-cribcheck', 'Project: CribCheck');
+    else if (href.includes('course.html')) track('project-nutritrack', 'Project: NutriTrack');
+  });
 
   /* ---------------- routing ---------------- */
   function route(initial) {
