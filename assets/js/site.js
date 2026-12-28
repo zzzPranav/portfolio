@@ -52,6 +52,9 @@
   arrange();
   if (location.hash && $(location.hash)) $(location.hash).scrollIntoView();
 
+  const slot = $('.season-slot');
+  if (slot) slot.innerHTML = $('#tpl-season').innerHTML;
+
   /* ---- the 60-second tour ---- */
   const phone = (src, alt) => `<img class="phone" src="${src}" width="600" height="1340" alt="${alt}">`;
   const face = '<img src="assets/img/folio/portrait.webp" width="650" height="812" alt="Pranav Srusti">';
@@ -121,5 +124,34 @@
     const dx = e.changedTouches[0].clientX - x0;
     if (Math.abs(dx) > 60) show(at + (dx < 0 ? 1 : -1));
   }, { passive: true });
+
+  /* ---- 17 seconds to 4 ----
+     Two stand-in tablets fill up in real time: one in 17 seconds, one in 4. */
+  const go = $('#race-go');
+  if (go) {
+    const N = 12, crops = ['#7fa35b', '#c9a227', '#a8653a', '#5b8f6b', '#d9b65a'];
+    const lanes = $$('.lane').map((el) => {
+      const rows = $('.rows', el);
+      rows.innerHTML = Array.from({ length: N }, (_, i) => `<i style="--c:${crops[(i * 3) % 5]}"><span></span></i>`).join('');
+      return { secs: +el.dataset.secs, out: $('output', el), rows: $$('i', rows) };
+    });
+    let run = 0;
+    go.addEventListener('click', () => {
+      const id = ++run, t0 = performance.now();
+      go.textContent = 'Start again';
+      (function tick(now) {
+        if (id !== run) return;
+        const t = (now - t0) / 1000;
+        lanes.forEach((l) => {
+          const part = Math.min(1, t / l.secs);
+          l.out.textContent = Math.max(0, Math.min(t, l.secs)).toFixed(1) + ' s';
+          /* nothing shows for the first stretch, the way a slow page really feels */
+          const shown = Math.floor(Math.max(0, (part - .55) / .45) * N);
+          l.rows.forEach((r, i) => r.classList.toggle('off', i >= shown));
+        });
+        if (t < 17) requestAnimationFrame(tick);
+      }(t0));
+    });
+  }
 
 }());

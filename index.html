@@ -34,6 +34,7 @@
   <div class="wrap top-in">
     <a class="name" href="#main">Pranav Srusti</a>
     <nav class="links" aria-label="Sections">
+      <a href="#work">Work</a>
       <a href="#projects">Projects</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -95,7 +96,7 @@
       <div>
         <h2 id="nt-h">NutriTrack</h2>
         <p class="big">People who track every meal still learn about a deficiency at their next blood test. NutriTrack warns them in about two weeks, and shows the cause in their own meals.</p>
-        <p class="note">My project across two product management courses at Carnegie Mellon, September to December 2026. It's a concept: the market sizes are my estimates, and it has no paying customers.</p>
+        <p class="note">My project across two product management courses at Carnegie Mellon, September to December 2026. It's a concept. The market sizes are my estimates, and it has no paying customers.</p>
         <div class="acts">
           <a class="btn" href="nutritrack.html#try">Try the prototype</a>
           <a class="btn line" href="nutritrack.html">Read the case</a>
@@ -120,6 +121,144 @@
         <tr><th scope="row">When do we stop spending?</th><td>Hold back the last $1.4 million of $11.5 million</td><td>It's released only if launch hits its targets, including 40% of trials turning into paid plans. The model turns its first profit in 2031 and hasn't paid back the money by then.</td></tr>
       </tbody>
     </table>
+  </div>
+</section>
+
+<!-- 17 seconds to 4: leads the engineering side -->
+<section class="speed" id="speed" data-engineering="1" aria-labelledby="sp17-h">
+  <div class="wrap speed-in">
+    <div>
+      <h2 id="sp17-h">17 seconds is a long time to stare at an iPad</h2>
+      <p class="big">That's how long Nutrien's farm planning app took to load on low-memory iPads. I got it down to 4, before users complained.</p>
+      <p class="fixes">Three changes did it. List virtualization means only the rows on screen get drawn. I also fixed how React rendered the page and made the GraphQL calls faster.</p>
+      <button type="button" class="btn js-only" id="race-go">Run both and wait</button>
+    </div>
+    <figure class="race" id="race">
+      <div class="lane" data-secs="17"><p><b>Before</b> <output aria-live="off">17.0 s</output></p><div class="pad"><div class="rows"></div></div></div>
+      <div class="lane" data-secs="4"><p><b>After</b> <output aria-live="off">4.0 s</output></p><div class="pad"><div class="rows"></div></div></div>
+      <figcaption>Runs in real time. The screens are stand-ins, not Nutrien's app.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- Work: stories on the product side, a table of systems on the engineering side -->
+<section class="work" id="work" data-product="2" data-engineering="2" aria-labelledby="work-h">
+  <div class="wrap">
+    <h2 id="work-h">Work</h2>
+
+    <div data-for="product">
+      <div class="job">
+        <header>
+          <h3>Nutrien</h3>
+          <p>World's largest agricultural retailer. Pune, India</p>
+          <p class="when"><b>Software Engineer</b> October 2025 to July 2026</p>
+        </header>
+        <div class="stories">
+          <article class="lead" id="season">
+            <div>
+              <h4>Leaving discounts out to make the season</h4>
+              <p>Growers buy their supplies in one window a year. Miss it and a new tool waits until the next one. Ahead of that window I saw that stacked discounts could misprice orders in our crop planning tool.</p>
+              <p>I got stakeholders to move discounts to a second release. The tool launched before buying season with staff trained on it, and growers and crop consultants planned the season's supplies with it.</p>
+            </div>
+            <div class="season-slot"></div>
+          </article>
+          <article>
+            <h4>Compliance orders in half the time</h4>
+            <p>Crop consultants typed chemical and fertilizer orders straight into the ERP, and mistakes made orders fail. I wrote the PRDs and user stories for a form in Nutrien's new Digital Hub that fetches permits and blocks bad entries. It handles about 70 work orders a week.</p>
+          </article>
+          <article>
+            <h4>Rebuild it, stop patching</h4>
+            <p>Auto-save kept breaking and the plan was to patch it again. I made the case for a rebuild, and we shipped on time. Recurring bugs fell from 7+ a week to 1 or 2.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="job same">
+        <header>
+          <p class="when"><b>Associate Software Engineer</b> June 2023 to October 2025</p>
+        </header>
+        <div class="stories">
+          <article id="lookup">
+            <h4>Two people, both sure, both wrong</h4>
+            <p>During a move to SAP, a product owner and a tester were arguing over branch numbers. Neither was right, because the old and new systems had drifted apart. I led a 4-day hackathon build that put both in one search, and we chose accurate data over a prettier dashboard. It placed 2nd of 17 and went live for a 150-person group.</p>
+          </article>
+          <article>
+            <h4>Search rebuilt in 2 days, planned for 10</h4>
+            <p>With PM and UX, I used AI coding agents to rebuild an outdated page's categories, search and filters. Afterwards people searched more, and they updated plans they already had where they used to start new ones.</p>
+          </article>
+          <article>
+            <h4>One build for 27 tickets</h4>
+            <p>I found the same logic in 27 planned tickets and got product, design and engineering to build it once.</p>
+          </article>
+          <article>
+            <h4>Fifth person in India</h4>
+            <p>I joined Nutrien's India team fifth, before it grew past 30. I set up the handoffs that let work move between Pune and the U.S. around the clock, and taught new hires how farms work.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="job">
+        <header>
+          <h3>John Deere</h3>
+          <p>One of the world's largest farm machinery makers. Pune, India</p>
+          <p class="when"><b>Graduate Engineer</b> July 2022 to June 2023</p>
+          <p class="when"><b>Software Development Intern</b> August 2021 to June 2022</p>
+        </header>
+        <div class="stories three">
+          <article>
+            <h4>About $20K a week saved in peak season</h4>
+            <p>Traffic on our data pipelines peaked on Thursdays and dropped on weekends. I matched the servers to that pattern.</p>
+          </article>
+          <article>
+            <h4>A hackathon report that stayed</h4>
+            <p>I built a report on machine activity and cloud costs, over 500 million data points. It won a prize, and later became a weekly report for the whole department.</p>
+          </article>
+          <article>
+            <h4>Faster KPI reports</h4>
+            <p>As an intern I built the service behind daily KPI reports. It cut reporting time 30% for more than 50 people.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div data-for="engineering">
+      <div class="job">
+        <header>
+          <h3>Nutrien</h3>
+          <p>World's largest agricultural retailer. Pune, India</p>
+          <p class="when"><b>Software Engineer</b> October 2025 to July 2026</p>
+          <p class="when"><b>Associate Software Engineer</b> June 2023 to October 2025</p>
+        </header>
+        <table class="sys">
+          <thead><tr><th scope="col">What I worked on</th><th scope="col">Built with</th><th scope="col">What changed</th></tr></thead>
+          <tbody>
+            <tr id="rebuild"><th scope="row">Auto-save, rebuilt<span>The plan was to patch it again. I made the case for a rewrite and shipped it on time.</span></th><td>React</td><td>Recurring bugs fell from 7+ a week to 1 or 2</td></tr>
+            <tr><th scope="row">Test coverage<span>For the team's package. I also set the testing standard for its pull requests.</span></th><td>React, TypeScript</td><td>47% to 78%</td></tr>
+            <tr><th scope="row">Test tools for QA<span>One tests unreleased features with no code change. One is a GraphQL setup with the schema already loaded.</span></th><td>GraphQL, feature flags</td><td>Other teams use both</td></tr>
+            <tr><th scope="row">Data lookup<span>One search across the old ERP and SAP. I led the 4-day hackathon build.</span></th><td>Next.js</td><td>2nd of 17 teams, then live for a 150-person group</td></tr>
+            <tr><th scope="row">Search and filters<span>With PM and UX. I also wrote reusable agent instructions that the team took up.</span></th><td>Kiro AI agents</td><td>2 days against a 10-day plan</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="job">
+        <header>
+          <h3>John Deere</h3>
+          <p>One of the world's largest farm machinery makers. Pune, India</p>
+          <p class="when"><b>Graduate Engineer</b> July 2022 to June 2023</p>
+          <p class="when"><b>Software Development Intern</b> August 2021 to June 2022</p>
+        </header>
+        <table class="sys">
+          <thead><tr><th scope="col">What I worked on</th><th scope="col">Built with</th><th scope="col">What changed</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Data pipelines<span>With custom integrity checks.</span></th><td>PySpark, Hadoop</td><td>150M+ records a day</td></tr>
+            <tr><th scope="row">Autoscaling<span>Load peaked on Thursdays and dropped on weekends, so I scripted the servers to match.</span></th><td>AWS EC2</td><td>About $20K a week saved in peak season</td></tr>
+            <tr><th scope="row">KPI reporting<span>An event-driven service, built as an intern. 50K+ metrics a day.</span></th><td>Java, Spring Boot, SQS, SNS, Lambda</td><td>Reporting time down 30% for 50+ people</td></tr>
+          </tbody>
+        </table>
+        <p class="plus">I also built Java and Spring Boot microservices and REST APIs behind an internal dashboard, and wrote the scripts that validated data moved from AWS S3 to a Databricks lakehouse.</p>
+      </div>
+    </div>
   </div>
 </section>
 
