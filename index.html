@@ -1,568 +1,144 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-side="product">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pranav Srusti | Product &amp; Engineering</title>
-  <meta name="description" content="Pranav Srusti: technical product engineer and software engineer with 4 years across agtech, now in Carnegie Mellon's MISM program. Take the 5-minute tour or explore freely.">
+  <title>Pranav Srusti | Product and software engineering</title>
+  <meta name="description" content="Pranav Srusti, a software engineer moving into product management. Four years at Nutrien and John Deere, now at Carnegie Mellon. Looking for a Summer 2027 internship.">
   <link rel="canonical" href="https://pranavsrusti.vercel.app/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Pranav Srusti">
   <meta property="og:url" content="https://pranavsrusti.vercel.app/">
-  <meta property="og:title" content="Pranav Srusti | Product &amp; Engineering">
-  <meta property="og:description" content="Four years shipping product and software at Nutrien and John Deere. CMU MISM. Take the 5-minute tour or explore freely.">
+  <meta property="og:title" content="Pranav Srusti | Product and software engineering">
+  <meta property="og:description" content="Four years of farm software at Nutrien and John Deere, now a master's student at Carnegie Mellon. Looking for a Summer 2027 internship.">
   <meta property="og:image" content="https://pranavsrusti.vercel.app/assets/img/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Pranav Srusti, technical product engineer and software engineer. Carnegie Mellon MISM.">
+  <meta property="og:image:alt" content="Pranav Srusti, software engineer moving into product management">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Pranav Srusti | Product &amp; Engineering">
-  <meta name="twitter:description" content="Four years shipping product and software at Nutrien and John Deere. CMU MISM.">
-  <meta name="twitter:image" content="https://pranavsrusti.vercel.app/assets/img/og-card.png">
+  <meta name="theme-color" content="#f4efe5">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-  <link href="assets/css/home.css" rel="stylesheet">
-  <script>document.documentElement.classList.add('js')</script>
-  <noscript><style>#roam{display:block!important}#gate,#tour{display:none!important}.reveal{opacity:1!important;transform:none!important}</style></noscript>
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script>
+    /* Pick the side before the first paint, so nothing flickers. /?engineering opens the engineering side. */
+    document.documentElement.classList.add('js');
+    if (new URLSearchParams(location.search).has('engineering')) document.documentElement.dataset.side = 'engineering';
+  </script>
 </head>
-<body data-lens="product" data-mode="gate">
-  <a class="skip-link" href="#main-content">Skip to content</a>
+<body>
+<a class="skip" href="#main">Skip to content</a>
 
-  <!-- =====================  MODE 1: GATE  ===================== -->
-  <section class="gate" id="gate" aria-labelledby="gate-title">
-    <div class="gate-top">
-      <span class="mark" aria-label="Pranav Srusti">PS<i>.</i></span>
-      <span class="mono">Pittsburgh, PA / Portfolio 2026</span>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="name" href="#main">Pranav Srusti</a>
+    <nav class="links" aria-label="Sections">
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="top-cv" data-cv href="assets/resume/Pranav_Srusti_Resume.pdf">Resume</a>
+    <div class="switch" role="group" aria-label="I'm hiring for">
+      <span class="switch-label" aria-hidden="true">I'm hiring for</span>
+      <button type="button" class="tab" data-set="product" aria-pressed="true">Product</button>
+      <button type="button" class="tab" data-set="engineering" aria-pressed="false">Engineering</button>
     </div>
-    <div class="gate-main">
-      <div>
-        <p class="eyebrow">Product + engineering</p>
-        <h1 id="gate-title" tabindex="-1">Hi, I’m <em>Pranav.</em></h1>
-        <p class="gate-lede">Four years building in agtech at Nutrien and John Deere, now at Carnegie Mellon. I work as a technical product engineer or a software engineer, depending on what the team needs. Choose how you’d like to meet my work.</p>
-        <ul class="gate-proof" aria-label="Selected results">
-          <li class="first" data-l="product"><b>76%</b> faster loads</li><li data-l="product"><b>~$320M</b> calculator scoped</li><li data-l="product"><b>50%</b> less NOI processing</li>
-          <li class="first" data-l="eng"><b>76%</b> faster loads</li><li data-l="eng"><b>47→78%</b> test coverage</li><li data-l="eng"><b>150M+</b> records a day</li>
-        </ul>
-        <div class="gate-lens">
-          <span>I’m hiring for</span>
-          <div class="lens" role="group" aria-label="Choose a lens">
-            <button type="button" data-set-lens="product" aria-pressed="true"><span>Product</span></button>
-            <button type="button" data-set-lens="eng" aria-pressed="false"><span>Engineering</span></button>
-          </div>
-        </div>
-        <div class="paths">
-          <button type="button" class="path tour-card" data-go="tour">
-            <p class="eyebrow">≈ 5 minutes</p>
-            <h2>The guided tour</h2>
-            <p>Eight short stops: impact, roles, projects, education. It ends with a way to reach me.</p>
-            <span class="go">Start the tour <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
-          </button>
-          <button type="button" class="path roam-card" data-go="roam">
-            <p class="eyebrow">No time limit</p>
-            <h2>Free roam</h2>
-            <p>All roles, projects and details, in any order.</p>
-            <span class="go">Explore on my own <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
-          </button>
-        </div>
-      </div>
-      <div class="gate-portrait">
-        <div class="arch"><img src="assets/img/pranav-portrait.jpg" alt="Portrait of Pranav Srusti smiling in front of a Manhattan street" width="650" height="812"></div>
-        <div class="sticker" aria-hidden="true">
-          <svg viewBox="0 0 100 100"><defs><path id="ring" d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0"/></defs><text><textPath href="#ring" textLength="226" lengthAdjust="spacing">Open to roles • Product • Engineering •</textPath></text></svg>
-          <b>PS</b>
-        </div>
-      </div>
-    </div>
-    <div class="gate-foot"><span>Short on time? Take the tour.</span><span>Open to: summer 2027 internship · full-time from Jan 2028</span></div>
-  </section>
-
-  <!-- =====================  MODE 2: 5-MINUTE TOUR  ===================== -->
-  <section class="tour" id="tour" hidden aria-label="Five minute guided tour" >
-    <div class="tour-top">
-      <div class="tour-seg" id="tour-seg" role="group" aria-label="Tour progress"></div>
-      <div class="tour-meta">
-        <div class="left">
-          <button type="button" class="mark" data-go="gate" aria-label="Back to the start">PS<i>.</i></button>
-          <span class="tour-time" id="tour-time" aria-live="off">≈ 5 min</span>
-        </div>
-        <div class="right">
-          <div class="lens" role="group" aria-label="Choose a lens">
-            <button type="button" data-set-lens="product" aria-pressed="true"><span>Product</span></button>
-            <button type="button" data-set-lens="eng" aria-pressed="false"><span>Engineering</span></button>
-          </div>
-          <button type="button" class="btn alt sm" data-go="roam">Free roam <i class="bi bi-arrow-up-right" aria-hidden="true"></i></button>
-        </div>
-      </div>
-    </div>
-
-    <!-- 1 / hello -->
-    <article class="scene is-active" data-theme="cream" data-secs="25" data-title="Hello">
-      <div class="scene-in s-hello">
-        <div>
-          <p class="eyebrow rise">Stop 1 / Hello</p>
-          <h2 class="rise" tabindex="-1" data-l="product">Technical product <em>engineer.</em></h2>
-          <h2 class="rise" tabindex="-1" data-l="eng">Software <em>engineer.</em></h2>
-          <p class="lede rise" data-l="product">Technical product engineer with four years in enterprise and e-commerce agtech. I turn customer problems into requirements, user stories and shipped features with cross-functional teams, and I use generative AI to move faster.</p>
-          <p class="lede rise" data-l="eng">Software engineer with four years shipping customer-facing features and reliable production systems in React, TypeScript, Java and AWS. Test-driven, self-directed, and happiest owning a change from code review through release.</p>
-          <div class="chips rise"><span>Nutrien</span><span>John Deere</span><span>CMU MISM · Dec 2027</span></div>
-        </div>
-        <div class="arch rise"><img src="assets/img/pranav-portrait.jpg" alt="Portrait of Pranav Srusti" width="650" height="812"></div>
-      </div>
-    </article>
-
-    <!-- 2 / numbers -->
-    <article class="scene" data-theme="ink" data-secs="30" data-title="Impact">
-      <div class="scene-in">
-        <p class="eyebrow rise">Stop 2 / Impact</p>
-        <h2 class="rise" tabindex="-1">Impact, <em>in numbers.</em></h2>
-        <div class="stats" data-l="product">
-          <div class="stat rise"><b><span class="count" data-to="76" data-suffix="%">76%</span></b><p>faster planning loads, 17s down to 4s on low-memory iPads.</p></div>
-          <div class="stat rise"><b><span class="count" data-to="320" data-prefix="~$" data-suffix="M">~$320M</span></b><p>in planned revenue behind a pricing calculator whose scope I negotiated.</p></div>
-          <div class="stat rise"><b><span class="count" data-to="50" data-suffix="%">50%</span></b><p>less NOI processing time after automating a manual compliance process.</p></div>
-          <div class="stat rise"><b>10 → 2</b><p>days for one sprint, using generative AI agents with PM and UX.</p></div>
-        </div>
-        <div class="stats" data-l="eng">
-          <div class="stat rise"><b><span class="count" data-to="76" data-suffix="%">76%</span></b><p>faster planning loads, 17s to 4s, through list virtualization and render fixes.</p></div>
-          <div class="stat rise"><b>47 → 78%</b><p>unit test coverage on the team’s micro-frontend package (47.3% to 77.9%).</p></div>
-          <div class="stat rise"><b><span class="count" data-to="150" data-suffix="M+">150M+</span></b><p>records a day through fault-tolerant pipelines with zero data loss.</p></div>
-          <div class="stat rise"><b>7+ → 1–2</b><p>recurring production bugs per week after a rewrite I led.</p></div>
-        </div>
-      </div>
-    </article>
-
-    <!-- 3 / Nutrien now -->
-    <article class="scene" data-theme="cobalt" data-secs="45" data-title="Nutrien, now">
-      <div class="scene-in">
-        <div class="role-head rise"><div class="logo-chip"><img src="assets/revamp_assets/Nutrien.png" alt="Nutrien"></div><span class="mono">Oct 2025 – Jul 2026 · Pune</span></div>
-        <p class="eyebrow rise">Stop 3 / Latest role</p>
-        <h2 class="rise" tabindex="-1">Technical Product <em>Engineer.</em></h2>
-        <ul class="facts" data-l="product">
-          <li class="rise"><b>AI-assisted delivery</b>Growers couldn’t find info on a legacy page. With PM and UX I rebuilt taxonomy, search and filtering, and used AI agents to ship a 10-day sprint in 2 days.</li>
-          <li class="rise"><b>Requirements</b>A manual compliance process handled ~70 work orders a week. I wrote the PRDs, user stories and acceptance criteria for an automated flow that cut NOI processing time 50%.</li>
-          <li class="rise"><b>Backlog and scope</b>Before seed-buying season I negotiated scope on a pricing calculator backing ~$320M, flagged price-quantity mismatch risks and phased delivery to protect launch.</li>
-          <li class="rise"><b>Ownership</b>Patch-and-fix would have missed the deadline. I made the case for a full rewrite over team pushback: on time, bugs from 7+/week to 1–2.</li>
-        </ul>
-        <ul class="facts" data-l="eng">
-          <li class="rise"><b>Shipped fast</b>Rebuilt a legacy e-commerce page’s taxonomy, search and filtering with product and UX. AI agents turned a 10-day sprint into 2, 80% ahead of schedule.</li>
-          <li class="rise"><b>Rewrite</b>Led a full rewrite of an unstable inline-edit and auto-save feature tangled in React state, despite initial pushback. Recurring bugs dropped from 7+/week to 1–2.</li>
-          <li class="rise"><b>Test coverage</b>Raised the micro-frontend package from 47.3% to 77.9% with React and TypeScript tests, and set the testing standards enforced in code review.</li>
-          <li class="rise"><b>Tooling</b>Built a feature-flag tool and an Apollo Client GraphQL setup so QA could self-serve tests of unreleased features. Other teams adopted it.</li>
-        </ul>
-      </div>
-    </article>
-
-    <!-- 4 / Nutrien earlier -->
-    <article class="scene" data-theme="cream" data-secs="40" data-title="Nutrien, earlier">
-      <div class="scene-in">
-        <div class="role-head rise"><div class="logo-chip"><img src="assets/revamp_assets/Nutrien.png" alt="Nutrien"></div><span class="mono">Jun 2023 – Oct 2025 · Pune</span></div>
-        <p class="eyebrow rise">Stop 4 / Earlier at Nutrien</p>
-        <h2 class="rise" tabindex="-1">Associate Technical Product <em>Engineer.</em></h2>
-        <ul class="facts" data-l="product">
-          <li class="rise"><b>Customer experience</b>Slow planning loads were hurting enterprise retention. I found the bottleneck before customers escalated and cut load time ~76% (17s to 4s).</li>
-          <li class="rise"><b>Agile delivery</b>27+ feature tickets shared duplicated logic. I proposed consolidating them and cut planned effort from 24 to 8 story points with near-zero rework.</li>
-          <li class="rise"><b>Process</b>Replaced manual API testing with an Apollo Client setup that auto-populates the GraphQL schema. Other teams adopted it.</li>
-          <li class="rise"><b>Scaling</b>The team’s 5th member. I built the onboarding framework and led domain sessions as it grew 6x, to 30+.</li>
-        </ul>
-        <ul class="facts" data-l="eng">
-          <li class="rise"><b>Performance</b>List virtualization, React render optimization and GraphQL API improvements cut a planning feature’s load time ~76% (17s to 4s) on low-memory iPads.</li>
-          <li class="rise"><b>Sprint planning</b>Broke 27+ tickets down with product and QA before coding, consolidated duplicated logic, and took 24 story points to 8.</li>
-          <li class="rise"><b>Component library</b>Designed reusable UI modules that shrank the library 40% and sped feature delivery 30% across Planning, Recommendation and Reports.</li>
-          <li class="rise"><b>Onboarding</b>Joined as the 5th member and built the onboarding framework that carried the team to 30+.</li>
-        </ul>
-      </div>
-    </article>
-
-    <!-- 5 / John Deere -->
-    <article class="scene" data-theme="tang" data-secs="40" data-title="John Deere">
-      <div class="scene-in">
-        <div class="role-head rise"><div class="logo-chip"><img src="assets/revamp_assets/John_Deere_idueR-FERQ_1.png" alt="John Deere"></div><span class="mono">Jul 2022 – Jun 2023 · Pune</span></div>
-        <p class="eyebrow rise">Stop 5 / John Deere</p>
-        <h2 class="rise" tabindex="-1">Graduate Engineer <em>Trainee.</em></h2>
-        <ul class="facts" data-l="product">
-          <li class="rise"><b>Data-driven automation</b>Spotted weekly usage trends and right-sized compute, saving ~$20K a week.</li>
-          <li class="rise"><b>Hackathons</b>Led two Global Hackathon tools that automated reporting on 500M+ data points, later productionized department-wide.</li>
-          <li class="rise"><b>Mentoring</b>One of the youngest on the team, and still mentored 8 interns to a 100% full-time conversion rate.</li>
-        </ul>
-        <ul class="facts" data-l="eng">
-          <li class="rise"><b>Pipelines</b>Fault-tolerant PySpark and Hadoop pipelines for 150M+ records a day: zero data loss, 95% fewer downstream errors across 5+ teams.</li>
-          <li class="rise"><b>Cloud cost</b>Spent a harvest-season month studying traffic, then tuned EC2 types and autoscaling to save ~$20K a week at peak.</li>
-          <li class="rise"><b>Monitoring</b>Integrations and monitoring adopted by 10+ teams cut issue resolution time 40%. Hackathon reporting tools on 500M+ points went to production.</li>
-          <li class="rise"><b>Before that</b>A year as a Software Development Intern: Java, Spring Boot and AWS SQS, SNS and Lambda tracking 50K+ daily KPI metrics.</li>
-        </ul>
-      </div>
-    </article>
-
-    <!-- 6 / builds -->
-    <article class="scene" data-theme="ink" data-secs="45" data-title="Projects">
-      <div class="scene-in">
-        <p class="eyebrow rise">Stop 6 / Projects</p>
-        <h2 class="rise" tabindex="-1">Selected <em>projects.</em></h2>
-        <div class="builds">
-          <div class="build rise">
-            <span class="mono">HackCMU 2026 · live</span>
-            <h3>CribCheck</h3>
-            <p data-l="product">Guided phone capture that turns renters’ photos into a shareable, honest evidence report. I owned the product story, the pitch, and what the report will not claim.</p>
-            <p data-l="eng">A phone-first capture flow with a vision model labeling visible defects: 79.7% mAP@50 and 92.1% precision on held-out images, on Gemini and RF-DETR.</p>
-            <a href="cribcheck.html">Case study</a>
-          </div>
-          <div class="build rise">
-            <span class="mono">CMU · PM Essentials</span>
-            <h3>NutriTrack</h3>
-            <p>A micronutrient-gap detection app for ~55M U.S. diet trackers. I sized a 166-day detection gap, wrote 27 user stories and 32 non-functional requirements, and built the phased roadmap.</p>
-            <a href="course.html">Read the brief</a>
-          </div>
-          <div class="build rise">
-            <span class="mono">Internal hackathon · 2nd of 17</span>
-            <h3>Master Data Directory</h3>
-            <p>Led a 4-day team during an SAP ERP migration to replace manual data queries with a Next.js lookup. We chose accuracy over polish, and it went to production for a 150-person organization.</p>
-          </div>
-        </div>
-      </div>
-    </article>
-
-    <!-- 7 / CMU + toolkit -->
-    <article class="scene" data-theme="butter" data-secs="30" data-title="Education and skills">
-      <div class="scene-in">
-        <p class="eyebrow rise">Stop 7 / Education and skills</p>
-        <h2 class="rise" tabindex="-1">Education and <em>skills.</em></h2>
-        <div class="two-col">
-          <div class="rise">
-            <h3>Carnegie Mellon, MISM</h3>
-            <p class="mono" style="margin:4px 0 10px">Aug 2026 – Dec 2027 · 25% merit scholarship</p>
-            <p>Product Management, Design Strategy, Economic Analysis, Intermediate Database Management, Python, Managing Disruptive Technologies.</p>
-            <h3 style="margin-top:22px">VIT Pune, B.Tech</h3>
-            <p>Electronics and Telecommunication, GPA 3.92. Exchange at Hof University, Germany, with a perfect 1.0 in a master’s-level Data Engineering course.</p>
-          </div>
-          <div class="rise">
-            <h3>Skills</h3>
-            <div class="tags" style="margin-top:12px" data-l="product"><span>PRDs</span><span>User stories</span><span>Backlog prioritization</span><span>Roadmaps</span><span>KPIs</span><span>Jira</span><span>Figma</span><span>SQL</span><span>Python</span><span>Generative AI</span><span>Agile / Scrum</span></div>
-            <div class="tags" style="margin-top:12px" data-l="eng"><span>TypeScript</span><span>React</span><span>Java</span><span>Spring Boot</span><span>Node.js</span><span>GraphQL</span><span>AWS</span><span>PySpark</span><span>SQL</span><span>CI/CD</span><span>Feature flags</span><span>Testing</span></div>
-          </div>
-        </div>
-      </div>
-    </article>
-
-    <!-- 8 / close -->
-    <article class="scene" data-theme="cobalt" data-secs="20" data-title="Say hello">
-      <div class="scene-in">
-        <p class="eyebrow rise">Stop 8 / That’s the tour</p>
-        <h2 class="rise" tabindex="-1">Want to <em>talk?</em></h2>
-        <p class="lede rise" data-l="product">I’m looking for product and technical product roles. If you have one, I’d like to hear about it.</p>
-        <p class="lede rise" data-l="eng">I’m looking for software engineering roles. If you have one, I’d like to hear about it.</p>
-        <a class="close-mail rise" href="mailto:pranav.srusti@gmail.com">pranav.srusti@gmail.com</a>
-        <div class="close-actions rise">
-          <a class="btn light" href="https://www.linkedin.com/in/pranavsrusti/" target="_blank" rel="noopener">LinkedIn <i class="bi bi-arrow-up-right" aria-hidden="true"></i><span class="sr-only">(opens in a new tab)</span></a>
-          <a class="btn light" data-resume href="assets/resume/Pranav_Srusti_Resume.pdf" target="_blank" rel="noopener">Resume (PDF) <i class="bi bi-download" aria-hidden="true"></i><span class="sr-only">(opens in a new tab)</span></a>
-          <button type="button" class="btn alt" data-go="roam">Keep exploring <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
-        </div>
-      </div>
-    </article>
-
-    <div class="tour-bar">
-      <button type="button" class="btn alt" id="tour-prev"><i class="bi bi-arrow-left" aria-hidden="true"></i> Back</button>
-      <span class="stop" id="tour-stop" aria-live="polite">Stop 1 of 8</span>
-      <button type="button" class="btn go" id="tour-next">Next <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
-    </div>
-  </section>
-
-  <!-- =====================  MODE 3: FREE ROAM  ===================== -->
-  <div class="roam" id="roam" hidden>
-    <header class="roam-bar">
-      <div class="roam-bar-inner">
-        <a class="mark" href="#top" aria-label="Pranav Srusti, top of page">PS<i>.</i></a>
-        <nav class="roam-nav" aria-label="Primary">
-          <a href="#experience">Work</a><a href="#lab">Projects</a><a href="#education">Education</a><a href="#toolkit">Toolkit</a><a href="#contact">Contact</a>
-        </nav>
-        <div class="roam-tools">
-          <div class="lens" role="group" aria-label="Choose a lens">
-            <button type="button" data-set-lens="product" aria-pressed="true"><span>Product</span></button>
-            <button type="button" data-set-lens="eng" aria-pressed="false"><span>Engineering</span></button>
-          </div>
-          <button type="button" class="btn alt sm tour-link" data-go="tour"><i class="bi bi-stopwatch" aria-hidden="true"></i> 5-min tour</button>
-          <a class="btn sm" data-resume href="assets/resume/Pranav_Srusti_Resume.pdf" target="_blank" rel="noopener">Resume <i class="bi bi-arrow-up-right" aria-hidden="true"></i><span class="sr-only">(opens in a new tab)</span></a>
-          <button type="button" class="menu-btn" id="menu-open" aria-label="Open navigation" aria-expanded="false" aria-controls="sheet"><i class="bi bi-list" aria-hidden="true"></i></button>
-        </div>
-      </div>
-    </header>
-    <div class="sheet" id="sheet" hidden>
-      <button type="button" class="close" id="menu-close" aria-label="Close navigation"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
-      <a href="#experience">Work</a><a href="#lab">Projects</a><a href="#education">Education</a><a href="#toolkit">Toolkit</a><a href="#contact">Contact</a>
-      <button type="button" class="link" data-go="tour" style="font:800 clamp(2.4rem,11vw,3.6rem)/1.1 var(--display);letter-spacing:-.05em;text-align:left;color:var(--tang)">5-min tour</button>
-      <div class="lens" role="group" aria-label="Choose a lens">
-        <button type="button" data-set-lens="product" aria-pressed="true"><span>Product</span></button>
-        <button type="button" data-set-lens="eng" aria-pressed="false"><span>Engineering</span></button>
-      </div>
-    </div>
-
-    <main id="main-content">
-      <section class="hero" id="top">
-        <div>
-          <p class="eyebrow">Pittsburgh, PA · CMU MISM ’27</p>
-          <h1 tabindex="-1" id="roam-title">Pranav <em>Srusti.</em></h1>
-          <p class="lede" data-l="product">Technical product engineer. I turn customer problems into requirements, user stories and shipped features with cross-functional teams, with four years in enterprise and e-commerce agtech behind it.</p>
-          <p class="lede" data-l="eng">Software engineer. Four years shipping customer-facing features and reliable production systems in React, TypeScript, Java and AWS, test-driven and self-directed.</p>
-          <div class="hero-actions">
-            <a class="btn hot" href="#experience">See the work <i class="bi bi-arrow-down-right" aria-hidden="true"></i></a>
-            <a class="btn" data-resume href="assets/resume/Pranav_Srusti_Resume.pdf" target="_blank" rel="noopener">Resume <i class="bi bi-download" aria-hidden="true"></i><span class="sr-only">(opens in a new tab)</span></a>
-            <button type="button" class="btn alt" data-go="tour"><i class="bi bi-stopwatch" aria-hidden="true"></i> Take the 5-minute tour</button>
-          </div>
-          <div class="hero-note"><span>Nutrien</span><span>John Deere</span><span>HackCMU 2026</span></div>
-        </div>
-        <div class="arch"><img src="assets/img/pranav-portrait.jpg" alt="Portrait of Pranav Srusti smiling in front of a Manhattan street" width="650" height="812"></div>
-      </section>
-
-      <section class="recruiter" id="hiring" aria-labelledby="hiring-title">
-        <h2 id="hiring-title" class="recruiter-title">Hiring? <em>Read this first.</em></h2>
-        <dl class="recruiter-grid">
-          <div><dt>Looking for</dt><dd data-l="product">Product and technical product roles</dd><dd data-l="eng">Software engineering roles</dd></div>
-          <div><dt>Availability</dt><dd>Summer 2027 internship<br>Full-time from Jan 2028</dd></div>
-          <div><dt>Based in</dt><dd>Pittsburgh, PA<br>Carnegie Mellon MISM, Dec 2027</dd></div>
-          <div><dt>Experience</dt><dd>4 years at Nutrien and John Deere</dd></div>
-        </dl>
-        <div class="recruiter-actions">
-          <a class="btn hot sm" data-resume href="assets/resume/Pranav_Srusti_Resume.pdf" target="_blank" rel="noopener">Resume for this lens <i class="bi bi-download" aria-hidden="true"></i><span class="sr-only">(opens in a new tab)</span></a>
-          <a class="btn alt sm" href="mailto:pranav.srusti@gmail.com">Email me</a>
-          <a class="btn alt sm" href="https://www.linkedin.com/in/pranavsrusti/" target="_blank" rel="noopener">LinkedIn <i class="bi bi-arrow-up-right" aria-hidden="true"></i><span class="sr-only">(opens in a new tab)</span></a>
-        </div>
-      </section>
-
-      <div class="marquee" aria-hidden="true">
-        <div class="marquee-track" id="marquee"><span>Product discovery</span><span>React + TypeScript</span><span>User stories</span><span>GraphQL</span><span>Generative AI</span><span>AWS</span><span>Roadmaps</span><span>Data pipelines</span></div>
-      </div>
-
-      <section class="proof" aria-label="Selected outcomes">
-        <div data-l="product"><b>76%</b><span>faster planning loads, 17s to 4s</span></div>
-        <div data-l="product"><b>~$320M</b><span>in planned revenue behind a pricing calculator I scoped</span></div>
-        <div data-l="product"><b>50%</b><span>less NOI processing time after automation</span></div>
-        <div data-l="product"><b>10 → 2</b><span>days for a sprint, with AI agents</span></div>
-        <div data-l="eng"><b>76%</b><span>faster planning loads, 17s to 4s</span></div>
-        <div data-l="eng"><b>77.9%</b><span>test coverage, up from 47.3%</span></div>
-        <div data-l="eng"><b>150M+</b><span>records a day, zero data loss</span></div>
-        <div data-l="eng"><b>7+ → 1–2</b><span>production bugs a week after a rewrite</span></div>
-      </section>
-
-      <section class="section" id="experience">
-        <div class="section-head reveal">
-          <div><p class="num"><b>01</b> Work</p><h2>Work <em>experience.</em></h2></div>
-          <p class="aside">Newest first.</p>
-        </div>
-        <div class="roles">
-          <article class="role reveal">
-            <div class="role-meta"><div class="logo-chip"><img src="assets/revamp_assets/Nutrien.png" alt="Nutrien"></div><span class="mono">Oct 2025 – Jul 2026<br>Pune, India</span></div>
-            <div>
-              <h3>Technical Product Engineer</h3>
-              <ul data-l="product">
-                <li><strong>AI-assisted delivery.</strong> Growers struggled to find information on a legacy page. With PM and UX I rebuilt taxonomy, search and filtering and used generative AI agents to ship a 10-day sprint in 2 days.</li>
-                <li><strong>Requirements and user stories.</strong> A manual compliance process handled ~70 work orders a week. I translated the regulations into PRDs, user stories and acceptance criteria for an automated workflow, cutting NOI processing time 50%.</li>
-                <li><strong>Backlog prioritization.</strong> Ahead of seed-buying season, negotiated scope on a pricing calculator backing ~$320M in planned revenue, flagged price-quantity mismatch risks and phased delivery to protect the launch.</li>
-                <li><strong>Ownership.</strong> When patch-and-fix was projected to miss the deadline, I argued for a full rewrite despite pushback. It shipped on time and cut recurring bugs from 7+ a week to 1–2: the team’s most stable version.</li>
-              </ul>
-              <ul data-l="eng">
-                <li>Rebuilt a legacy e-commerce page’s taxonomy, search and filtering so growers can self-serve product information. With product and UX, and AI agents, a 10-day sprint shipped in 2 days, 80% ahead of schedule.</li>
-                <li>Led a full rewrite of an unstable inline-edit and auto-save feature built on tangled React state, despite initial team pushback. Recurring production bugs fell from 7+ a week to 1–2, on schedule.</li>
-                <li>Raised unit test coverage of the team’s micro-frontend package from 47.3% to 77.9% across React and TypeScript modules, and set the testing standards enforced in every code review.</li>
-                <li>Built a feature-flag tool and an Apollo Client GraphQL testing setup so QA could self-serve tests of unreleased features and APIs. It cut script failures and was adopted by other teams.</li>
-              </ul>
-            </div>
-          </article>
-          <article class="role reveal">
-            <div class="role-meta"><div class="logo-chip"><img src="assets/revamp_assets/Nutrien.png" alt="Nutrien"></div><span class="mono">Jun 2023 – Oct 2025<br>Pune, India</span></div>
-            <div>
-              <h3>Associate Technical Product Engineer</h3>
-              <ul data-l="product">
-                <li><strong>Customer experience.</strong> Slow planning-feature loads were hurting enterprise retention. I diagnosed the bottleneck before customers escalated and optimized UI and API calls, cutting load time ~76% (17s to 4s) on low-memory iPads.</li>
-                <li><strong>Agile delivery.</strong> Faced with 27+ feature tickets sharing duplicated base logic, I proposed consolidating them and aligned teams in sprint planning: planned effort fell from 24 to 8 story points with near-zero rework.</li>
-                <li><strong>Process improvement.</strong> Replaced manual API testing with an Apollo Client setup that auto-populates the GraphQL schema, improving test efficiency. Other teams adopted it.</li>
-                <li><strong>Scaling.</strong> Joined as the 5th team member, built an onboarding framework with product documentation, and led domain sessions as the team grew 6x to 30+.</li>
-              </ul>
-              <ul data-l="eng">
-                <li>Cut a planning feature’s load time ~76% (17s to 4s) for enterprise users on low-memory iPads through list virtualization, React render optimizations and GraphQL API improvements.</li>
-                <li>In sprint planning, broke down 27+ feature tickets with product and QA before coding began and consolidated duplicated logic: 24 story points down to 8, near-zero rework.</li>
-                <li>Designed reusable UI component modules that consolidated the component library by 40% and sped up feature delivery 30%, reducing technical debt across Planning, Recommendation and Reports.</li>
-                <li>Built the onboarding framework that took the team from 5 to 30+ members and sped up new-hire productivity.</li>
-              </ul>
-            </div>
-          </article>
-          <article class="role reveal">
-            <div class="role-meta"><div class="logo-chip"><img src="assets/revamp_assets/John_Deere_idueR-FERQ_1.png" alt="John Deere"></div><span class="mono">Jul 2022 – Jun 2023<br>Pune, India</span></div>
-            <div>
-              <h3>Graduate Engineer Trainee</h3>
-              <ul data-l="product">
-                <li><strong>Data-driven automation.</strong> Analyzed operational data to spot weekly usage trends and right-size compute, saving ~$20K a week.</li>
-                <li>Led two Global Hackathon tools that automated reporting on 500M+ data points, later productionized department-wide.</li>
-                <li><strong>Mentoring.</strong> As one of the youngest team members, mentored 8 interns to a 100% full-time conversion rate.</li>
-              </ul>
-              <ul data-l="eng">
-                <li>Architected fault-tolerant PySpark and Hadoop pipelines processing 150M+ records daily. Custom integrity checks delivered zero data loss and 95% fewer downstream errors across 5+ dependent teams.</li>
-                <li>Spent a month of harvest season analyzing pipeline traffic for weekly trends, then tuned EC2 instance types and autoscaling to match, saving ~$20K a week in peak-month costs.</li>
-                <li>Built integrations and monitoring adopted across 10+ teams, cutting issue resolution time 40%, and automated weekly reporting on 500M+ data points across two Global Hackathons, later productionized.</li>
-              </ul>
-            </div>
-          </article>
-          <article class="role reveal" data-l="eng">
-            <div class="role-meta"><div class="logo-chip"><img src="assets/revamp_assets/John_Deere_idueR-FERQ_1.png" alt="John Deere"></div><span class="mono">Aug 2021 – Jun 2022<br>Pune, India</span></div>
-            <div>
-              <h3>Software Development Intern</h3>
-              <ul>
-                <li>Built an event-driven service with Java, Spring Boot and AWS SQS, SNS and Lambda that tracked 50K+ daily KPI metrics and cut report generation time 30% for 50+ users.</li>
-                <li>Implemented cross-account, cross-region data ingestion with AWS Lambda, cutting pre-transfer setup effort 50% for 30+ users, and presented it to 150+ members, driving adoption across teams.</li>
-              </ul>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section class="section dark" id="lab">
-        <div class="section-head reveal">
-          <div><p class="num"><b>02</b> Projects</p><h2>Selected <em style="color:var(--tang)">projects.</em></h2></div>
-          <p class="aside">A hackathon product, a product brief, a production tool, and two side projects.</p>
-        </div>
-        <div class="project-grid">
-          <article class="project wide reveal">
-            <div class="p-media"><img src="assets/lab/cribcheck/crack.png" alt="Hairline crack along a door frame, the kind of early housing damage CribCheck records"><span class="p-badge">HackCMU 2026</span></div>
-            <div class="p-body">
-              <span class="mono">CribCheck / team gotplacestobe</span>
-              <h3>Catch housing damage before it becomes a fight.</h3>
-              <p data-l="product">Renters see the stain first. Landlords need a record they can trust. CribCheck guides a phone camera, labels visible defects and produces a shareable report that is evidence, not a diagnosis. My slice: the product story, the pitch, and the honesty boundaries.</p>
-              <p data-l="eng">A phone-first capture flow where a vision model labels visible defects and assembles a shareable report. Built on Gemini and RF-DETR, with a held-out evaluation we could defend.</p>
-              <div class="p-stats"><div><b>79.7%</b><span>mAP@50 on held-out defects</span></div><div><b>92.1%</b><span>precision, fewer false alarms</span></div><div><b>Live</b><span>working report, end to end</span></div></div>
-              <div class="p-links"><a class="btn sm" href="cribcheck.html">Case study</a><a class="btn alt sm" href="https://github.com/Grbmax/gotplacestobe" target="_blank" rel="noopener">GitHub <i class="bi bi-arrow-up-right" aria-hidden="true"></i><span class="sr-only">(opens in a new tab)</span></a></div>
-            </div>
-          </article>
-          <article class="project type-card reveal">
-            <div class="p-media"><div class="big-q">166<br>days</div><span class="p-badge">CMU · in progress</span></div>
-            <div class="p-body">
-              <span class="mono">NutriTrack / Product Management Essentials</span>
-              <h3>Catch a nutrient gap in 14 days, not 180.</h3>
-              <p>A Jobs-to-be-Done framing for ~55M U.S. diet trackers, sized to a 166-day detection gap that leaves ~11.5M adults at risk of an unnoticed deficiency. 27 user stories, 32 non-functional requirements, 6 integrations and a phased roadmap.</p>
-              <div class="p-links"><a class="btn light sm" href="course.html">Read the brief</a><a class="btn alt sm" href="assets/lab/course/product-idea-workbook.docx">Workbook</a></div>
-            </div>
-          </article>
-          <article class="project reveal">
-            <div class="p-media" style="background:var(--tang);display:grid;place-items:center;padding:30px"><div class="big-q" style="font:800 clamp(3rem,7vw,5.4rem)/.9 var(--display);letter-spacing:-.06em;text-align:center">2nd<br>of 17</div><span class="p-badge">Internal hackathon</span></div>
-            <div class="p-body">
-              <span class="mono">Master Data Directory</span>
-              <h3>A lookup that replaced a manual query.</h3>
-              <p>During an SAP ERP migration, product, UX and QA were querying master data by hand. I led a 4-day team to replace that with a Next.js lookup, chose accuracy over UI polish, and it went to production for the 150-person digital organization.</p>
-              <div class="tags"><span>Next.js</span><span>SAP ERP</span><span>Team lead</span></div>
-            </div>
-          </article>
-          <article class="project reveal">
-            <div class="p-media"><img src="assets/lab/sproutable/home.jpg" alt="Sproutable home page listing Pittsburgh community gardens, upcoming events, and English and Spanish language controls"><span class="p-badge">Prototype</span></div>
-            <div class="p-body">
-              <span class="mono">Sproutable / GardenHub brief</span>
-              <h3>A garden people can find, join and return to.</h3>
-              <p>Managers publish a home page, run events, approve members and export a grant report. Neighbors RSVP, chat and keep a bed journal. English and Spanish. Payments and a native app are deliberately out of scope.</p>
-              <div class="tags"><span>Next.js</span><span>next-intl</span><span>PDF + CSV export</span></div>
-              <div class="p-links"><a class="btn sm" href="https://github.com/zzzPranav/sproutable" target="_blank" rel="noopener">GitHub <i class="bi bi-arrow-up-right" aria-hidden="true"></i><span class="sr-only">(opens in a new tab)</span></a></div>
-            </div>
-          </article>
-          <article class="project reveal">
-            <div class="p-media sheet-img"><img src="assets/lab/take-two/memo.jpg" alt="Take-Two economics memo titled The eighty-dollar copy, and the ten-year platform"><span class="p-badge">Coursework</span></div>
-            <div class="p-body">
-              <span class="mono">Economic Analysis / Take-Two Interactive</span>
-              <h3>Price the copy, or price the platform?</h3>
-              <p>A research memo and 9-minute deck on GTA VI’s $79.99 sticker, with GTA V as the pattern. Filings stay separate from scenarios, and the memo’s lab lets you move the elasticity and cost assumptions yourself.</p>
-              <div class="p-links"><a class="btn sm" href="https://zzzpranav.github.io/take-two-economics/" target="_blank" rel="noopener">Read the memo <i class="bi bi-arrow-up-right" aria-hidden="true"></i><span class="sr-only">(opens in a new tab)</span></a><a class="btn alt sm" href="https://zzzpranav.github.io/take-two-economics/present/" target="_blank" rel="noopener">Deck<span class="sr-only"> (opens in a new tab)</span></a></div>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section class="section" id="education">
-        <div class="section-head reveal">
-          <div><p class="num"><b>03</b> Education</p><h2><em>Education.</em></h2></div>
-          <p class="aside">Business, product and technical coursework.</p>
-        </div>
-        <div class="edu">
-          <article class="edu-card reveal">
-            <div class="logo-chip dark"><img src="assets/revamp_assets/CMU.png" alt="Carnegie Mellon University"></div>
-            <span class="mono">Aug 2026 – Dec 2027 · Pittsburgh</span>
-            <h3>Carnegie Mellon University</h3>
-            <p>Master of Information Systems Management (MISM)</p>
-            <p class="note">25% merit scholarship</p>
-            <div class="tags"><span>Product Management</span><span>Design Strategy</span><span>Economic Analysis</span><span>Intermediate Database Management</span><span>Python</span><span>Managing Disruptive Technologies</span></div>
-          </article>
-          <article class="edu-card reveal">
-            <div class="logo-chip"><img src="assets/revamp_assets/VIT logo (1).png" alt="Vishwakarma Institute of Technology"></div>
-            <span class="mono">Aug 2018 – Jun 2022 · Pune</span>
-            <h3>Vishwakarma Institute of Technology</h3>
-            <p>B.Tech, Electronics and Telecommunication. GPA 3.92.</p>
-            <p>Exchange semester at Hof University of Applied Sciences, Germany (Computer Science).</p>
-            <p class="note">Perfect 1.0 in master’s-level Data Engineering and Analysis</p>
-            <p data-l="eng">Publication: IEEE, <em>Developing Complex Full Stack Java-Based Spring Cloud Applications</em> (ISBN 978-93-87793-46-0).</p>
-          </article>
-        </div>
-      </section>
-
-      <section class="section cobalt" id="toolkit">
-        <div class="section-head reveal">
-          <div><p class="num"><b>04</b> Toolkit</p><h2>Skills and <em>tools.</em></h2></div>
-          <p class="aside">Listed on my resume. The projects above show them in use.</p>
-        </div>
-        <div class="skills reveal" data-l="product">
-          <div class="skill-block"><h3>Product management</h3><div class="tags"><span>Requirements gathering</span><span>User stories</span><span>Acceptance criteria</span><span>PRDs</span><span>Backlog prioritization</span><span>Roadmaps</span><span>KPIs</span></div></div>
-          <div class="skill-block"><h3>Technical and AI</h3><div class="tags"><span>Python</span><span>SQL</span><span>TypeScript</span><span>React</span><span>GraphQL</span><span>REST APIs</span><span>AWS</span><span>Databricks</span><span>SDLC</span><span>CI/CD</span><span>Generative AI</span><span>LLMs</span></div></div>
-          <div class="skill-block"><h3>Tools and methods</h3><div class="tags"><span>Jira</span><span>Confluence</span><span>Excel</span><span>Figma</span><span>Datadog</span><span>SharePoint</span><span>PowerPoint</span><span>Agile / Scrum</span></div></div>
-          <div class="skill-block"><h3>Certifications</h3><div class="tags"><span>Agile Scrum Master (ASM)</span><span>Scrum Foundation (SFPC)</span><span>Design Thinking</span><span>Six Sigma White Belt</span></div></div>
-        </div>
-        <div class="skills reveal" data-l="eng">
-          <div class="skill-block"><h3>Languages</h3><div class="tags"><span>Java</span><span>TypeScript</span><span>JavaScript</span><span>Python</span><span>SQL</span></div></div>
-          <div class="skill-block"><h3>Frameworks and APIs</h3><div class="tags"><span>Spring Boot</span><span>React</span><span>Node.js</span><span>GraphQL (Apollo Client)</span><span>REST APIs</span></div></div>
-          <div class="skill-block"><h3>Testing and delivery</h3><div class="tags"><span>Unit and automated testing</span><span>Code reviews</span><span>CI/CD</span><span>Git</span><span>Feature flags</span><span>Agile / Scrum</span><span>Datadog</span></div></div>
-          <div class="skill-block"><h3>Data and cloud</h3><div class="tags"><span>AWS (Lambda, SQS, SNS)</span><span>PySpark</span><span>Hadoop</span><span>Databricks</span><span>Oracle</span><span>MongoDB</span><span>Auth0</span></div></div>
-        </div>
-      </section>
-
-      <section class="section dark" id="lens">
-        <div class="life reveal">
-          <h2>Outside <em>work.</em></h2>
-          <p>Photography, travel, football, food and personal finance. A few photos from the last couple of years.</p>
-        </div>
-        <div class="carousel reveal" id="carousel" role="region" aria-roledescription="carousel" aria-label="Photos from outside work">
-          <div class="carousel-track" id="carousel-track">
-            <a class="glightbox" href="assets/img/collage/large/20240629_112345_812.jpg" data-gallery="field" style="aspect-ratio:2882/3842"><img src="assets/img/collage/thumbs/20240629_112345_812.jpg" width="2882" height="3842" alt="Photo 1 of 13" decoding="async"></a>
-            <a class="glightbox" href="assets/img/collage/large/IMG_20231112_095215.jpg" data-gallery="field" style="aspect-ratio:3456/4608"><img src="assets/img/collage/thumbs/IMG_20231112_095215.jpg" width="3456" height="4608" alt="Photo 2 of 13" decoding="async"></a>
-            <a class="glightbox" href="assets/img/collage/large/IMG_20240610_092608.jpg" data-gallery="field" style="aspect-ratio:3072/4096"><img src="assets/img/collage/thumbs/IMG_20240610_092608.jpg" width="3072" height="4096" alt="Photo 3 of 13" decoding="async"></a>
-            <a class="glightbox" href="assets/img/collage/large/IMG_20240612_164245.jpg" data-gallery="field" style="aspect-ratio:4080/3072"><img src="assets/img/collage/thumbs/IMG_20240612_164245.jpg" width="4080" height="3072" alt="Photo 4 of 13" decoding="async"></a>
-            <a class="glightbox" href="assets/img/collage/large/IMG_20240615_122831.jpg" data-gallery="field" style="aspect-ratio:3072/4096"><img src="assets/img/collage/thumbs/IMG_20240615_122831.jpg" width="3072" height="4096" alt="Photo 5 of 13" decoding="async"></a>
-            <a class="glightbox" href="assets/img/collage/large/IMG_20240625_123114.jpg" data-gallery="field" style="aspect-ratio:3072/4096"><img src="assets/img/collage/thumbs/IMG_20240625_123114.jpg" width="3072" height="4096" alt="Photo 6 of 13" decoding="async"></a>
-            <a class="glightbox" href="assets/img/collage/large/IMG_20250822_224013.jpg" data-gallery="field" style="aspect-ratio:3072/4096"><img src="assets/img/collage/thumbs/IMG_20250822_224013.jpg" width="3072" height="4096" alt="Photo 7 of 13" decoding="async"></a>
-            <a class="glightbox" href="assets/img/collage/large/IMG_20251117_123103_1.jpg" data-gallery="field" style="aspect-ratio:3072/4096"><img src="assets/img/collage/thumbs/IMG_20251117_123103_1.jpg" width="3072" height="4096" alt="Photo 8 of 13" decoding="async"></a>
-            <a class="glightbox" href="assets/img/collage/large/IMG_20251126_160745.jpg" data-gallery="field" style="aspect-ratio:3456/4608"><img src="assets/img/collage/thumbs/IMG_20251126_160745.jpg" width="3456" height="4608" alt="Photo 9 of 13" decoding="async"></a>
-            <a class="glightbox" href="assets/img/collage/large/IMG_20251127_162147.jpg" data-gallery="field" style="aspect-ratio:3072/4096"><img src="assets/img/collage/thumbs/IMG_20251127_162147.jpg" width="3072" height="4096" alt="Photo 10 of 13" decoding="async"></a>
-            <a class="glightbox" href="assets/img/collage/large/IMG_20251130_130550.jpg" data-gallery="field" style="aspect-ratio:3072/4080"><img src="assets/img/collage/thumbs/IMG_20251130_130550.jpg" width="3072" height="4080" alt="Photo 11 of 13" decoding="async"></a>
-            <a class="glightbox" href="assets/img/collage/large/IMG_20251228_210239.jpg" data-gallery="field" style="aspect-ratio:3072/4096"><img src="assets/img/collage/thumbs/IMG_20251228_210239.jpg" width="3072" height="4096" alt="Photo 12 of 13" decoding="async"></a>
-            <a class="glightbox" href="assets/img/collage/large/IMG_20251230_185102.jpg" data-gallery="field" style="aspect-ratio:3072/4096"><img src="assets/img/collage/thumbs/IMG_20251230_185102.jpg" width="3072" height="4096" alt="Photo 13 of 13" decoding="async"></a>
-          </div>
-        </div>
-        <div class="carousel-foot reveal">
-          <button type="button" class="btn alt sm" id="carousel-toggle" aria-pressed="false"><i class="bi bi-pause-fill" aria-hidden="true"></i> <span>Pause</span></button>
-          <a class="btn alt sm" href="https://www.instagram.com/virtu0sos/" target="_blank" rel="noopener">More on Instagram <i class="bi bi-arrow-up-right" aria-hidden="true"></i><span class="sr-only">(opens in a new tab)</span></a>
-        </div>
-      </section>
-
-      <section class="section contact" id="contact">
-        <p class="num" style="color:var(--ink)"><b style="color:var(--ink)">05</b> Contact</p>
-        <h2 data-l="product">Hiring for product?<br><em>Get in touch.</em></h2>
-        <h2 data-l="eng">Hiring engineers?<br><em>Get in touch.</em></h2>
-        <p class="contact-note">Based in Pittsburgh, PA, studying at Carnegie Mellon. Email or LinkedIn both work.</p>
-        <a class="mail" href="mailto:pranav.srusti@gmail.com">pranav.srusti@gmail.com</a>
-        <div class="contact-actions">
-          <a class="btn" href="https://www.linkedin.com/in/pranavsrusti/" target="_blank" rel="noopener">LinkedIn <i class="bi bi-arrow-up-right" aria-hidden="true"></i><span class="sr-only">(opens in a new tab)</span></a>
-          <a class="btn alt" data-resume href="assets/resume/Pranav_Srusti_Resume.pdf" target="_blank" rel="noopener">Resume (PDF) <i class="bi bi-download" aria-hidden="true"></i><span class="sr-only">(opens in a new tab)</span></a>
-          <a class="btn alt" href="https://www.instagram.com/virtu0sos/" target="_blank" rel="noopener">Instagram <i class="bi bi-arrow-up-right" aria-hidden="true"></i><span class="sr-only">(opens in a new tab)</span></a>
-        </div>
-      </section>
-    </main>
-    <footer class="foot"><span>© 2026 Pranav Srusti</span><button type="button" data-go="tour" style="text-transform:inherit;letter-spacing:inherit">Take the 5-minute tour</button><a href="#top">Back to top <i class="bi bi-arrow-up" aria-hidden="true"></i></a></footer>
   </div>
+</header>
 
-  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
-  <script src="assets/js/home.js"></script>
+<main id="main">
+<!-- Opening -->
+<section class="hero" aria-labelledby="hello">
+  <div class="wrap hero-in">
+    <div class="hero-text">
+      <h1 id="hello">
+        <span data-for="product">I'm Pranav Srusti, a software engineer moving into product management.</span>
+        <span data-for="engineering">I'm Pranav Srusti, a software engineer who has shipped farm software for four years.</span>
+      </h1>
+      <p class="lede" data-for="product">I spent four years building farm software at Nutrien and John Deere. Then, in a product management course at Carnegie Mellon, I took a nutrition app from customer problem to price, launch plan and five-year P&amp;L. In January I go back to that course as a teaching assistant.</p>
+      <p class="lede" data-for="engineering">At Nutrien I worked in React and TypeScript on farm planning apps. At John Deere I built Java services and PySpark pipelines on AWS. Now I'm doing a master's in information systems at Carnegie Mellon.</p>
+      <div class="acts">
+        <a class="btn" data-cv href="assets/resume/Pranav_Srusti_Resume.pdf">Open resume</a>
+        <a class="btn line" href="mailto:pranav.srusti@gmail.com">Email me</a>
+        <button type="button" class="btn line js-only" data-tour>Take the 60-second tour</button>
+      </div>
+    </div>
+    <img class="hero-photo" src="assets/img/folio/portrait.webp" width="650" height="812" alt="Pranav Srusti on a New York street, smiling, in a black shirt" fetchpriority="high">
+    <dl class="facts">
+      <div>
+        <dt>Looking for</dt>
+        <dd><span data-for="product">Product management internship, Summer 2027</span><span data-for="engineering">Software engineering internship, Summer 2027</span></dd>
+      </div>
+      <div><dt>Available</dt><dd>May 15 to August 20, 2027, anywhere in the US</dd></div>
+      <div><dt>Graduating</dt><dd>December 2027, Carnegie Mellon</dd></div>
+    </dl>
+  </div>
+</section>
+
+<nav class="start" aria-label="Good places to start">
+  <div class="wrap start-in" data-for="product">
+    <a href="#nutritrack"><b>NutriTrack</b> A nutrition app, from customer problem to five-year P&amp;L. You can try the prototype.</a>
+    <a href="#season"><b>Leaving discounts out</b> How a crop planning tool made its once-a-year buying season.</a>
+    <a href="#lookup"><b>Two people, both wrong</b> The argument that turned into a lookup tool for a 150-person group.</a>
+  </div>
+  <div class="wrap start-in" data-for="engineering">
+    <a href="#speed"><b>17 seconds to 4</b> Making a farm planning app usable on low-memory iPads.</a>
+    <a href="#rebuild"><b>Rebuilding auto-save</b> From 7+ recurring bugs a week to 1 or 2.</a>
+    <a href="#cribcheck"><b>CribCheck</b> Finding the county records behind a tenant's photo.</a>
+  </div>
+</nav>
+
+<!-- Contact -->
+<section class="contact" id="contact" aria-labelledby="contact-h">
+  <div class="wrap">
+    <h2 id="contact-h"><span data-for="product">If you're hiring a product intern for Summer 2027, I'd like to talk.</span><span data-for="engineering">If you're hiring a software intern for Summer 2027, I'd like to talk.</span></h2>
+    <a class="mail" href="mailto:pranav.srusti@gmail.com">pranav.srusti@gmail.com</a>
+    <ul class="contact-links">
+      <li><a href="https://www.linkedin.com/in/pranavsrusti/">LinkedIn</a></li>
+      <li><a href="https://github.com/zzzPranav">GitHub</a></li>
+      <li><a data-cv href="assets/resume/Pranav_Srusti_Resume.pdf">Resume</a></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>Pranav Srusti, Pittsburgh</span>
+    <a href="#main">Back to top</a>
+  </div>
+</footer>
+
+<!-- A drawing used by the tour and by the work section. -->
+<template id="tpl-season">
+  <svg class="season" viewBox="0 0 420 300" role="img" aria-label="The crop planning tool lands before the buying season opens. Discounts are lifted out into a second release.">
+    <path d="M20 250H400" stroke="currentColor" stroke-width="3"/>
+    <path d="M290 96V250" stroke="currentColor" stroke-width="3"/>
+    <text x="290" y="274" text-anchor="middle">Buying season opens</text>
+    <text x="290" y="291" text-anchor="middle" class="s">once a year</text>
+    <rect x="40" y="170" width="220" height="78" fill="currentColor"/>
+    <text x="56" y="204" class="inv b">Crop planning tool</text>
+    <text x="56" y="226" class="inv">first release</text>
+    <rect x="40" y="110" width="220" height="56" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="7 6"/>
+    <path d="M150 104C150 60 200 46 232 46" fill="none" stroke="currentColor" stroke-width="2"/>
+    <path d="M224 39l10 7-10 7" fill="none" stroke="currentColor" stroke-width="2"/>
+    <rect x="240" y="18" width="160" height="56" fill="none" stroke="currentColor" stroke-width="3"/>
+    <text x="256" y="42" class="b">Discounts</text>
+    <text x="256" y="62">second release</text>
+  </svg>
+</template>
+
+<!-- The 60-second tour. Cards are filled in by site.js for the side being viewed. -->
+<dialog class="tour" id="tour" aria-label="60-second tour">
+  <div class="tour-bar">
+    <div class="tour-steps" id="tour-steps"></div>
+    <button type="button" class="tour-x" data-tour-close>Close</button>
+  </div>
+  <div class="tour-card" id="tour-card"></div>
+  <div class="tour-nav">
+    <button type="button" class="btn line" data-tour-back>Back</button>
+    <button type="button" class="btn" data-tour-next>Next</button>
+  </div>
+</dialog>
+<script src="assets/js/site.js"></script>
 </body>
 </html>

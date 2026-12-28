@@ -1,0 +1,125 @@
+/* Behaviour for the home page: the Product / Engineering switch, the 60-second tour,
+   and the 17-second race on the engineering side. No libraries. */
+(function () {
+  'use strict';
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const root = document.documentElement;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const side = () => root.dataset.side;
+
+  const RESUME = {
+    product: 'assets/resume/Pranav_Srusti_Resume.pdf',
+    engineering: 'assets/resume/Pranav_Srusti_Resume_Technical.pdf'
+  };
+
+  /* ---- the switch ----
+     Each section carries data-product="n" and data-engineering="n": its place on that side.
+     No number means the section belongs to the other side only. */
+  const main = $('#main');
+  const sections = $$('[data-product], [data-engineering]', main);
+  const after = $('#contact');
+
+  function arrange() {
+    const s = side();
+    sections
+      .filter((el) => el.dataset[s])
+      .sort((a, b) => a.dataset[s] - b.dataset[s])
+      .forEach((el) => main.insertBefore(el, after));
+    sections.forEach((el) => { el.hidden = !el.dataset[s]; });
+    $$('[data-set]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.set === s)));
+    $$('[data-cv]').forEach((a) => { a.href = RESUME[s]; });
+  }
+
+  function setSide(next) {
+    if (next === side()) return;
+    const line = $('.top').offsetHeight + 40;
+    const here = scrollY > innerHeight * .6 && sections.find((el) => {
+      const r = el.getBoundingClientRect();
+      return !el.hidden && r.top <= line && r.bottom > line;
+    });
+    const change = () => {
+      root.dataset.side = next;
+      arrange();
+      root.style.scrollBehavior = 'auto';
+      if (here && !here.hidden) here.scrollIntoView(); else scrollTo(0, 0);
+      root.style.scrollBehavior = '';
+    };
+    if (document.startViewTransition && !calm) document.startViewTransition(change); else change();
+    history.replaceState(null, '', next === 'engineering' ? '?engineering' : location.pathname);
+  }
+  $$('[data-set]').forEach((b) => b.addEventListener('click', () => setSide(b.dataset.set)));
+  arrange();
+  if (location.hash && $(location.hash)) $(location.hash).scrollIntoView();
+
+  /* ---- the 60-second tour ---- */
+  const phone = (src, alt) => `<img class="phone" src="${src}" width="600" height="1340" alt="${alt}">`;
+  const face = '<img src="assets/img/folio/portrait.webp" width="650" height="812" alt="Pranav Srusti">';
+  const lastCard = (what) => ({
+    pic: face,
+    h: "That's the short version.",
+    p: `I'm looking for a ${what} internship for Summer 2027, and I'm free from May 15 to August 20.`,
+    end: true
+  });
+  const TOUR = {
+    product: [
+      { pic: face, h: 'A software engineer moving into product', p: "Four years of farm software at Nutrien and John Deere. Now I'm a master's student at Carnegie Mellon, and a teaching assistant for its product management course from January." },
+      { pic: phone('assets/lab/nutritrack/s13.webp', 'NutriTrack alert: iron has been slipping'), h: 'A product, from problem to P&L', p: "NutriTrack tells people when a nutrient is slipping, and why. I chose who it's for, set the price at $69.99 a year, planned the launch and built the five-year P&L.", to: 'nutritrack', more: 'See the decisions' },
+      { pic: $('#tpl-season') ? $('#tpl-season').innerHTML : '', h: 'Leaving discounts out to make the season', p: 'Growers buy once a year. I got stakeholders to move discounts to a second release, so the crop planning tool launched in time, with staff trained.', to: 'season', more: 'Read what happened' },
+      { pic: '<img src="assets/img/folio/sproutable-village.webp" width="1400" height="984" alt="Sproutable, a community garden app, shown in Spanish">', h: 'Asking before building', p: 'I interviewed three community garden managers, reset our first assumptions, then wrote the spec and built the first prototype in English and Spanish.', to: 'projects', more: 'See the projects' },
+      lastCard('product management')
+    ],
+    engineering: [
+      { pic: face, h: 'Four years of farm software', p: "React and TypeScript at Nutrien. Java, PySpark and AWS at John Deere. Now a master's in information systems at Carnegie Mellon." },
+      { pic: '<div class="t-bars"><p><b>17 s</b><i style="width:100%"></i></p><p><b>4 s</b><i style="width:23.5%"></i></p></div>', h: 'From 17 seconds to 4', p: 'A farm planning app was slow to load on low-memory iPads. I fixed it with list virtualization, React render fixes and faster GraphQL calls.', to: 'speed', more: 'Feel the difference' },
+      { pic: '<div class="t-bugs"><b>7+ bugs a week</b><p><i></i><i></i><i></i><i></i><i></i><i></i><i></i></p><b>1 or 2 a week</b><p><i></i><i></i></p></div>', h: 'Rebuild it, stop patching', p: 'Auto-save kept breaking. I made the case for a rebuild, shipped it on time, and recurring bugs fell from 7+ a week to 1 or 2.', to: 'rebuild', more: 'See the work' },
+      { pic: phone('assets/lab/cribcheck/app-home.webp', 'CribCheck home screen'), h: 'County records in a 24-hour hackathon', p: "CribCheck turns a tenant's photo of damage into a report. I built the lookup that adds records on lead pipes, housing violations and area blood-lead rates.", to: 'cribcheck', more: 'See the code' },
+      lastCard('software engineering')
+    ]
+  };
+
+  const tour = $('#tour'), steps = $('#tour-steps'), card = $('#tour-card');
+  const back = $('[data-tour-back]'), next = $('[data-tour-next]');
+  let at = 0;
+
+  function show(n) {
+    const cards = TOUR[side()];
+    if (n >= cards.length) return tour.close();
+    at = Math.max(0, n);
+    const c = cards[at];
+    card.innerHTML = `<div class="tour-pic">${c.pic}</div><div class="tour-words"><h2 tabindex="-1">${c.h}</h2><p>${c.p}</p>${
+      c.end
+        ? `<div class="acts"><a class="btn" href="${RESUME[side()]}">Open resume</a><a class="btn line" href="mailto:pranav.srusti@gmail.com">Email me</a></div>`
+        : c.to ? `<a class="more" href="#${c.to}">${c.more}</a>` : ''
+    }</div>`;
+    $$('button', steps).forEach((b, i) => { b.classList.toggle('done', i <= at); b.toggleAttribute('aria-current', i === at); });
+    back.disabled = at === 0;
+    next.textContent = c.end ? 'Read the whole page' : 'Next';
+    $('h2', card).focus({ preventScroll: true });
+  }
+  function openTour() {
+    steps.innerHTML = TOUR[side()].map((c, i) => `<button type="button" aria-label="Card ${i + 1} of ${TOUR[side()].length}"></button>`).join('');
+    $$('button', steps).forEach((b, i) => b.addEventListener('click', () => show(i)));
+    tour.showModal();
+    show(0);
+  }
+  $$('[data-tour]').forEach((b) => b.addEventListener('click', openTour));
+  $('[data-tour-close]').addEventListener('click', () => tour.close());
+  back.addEventListener('click', () => show(at - 1));
+  next.addEventListener('click', () => show(at + 1));
+  tour.addEventListener('click', (e) => {
+    if (e.target === tour) tour.close();
+    if (e.target.closest('.more')) tour.close();
+  });
+  tour.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') show(at + 1);
+    if (e.key === 'ArrowLeft') show(at - 1);
+  });
+  let x0 = null;
+  tour.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  tour.addEventListener('touchend', (e) => {
+    const dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 60) show(at + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+
+}());
