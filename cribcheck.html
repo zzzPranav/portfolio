@@ -37,8 +37,39 @@
 </div>
 
 <section>
+  <div class="wrap cols">
+    <div>
+      <h2>What I built</h2>
+      <img class="phone cc-phone" src="assets/lab/cribcheck/app-home.webp" width="600" height="1231" alt="CribCheck's first screen, where every check starts from an address.">
+    </div>
+    <div>
+      <p>A photo shows one wall. The county keeps records on the building around it. My lookup takes an address, finds it in Allegheny County's open data, and adds what it finds to the report.</p>
+      <h3>Matching the address</h3>
+      <p>People type addresses in many ways. The lookup drops endings like ST and AVE, then needs the house number and every other street word to match a county parcel. The parcel number then finds the pipe record.</p>
+      <h3>Saying what it doesn't know</h3>
+      <p>If the county has no year built for a house, the lookup estimates one from its neighbors on the street, and says it's an estimate. If the county's service is down, the report says that too, and the photos still work.</p>
+      <h3>Not every "lead" means lead</h3>
+      <p>A pipe marked NON-LEAD still contains the word. Searching for it would have flagged safe pipes.</p>
+      <table class="t leadt" style="margin:20px 0 24px">
+          <caption>What the pipe record says, and what a tenant reads</caption>
+          <thead><tr><th scope="col">City's side</th><th scope="col">Owner's side</th><th scope="col">In the report</th></tr></thead>
+          <tbody>
+            <tr class="pick"><td>NON-LEAD</td><td>LEAD</td><th scope="row">Lead line flagged</th></tr>
+            <tr><td>NON-LEAD</td><td>NON-LEAD</td><th scope="row">Not flagged</th></tr>
+            <tr><td>UNKNOWN</td><td>NON-LEAD</td><th scope="row">Shown as unknown</th></tr>
+            <tr><td colspan="2">No record</td><th scope="row">Treat as unknown</th></tr>
+          </tbody>
+        </table>
+      <p>Blood-lead rates get the same care. They describe a ZIP code or a census tract, and the report says so, so nobody reads them as a statement about one family.</p>
+      <p>I also worked across the interface, including the change that makes every scan and report start from an address.</p>
+      <p class="go"><a href="https://github.com/Grbmax/gotplacestobe/blob/main/src/lib/pgh.ts">The lookup, pgh.ts</a> <a href="https://github.com/Grbmax/gotplacestobe/blob/main/src/lib/water.ts">The pipe check, water.ts</a></p>
+    </div>
+  </div>
+</section>
+
+<section>
   <div class="wrap">
-    <h2 style="margin-bottom:30px">What it does</h2>
+    <h2 style="margin-bottom:30px">What the app does</h2>
     <ol class="flow">
       <li><b>Pick a home</b>Search an address, or add one.</li>
       <li><b>Take photos</b>The app suggests which wall or ceiling to check next.</li>
@@ -46,37 +77,6 @@
       <li><b>Confirm or dispute</b>Until a person confirms an item, the report says it isn't a claim.</li>
       <li><b>Share the report</b>With county records for the address, as a PDF.</li>
     </ol>
-    <div class="shots" style="margin-top:48px">
-      <img class="phone" src="assets/lab/cribcheck/app-home.webp" width="600" height="1231" loading="lazy" alt="CribCheck home screen with a search box and a sample address marked as worsening.">
-      <img class="phone" src="assets/lab/cribcheck/app-report.webp" width="600" height="1231" loading="lazy" alt="CribCheck sample report: a flagged area on a photo, the housing code sections it relates to, and Confirm and Dispute buttons.">
-    </div>
-    <p style="margin-top:16px;text-align:center;color:var(--soft);font-size:15px">The app's own sample report, run without a live model.</p>
-  </div>
-</section>
-
-<section>
-  <div class="wrap cols">
-    <h2>What I built</h2>
-    <div>
-      <p>A photo shows one wall. The county already knows a lot about the building around it. My lookup takes the address, finds its rows in Allegheny County's open data, and adds them to the report:</p>
-      <ul class="ticks">
-        <li>lead pipe records, for the city's side of the pipe and the owner's side</li>
-        <li>housing inspections and violations</li>
-        <li>blood-lead rates by ZIP code and census tract</li>
-      </ul>
-      <h3>Two details I cared about</h3>
-      <p>Blood-lead rates describe an area. The report says so in plain words, so nobody reads them as a statement about one family or one home.</p>
-      <p>And a pipe marked NON-LEAD still contains the word "lead". Searching for the word would have flagged safe pipes as dangerous ones.</p>
-      <figure class="code" style="margin-top:22px">
-        <pre tabindex="0"><code>if (!blob.includes("LEAD")) return false;
-if (/\bNON[- ]?LEAD\b/.test(blob) &amp;&amp;
-    !/\bLEAD\b/.test(blob.replace(/NON[- ]?LEAD/g, "")))
-  return false;
-return true;</code></pre>
-        <figcaption>From <a href="https://github.com/Grbmax/gotplacestobe/blob/main/src/lib/water.ts">water.ts</a>. The full lookup is in <a href="https://github.com/Grbmax/gotplacestobe/blob/main/src/lib/pgh.ts">pgh.ts</a>.</figcaption>
-      </figure>
-      <p style="margin-top:20px">I also worked across the interface, including the change that makes every scan and report start from an address.</p>
-    </div>
   </div>
 </section>
 
@@ -92,7 +92,7 @@ return true;</code></pre>
           <tr><th scope="row">Recall</th><td>70.0%</td><td>It misses about 3 in 10 real problems.</td></tr>
         </tbody>
       </table>
-      <p style="margin-top:20px">High precision keeps false alarms away from landlords. The misses are the weak spot, hard-to-see mold most of all. That's why a second AI model also looks at each photo, and a person has the last word.</p>
+      <p style="margin-top:20px">High precision keeps false alarms away from landlords. The cost is in the misses, and hard-to-see mold is the weak spot. A person confirms or disputes every flag, and still has to look for what the model missed.</p>
     </div>
   </div>
 </section>

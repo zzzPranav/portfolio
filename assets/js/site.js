@@ -52,8 +52,9 @@
   arrange();
   if (location.hash && $(location.hash)) $(location.hash).scrollIntoView();
 
-  const slot = $('.season-slot');
-  if (slot) slot.innerHTML = $('#tpl-season').innerHTML;
+  [['.season-slot', '#tpl-season'], ['.lookup-slot', '#tpl-lookup']].forEach(([slot, tpl]) => {
+    if ($(slot)) $(slot).innerHTML = $(tpl).innerHTML;
+  });
 
   /* ---- the 60-second tour ---- */
   const phone = (src, alt) => `<img class="phone" src="${src}" width="600" height="1340" alt="${alt}">`;
@@ -66,17 +67,17 @@
   });
   const TOUR = {
     product: [
-      { pic: face, h: 'A software engineer moving into product', p: "Four years of farm software at Nutrien and John Deere. Now I'm a master's student at Carnegie Mellon, and a teaching assistant for its product management course from January." },
-      { pic: phone('assets/lab/nutritrack/s13.webp', 'NutriTrack alert: iron has been slipping'), h: 'A product, from problem to P&L', p: "NutriTrack tells people when a nutrient is slipping, and why. I chose who it's for, set the price at $69.99 a year, planned the launch and built the five-year P&L.", to: 'nutritrack', more: 'See the decisions' },
-      { pic: $('#tpl-season') ? $('#tpl-season').innerHTML : '', h: 'Leaving discounts out to make the season', p: 'Growers buy once a year. I got stakeholders to move discounts to a second release, so the crop planning tool launched in time, with staff trained.', to: 'season', more: 'Read what happened' },
-      { pic: '<img src="assets/img/folio/sproutable-village.webp" width="1400" height="984" alt="Sproutable, a community garden app, shown in Spanish">', h: 'Asking before building', p: 'I interviewed three community garden managers, reset our first assumptions, then wrote the spec and built the first prototype in English and Spanish.', to: 'projects', more: 'See the projects' },
+      { pic: phone('assets/lab/nutritrack/s13.webp', 'NutriTrack alert: iron has been slipping'), h: 'A product concept, from problem to P&L', p: "NutriTrack is a course project: an app that tells people when a nutrient is slipping, and why. I chose who it's for, priced it at $69.99 a year, planned the launch and built the five-year P&L.", to: 'nutritrack', more: 'See the decisions' },
+      { pic: $('#tpl-season').innerHTML, h: 'Leaving discounts out to make the season', p: 'At Nutrien, farm supplies sell in one window a year. I got stakeholders to move discounts to a second release, so the crop planning tool launched in time, with staff trained.', to: 'season', more: 'Read what happened' },
+      { pic: $('#tpl-lookup').innerHTML, h: 'Two people, both sure, both wrong', p: 'They were arguing over branch numbers that had drifted apart in two systems. I led a 4-day build of one search over both. It went live for a 150-person group.', to: 'lookup', more: 'Read what happened' },
+      { pic: '<img src="assets/img/folio/sproutable-village.webp" width="1400" height="984" alt="Sproutable, a community garden app">', h: 'Asking before building', p: 'For a team project I interviewed three community garden managers, reset our first assumptions, then wrote the spec and built the first prototype in English and Spanish.', to: 'projects', more: 'See the projects' },
       lastCard('product management')
     ],
     engineering: [
-      { pic: face, h: 'Four years of farm software', p: "React and TypeScript at Nutrien. Java, PySpark and AWS at John Deere. Now a master's in information systems at Carnegie Mellon." },
-      { pic: '<div class="t-bars"><p><b>17 s</b><i style="width:100%"></i></p><p><b>4 s</b><i style="width:23.5%"></i></p></div>', h: 'From 17 seconds to 4', p: 'A farm planning app was slow to load on low-memory iPads. I fixed it with list virtualization, React render fixes and faster GraphQL calls.', to: 'speed', more: 'Feel the difference' },
-      { pic: '<div class="t-bugs"><b>7+ bugs a week</b><p><i></i><i></i><i></i><i></i><i></i><i></i><i></i></p><b>1 or 2 a week</b><p><i></i><i></i></p></div>', h: 'Rebuild it, stop patching', p: 'Auto-save kept breaking. I made the case for a rebuild, shipped it on time, and recurring bugs fell from 7+ a week to 1 or 2.', to: 'rebuild', more: 'See the work' },
-      { pic: phone('assets/lab/cribcheck/app-home.webp', 'CribCheck home screen'), h: 'County records in a 24-hour hackathon', p: "CribCheck turns a tenant's photo of damage into a report. I built the lookup that adds records on lead pipes, housing violations and area blood-lead rates.", to: 'cribcheck', more: 'See the code' },
+      { pic: '<div class="t-bars"><p><b>17 s</b><i style="width:100%"></i></p><p><b>4 s</b><i style="width:23.5%"></i></p></div>', h: 'From 17 seconds to 4', p: "Nutrien's farm planning app was slow to load on low-memory iPads. I fixed it with list virtualization, React render fixes and faster GraphQL calls.", to: 'speed', more: 'Feel the difference' },
+      { pic: '<div class="t-bugs"><b>7+ bugs a week</b><p><i></i><i></i><i></i><i></i><i></i><i></i><i></i></p><b>1 or 2 a week</b><p><i></i><i></i></p></div>', h: 'Rebuild it, stop patching', p: 'Auto-save kept breaking. I made the case for a rewrite, shipped it on time, and recurring bugs fell from 7+ a week to 1 or 2.', to: 'rebuild', more: 'See the work' },
+      { pic: '<div class="t-bars"><p><b>47%</b><i style="width:47%"></i></p><p><b>78%</b><i style="width:78%"></i></p></div>', h: 'Test coverage, 47% to 78%', p: "I raised coverage of the team's React and TypeScript package and set the testing standard for its pull requests.", to: 'work', more: 'See the work' },
+      { pic: phone('assets/lab/cribcheck/app-home.webp', 'CribCheck home screen'), h: 'County records in a 24-hour hackathon', p: "CribCheck turns a tenant's photo of damage into a report. I built the lookup that adds records on lead pipes, housing violations and area blood-lead rates.", to: 'cribcheck', more: 'See how it works' },
       lastCard('software engineering')
     ]
   };
@@ -136,9 +137,11 @@
       return { secs: +el.dataset.secs, out: $('output', el), rows: $$('i', rows) };
     });
     let run = 0;
+    lanes[0].rows.forEach((r) => r.classList.add('off')); /* the still picture: 4 seconds in */
     go.addEventListener('click', () => {
       const id = ++run, t0 = performance.now();
       go.textContent = 'Start again';
+      $('.race figcaption').textContent = "Running in real time. These are stand-ins, not Nutrien's app.";
       (function tick(now) {
         if (id !== run) return;
         const t = (now - t0) / 1000;

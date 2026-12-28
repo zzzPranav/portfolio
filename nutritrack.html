@@ -27,9 +27,9 @@
 <div class="case-hero">
   <div class="wrap">
     <h1>NutriTrack</h1>
-    <p class="big">An app that tells people who track their food when a nutrient is slipping, why it's happening, and what to eat this week to fix it.</p>
+    <p class="big">A course concept for an app that tells people when a nutrient is slipping, why it's happening, and what to eat this week to fix it.</p>
     <dl class="facts">
-      <div><dt>My part</dt><dd>All of it: problem, prototype, price, launch plan, roadmap and financial model</dd></div>
+      <div><dt>My part</dt><dd>Everything, from the problem statement to the financial model</dd></div>
       <div><dt>Where</dt><dd>Product Management Essentials I and II, Carnegie Mellon</dd></div>
       <div><dt>When</dt><dd>September to December 2026</dd></div>
     </dl>
@@ -39,7 +39,7 @@
 <section id="try">
   <div class="wrap">
     <h2>Try it</h2>
-    <p class="big">You're Sarah, 48. You run, you eat well, and you just went mostly plant-based. Answer four questions, log lunch, and see what the app notices.</p>
+    <p class="big">You're Sarah, 48. You run, you eat well, and you just went mostly plant-based. Answer four questions, log lunch, and see what the app notices. A blood test is optional and only makes the estimates sharper.</p>
     <div class="stage">
       <iframe src="assets/lab/nutritrack/prototype.html" title="NutriTrack prototype. Click through it like an app." loading="lazy"></iframe>
       <ol class="phones">
@@ -57,8 +57,9 @@
     <h2>The problem</h2>
     <div>
       <p>Food apps are good at totals. They'll tell you how much iron you ate today. They won't tell you that it has been low for two weeks, or that the iced tea you drink with lunch is part of the reason.</p>
-      <p>So people who do everything right still find out from a blood test, often months later. Cronometer, the most detailed tracker I looked at, sends reminders to log. In October 2025 its users were <a href="https://forums.cronometer.com/discussion/6862/push-notifications-and-alerts">still asking for nutrient alerts</a>.</p>
+      <p>So people who do everything right still find out from a blood test, often months later. Cronometer, the most detailed tracker I looked at, sends reminders to log. In October 2025 a user on its forum was <a href="https://forums.cronometer.com/discussion/6862/push-notifications-and-alerts">still asking for nutrient alerts</a>.</p>
       <p>I set one success measure for the product: how long it takes someone to spot a gap.</p>
+      <p>I worked from published studies, product pages and forum posts. I did no user interviews for this one, so real people come first in what I'd do next.</p>
     </div>
   </div>
 </section>
@@ -67,7 +68,7 @@
   <div class="wrap cols">
     <h2>Who it's for</h2>
     <div>
-      <p>The easy choice was the biggest group. I passed on it, because an alert is only as good as the log behind it, and casual trackers skip days.</p>
+      <p>The easy choice was the biggest group. I passed on it, because an alert needs steady logs and casual trackers skip days.</p>
       <table class="t stack" style="margin-top:26px">
         <caption>Group sizes are my estimates. No source splits the market this way.</caption>
         <thead><tr><th scope="col">Group</th><th scope="col">Size</th><th scope="col">How they track</th><th scope="col">Why or why not</th></tr></thead>
@@ -115,7 +116,7 @@
         <circle cx="274.3" cy="111" r="7" fill="var(--ink)"/><circle cx="505.5" cy="111" r="7" fill="var(--ink)"/>
         <rect x="378" y="99" width="24" height="24" fill="var(--side)" stroke="var(--ink)" stroke-width="3"/>
         <text x="274.3" y="54" text-anchor="middle">$59.99</text><text x="274.3" y="74" text-anchor="middle" class="q">Cronometer Gold</text>
-        <text x="389.9" y="26" text-anchor="middle" font-weight="700" font-size="22">$69.99</text><text x="389.9" y="46" text-anchor="middle" font-weight="700">NutriTrack</text><path d="M389.9 56V97" stroke="var(--ink)" stroke-width="2"/>
+        <text x="389.9" y="26" text-anchor="middle" font-weight="700" font-size="22">$69.99 a year</text><text x="389.9" y="46" text-anchor="middle" font-weight="700">NutriTrack</text><path d="M389.9 56V97" stroke="var(--ink)" stroke-width="2"/>
         <text x="505.5" y="54" text-anchor="middle">$79.99</text><text x="505.5" y="74" text-anchor="middle" class="q">MyFitnessPal Premium</text>
         <text x="70.5" y="150" class="q">Worth 10% to 20% of the value</text><text x="70.5" y="168" class="q">a member gets: $42 to $85</text>
         <text x="760" y="150" text-anchor="end" class="q">Cronometer's price plus what</text><text x="760" y="168" text-anchor="end" class="q">we add, less what we lack: $98</text>
@@ -123,7 +124,7 @@
       <ul class="price-list">
         <li><b>$98</b> Ceiling: Cronometer's price plus what we add, less what we lack</li>
         <li><b>$79.99</b> MyFitnessPal Premium</li>
-        <li class="us"><b>$69.99</b> NutriTrack</li>
+        <li class="us"><b>$69.99</b> a year, NutriTrack</li>
         <li><b>$59.99</b> Cronometer Gold</li>
         <li><b>$42 to $85</b> 10% to 20% of the value a member gets</li>
       </ul>
@@ -136,12 +137,12 @@
   <div class="wrap cols">
     <h2>How it launches</h2>
     <div>
-      <p>The product has to sell itself. At about $87 a year from each member, there's no room for a sales call.</p>
+      <p>There are no salespeople. Some members pay $69.99 a year and some pay $9.99 a month, which averages about $87 a year. One sales call would cost more than we could spend to win someone.</p>
       <h3>Free for 14 days, on purpose</h3>
-      <p>The first alert needs 14 days of meals. The trial is just as long, so people see one before they're charged.</p>
+      <p>An alert needs 14 days of meals, so the trial is just as long. Someone whose iron is already slipping can see one before they're charged.</p>
       <h3>$96 is the most a new member can cost</h3>
-      <p>With 30% of members leaving each year, one is modeled to bring in about $289 before they go. A third of that is $96. The plan spends $27 to $32.</p>
-      <h3>Dietitians and doctors spread the word</h3>
+      <p>With 30% of members leaving each year, one is modeled to bring in about $289 before they go. A third of that is $96. From 2029 the plan spends $27 to $32 on marketing for each new member.</p>
+      <h3>Dietitians and doctors could refer patients</h3>
       <p>They see many patients with borderline results. They'd get a free handout for patients and a code that stretches the trial to 30 days.</p>
     </div>
   </div>
@@ -151,20 +152,20 @@
   <div class="wrap">
     <h2 style="margin-bottom:34px">What comes when</h2>
     <ol class="road">
-      <li><b>v1.0</b><span>May 2028</span><p>Photo logging, 14-day alerts, the reason why, and a weekly plan of three swaps.</p></li>
+      <li><b>v1.0</b><span>May 2028</span><p>Photo logging, 14-day alerts, the reason why, a weekly plan of up to three swaps, and an optional photo of a lab report.</p></li>
       <li><b>v1.1</b><span>2029</span><p>Better food recognition and alert timing, learned from members' corrections.</p></li>
-      <li><b>v2.0 and NutriTrack Plan</b><span>2030</span><p>Import past lab results. Launch a paid add-on for weekly meals and groceries, because the next question after "eat more lentils" is what to cook.</p></li>
+      <li><b>v2.0 and NutriTrack Plan</b><span>2030</span><p>Import past lab results from patient portals. Launch a paid add-on for weekly meals and groceries, because the next question after "eat more lentils" is what to cook.</p></li>
       <li><b>v3.0</b><span>2031</span><p>A forecast of where a lab value is heading, and a summary to share with a doctor.</p></li>
     </ol>
-    <p style="max-width:70ch;margin-top:30px">I weighed two other moves for 2030. An AI coach waits until 2031, when there's enough member data to keep its advice safe. I passed on a version for adults on GLP-1 medication: their problem is eating too little, and this product wasn't built for that.</p>
+    <p style="max-width:70ch;margin-top:30px">I weighed two other moves for 2030. An AI coach waits until 2031, when there's enough member data to keep its advice safe. I passed on a version for adults on GLP-1 medication, because their problem is eating too little and this product wasn't built for that.</p>
   </div>
 </section>
 
-<section>
+<section class="band">
   <div class="wrap cols">
     <div>
       <h2>Does it make money?</h2>
-      <p class="big">Barely, and late. That's the most useful thing the model told me.</p>
+      <p class="big">Not within five years. The first profitable year is 2031, and that was the most useful thing the model told me.</p>
     </div>
     <div>
       <p class="key"><span>Spending</span><span>Revenue</span></p>
@@ -175,7 +176,7 @@
         <div role="row"><b role="rowheader">2030</b><p role="cell"><i style="--v:.175"></i>$1.24M</p><p role="cell"><i style="--v:.09"></i>$0.64M</p></div>
         <div role="row"><b role="rowheader">2031</b><p role="cell"><i style="--v:.267"></i>$1.89M</p><p role="cell"><i style="--v:.269"></i>$1.91M</p></div>
       </div>
-      <p style="margin-top:26px">It needs $11.5 million over five years. In 2031, with 22,000 members, it makes its first profit: $14,189. Most of the money goes into the build, before the first sale, so cutting costs after launch can't fix it.</p>
+      <p style="margin-top:26px">It needs $11.5 million over five years. In 2031, with 22,000 members, it makes its first profit, $14,189. Most of the money goes into the build, before the first sale, so cutting costs after launch can't fix it.</p>
       <table class="t" style="margin-top:28px">
         <caption>What would have to change</caption>
         <thead><tr><th scope="col">If this happens</th><th scope="col">Profit margin in 2031</th><th scope="col">Return over five years</th></tr></thead>
@@ -197,10 +198,11 @@
     <h2>What's still a guess</h2>
     <div>
       <ul class="ticks">
-        <li>I did no user interviews for this one. The first thing to do next is put the prototype in front of people from the target group.</li>
+        <li>Whether people want it. The first thing to do next is put the prototype in front of the target group.</li>
+        <li>Whether 14 free days is long enough. Sarah's diet changes a week in, so in the prototype her alert comes on day 22, after the trial would have ended.</li>
+        <li>How often an alert would be wrong. A misread photo could worry someone for no reason, so I'd measure that before launch.</li>
         <li>The 40% trial conversion is the middle figure for health and fitness apps, not a number we've earned.</li>
-        <li>The value of each benefit rests on my own assumptions about time saved and tests avoided.</li>
-        <li>It guides food choices and never diagnoses. Where that line sits would need a clinician's review.</li>
+                <li>It guides food choices and never diagnoses. Where that line sits would need a clinician's review.</li>
       </ul>
     </div>
   </div>

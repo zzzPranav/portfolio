@@ -57,10 +57,11 @@
         <span data-for="product">I'm Pranav Srusti, a software engineer moving into product management.</span>
         <span data-for="engineering">I'm Pranav Srusti, a software engineer who has shipped farm software for four years.</span>
       </h1>
-      <p class="lede" data-for="product">I spent four years building farm software at Nutrien and John Deere. Then, in a product management course at Carnegie Mellon, I took a nutrition app from customer problem to price, launch plan and five-year P&amp;L. In January I go back to that course as a teaching assistant.</p>
-      <p class="lede" data-for="engineering">At Nutrien I worked in React and TypeScript on farm planning apps. At John Deere I built Java services and PySpark pipelines on AWS. Now I'm doing a master's in information systems at Carnegie Mellon.</p>
+      <p class="lede" data-for="product">I spent four years building farm software at Nutrien and John Deere, writing PRDs as well as code. In my master's at Carnegie Mellon I've taken a nutrition app concept from customer problem to price, launch plan and five-year P&amp;L. From January I'm a teaching assistant for the first of those product courses.</p>
+      <p class="lede" data-for="engineering">At Nutrien I worked in React and TypeScript on farm planning apps. At John Deere I built Java services and PySpark pipelines on AWS. Now I'm in a master's program in information systems at Carnegie Mellon.</p>
       <div class="acts">
         <a class="btn" data-cv href="assets/resume/Pranav_Srusti_Resume.pdf">Open resume</a>
+        <a class="btn line" data-for="engineering" href="https://github.com/zzzPranav">GitHub</a>
         <a class="btn line" href="mailto:pranav.srusti@gmail.com">Email me</a>
         <button type="button" class="btn line js-only" data-tour>Take the 60-second tour</button>
       </div>
@@ -69,59 +70,47 @@
     <dl class="facts">
       <div>
         <dt>Looking for</dt>
-        <dd><span data-for="product">Product management internship, Summer 2027</span><span data-for="engineering">Software engineering internship, Summer 2027</span></dd>
+        <dd><span data-for="product">Product management internship, Summer&nbsp;2027</span><span data-for="engineering">Software engineering internship, Summer&nbsp;2027</span></dd>
       </div>
       <div><dt>Available</dt><dd>May 15 to August 20, 2027, anywhere in the US</dd></div>
-      <div><dt>Graduating</dt><dd>December 2027, Carnegie Mellon</dd></div>
+      <div><dt>Graduating</dt><dd>December 2027, with a master's from Carnegie Mellon</dd></div>
     </dl>
   </div>
 </section>
 
 <nav class="start" aria-label="Good places to start">
   <div class="wrap start-in" data-for="product">
-    <a href="#nutritrack"><b>NutriTrack</b> A nutrition app, from customer problem to five-year P&amp;L. You can try the prototype.</a>
+    <a href="#nutritrack"><b>NutriTrack</b> A course concept, from customer problem to five-year P&amp;L. You can use the prototype.</a>
     <a href="#season"><b>Leaving discounts out</b> How a crop planning tool made its once-a-year buying season.</a>
     <a href="#lookup"><b>Two people, both wrong</b> The argument that turned into a lookup tool for a 150-person group.</a>
   </div>
   <div class="wrap start-in" data-for="engineering">
-    <a href="#speed"><b>17 seconds to 4</b> Making a farm planning app usable on low-memory iPads.</a>
-    <a href="#rebuild"><b>Rebuilding auto-save</b> From 7+ recurring bugs a week to 1 or 2.</a>
+    <a href="#speed"><b>17 seconds to 4</b> Cutting a farm planning app's load time on low-memory iPads.</a>
+    <a href="#rebuild"><b>Auto-save, rebuilt</b> From 7+ recurring bugs a week to 1 or 2.</a>
     <a href="#cribcheck"><b>CribCheck</b> Finding the county records behind a tenant's photo.</a>
   </div>
 </nav>
 
 <!-- NutriTrack: leads the product side -->
 <section class="nt" id="nutritrack" data-product="1" aria-labelledby="nt-h">
-  <div class="wrap">
-    <div class="nt-top">
-      <div>
-        <h2 id="nt-h">NutriTrack</h2>
-        <p class="big">People who track every meal still learn about a deficiency at their next blood test. NutriTrack warns them in about two weeks, and shows the cause in their own meals.</p>
-        <p class="note">My project across two product management courses at Carnegie Mellon, September to December 2026. It's a concept. The market sizes are my estimates, and it has no paying customers.</p>
-        <div class="acts">
-          <a class="btn" href="nutritrack.html#try">Try the prototype</a>
-          <a class="btn line" href="nutritrack.html">Read the case</a>
-        </div>
+  <div class="wrap nt-top">
+    <div>
+      <h2 id="nt-h">NutriTrack</h2>
+      <p class="big">A concept for an app that warns people when a nutrient is slipping, and shows the cause in their own meals. I built the whole case over two product management courses.</p>
+      <dl class="calls">
+        <div><dt>Who is it for?</dt><dd><b>11 million people, 45 to 59, who log every day.</b> I passed on 19 million casual trackers, because an alert needs steady logs. Both sizes are my estimates.</dd></div>
+        <div><dt>What does it cost?</dt><dd><b>$69.99 a year, after 14 free days.</b> That's between Cronometer Gold and MyFitnessPal Premium, and about 16% of the value I estimate a member gets.</dd></div>
+        <div><dt>When do we stop spending?</dt><dd><b>Hold back the last $1.4 million of $11.5 million.</b> It's released only if launch hits its targets, including 40% of trials turning into paid plans.</dd></div>
+      </dl>
+      <div class="acts">
+        <a class="btn" href="nutritrack.html#try">Try the prototype</a>
+        <a class="btn line" href="nutritrack.html">Read the case</a>
       </div>
-      <ol class="phones">
-        <li><img class="phone" src="assets/lab/nutritrack/s13.webp" width="600" height="1340" loading="lazy" alt="Alert screen. Iron has been slipping: 7.1 mg a day on average against a target of 18."><span>It speaks up when iron slips</span></li>
-        <li><img class="phone" src="assets/lab/nutritrack/s14.webp" width="600" height="1340" loading="lazy" alt="Cause screen. Iced tea with 9 of 14 lunches, and little vitamin C at meals."><span>It finds the cause</span></li>
-        <li><img class="phone" src="assets/lab/nutritrack/s15.webp" width="600" height="1340" loading="lazy" alt="Plan screen with three easy food swaps for the week."><span>It suggests three swaps</span></li>
-      </ol>
     </div>
-
-    <table class="calls">
-      <caption>The decisions, in the order I made them</caption>
-      <thead><tr><th scope="col">Question</th><th scope="col">My call</th><th scope="col">Reason</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Who is it for?</th><td>About 11 million adults aged 45 to 59 who log every day to stay healthy</td><td>Casual trackers are a bigger group, 19 million, but an alert needs steady logs.</td></tr>
-        <tr><th scope="row">What does it do that others don't?</th><td>Warns you without being asked, and explains why</td><td>Cronometer and MyFitnessPal show totals and leave you to notice.</td></tr>
-        <tr><th scope="row">What does it cost?</th><td>$69.99 a year</td><td>It sits between Cronometer Gold at $59.99 and MyFitnessPal Premium at $79.99.</td></tr>
-        <tr><th scope="row">How do people start?</th><td>A 14-day free trial, no free tier</td><td>The first alert takes 14 days of meals, so people see one before they pay.</td></tr>
-        <tr><th scope="row">What can a new member cost us?</th><td>$96 at most</td><td>That's a third of the $289 or so a member is modeled to bring in.</td></tr>
-        <tr><th scope="row">When do we stop spending?</th><td>Hold back the last $1.4 million of $11.5 million</td><td>It's released only if launch hits its targets, including 40% of trials turning into paid plans. The model turns its first profit in 2031 and hasn't paid back the money by then.</td></tr>
-      </tbody>
-    </table>
+    <div class="duo">
+      <img class="phone" src="assets/lab/nutritrack/s13.webp" width="600" height="1340" loading="lazy" alt="NutriTrack alert. Iron has been slipping: 7.1 mg a day on average against a target of 18, with the evidence listed below.">
+      <img class="phone" src="assets/lab/nutritrack/s14.webp" width="600" height="1340" loading="lazy" alt="NutriTrack's explanation. Iced tea with 9 of 14 lunches, little vitamin C at meals, and less meat and eggs.">
+    </div>
   </div>
 </section>
 
@@ -130,14 +119,14 @@
   <div class="wrap speed-in">
     <div>
       <h2 id="sp17-h">17 seconds is a long time to stare at an iPad</h2>
-      <p class="big">That's how long Nutrien's farm planning app took to load on low-memory iPads. I got it down to 4, before users complained.</p>
-      <p class="fixes">Three changes did it. List virtualization means only the rows on screen get drawn. I also fixed how React rendered the page and made the GraphQL calls faster.</p>
-      <button type="button" class="btn js-only" id="race-go">Run both and wait</button>
+      <p class="big">That's how long Nutrien's farm planning app took to load on low-memory iPads. I got it down to 4.</p>
+      <p class="fixes">Three changes did it. List virtualization, so only the rows on screen get drawn. Fixes to how React rendered the page. Faster GraphQL calls.</p>
+      <button type="button" class="btn js-only" id="race-go">Run both from zero</button>
     </div>
     <figure class="race" id="race">
-      <div class="lane" data-secs="17"><p><b>Before</b> <output aria-live="off">17.0 s</output></p><div class="pad"><div class="rows"></div></div></div>
+      <div class="lane" data-secs="17"><p><b>Before</b> <output aria-live="off">4.0 s</output></p><div class="pad"><div class="rows"></div></div></div>
       <div class="lane" data-secs="4"><p><b>After</b> <output aria-live="off">4.0 s</output></p><div class="pad"><div class="rows"></div></div></div>
-      <figcaption>Runs in real time. The screens are stand-ins, not Nutrien's app.</figcaption>
+      <figcaption>Both screens, 4 seconds in. The left one has 13 seconds to go. These are stand-ins, not Nutrien's app.</figcaption>
     </figure>
   </div>
 </section>
@@ -154,23 +143,22 @@
           <p>World's largest agricultural retailer. Pune, India</p>
           <p class="when"><b>Software Engineer</b> October 2025 to July 2026</p>
         </header>
-        <div class="stories">
+        <div>
           <article class="lead" id="season">
             <div>
               <h4>Leaving discounts out to make the season</h4>
-              <p>Growers buy their supplies in one window a year. Miss it and a new tool waits until the next one. Ahead of that window I saw that stacked discounts could misprice orders in our crop planning tool.</p>
-              <p>I got stakeholders to move discounts to a second release. The tool launched before buying season with staff trained on it, and growers and crop consultants planned the season's supplies with it.</p>
+              <p>Farm supplies sell in one fixed window a year. Ahead of it, I saw a pricing risk in how discounts would stack in our new crop planning tool. Fixing it could have pushed the launch past the window and cost us a year.</p>
+              <p>I got stakeholders to move discounts to a second release. The tool launched in time with staff trained on it, and growers and crop consultants planned the season's supplies with it.</p>
             </div>
-            <div class="season-slot"></div>
+            <div class="slot season-slot"></div>
           </article>
-          <article>
-            <h4>Compliance orders in half the time</h4>
-            <p>Crop consultants typed chemical and fertilizer orders straight into the ERP, and mistakes made orders fail. I wrote the PRDs and user stories for a form in Nutrien's new Digital Hub that fetches permits and blocks bad entries. It handles about 70 work orders a week.</p>
-          </article>
-          <article>
-            <h4>Rebuild it, stop patching</h4>
-            <p>Auto-save kept breaking and the plan was to patch it again. I made the case for a rebuild, and we shipped on time. Recurring bugs fell from 7+ a week to 1 or 2.</p>
-          </article>
+          <table class="sys two-col">
+            <thead><tr><th scope="col">What I did</th><th scope="col">What came of it</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">Requirements for a compliance form<span>I wrote the PRDs and user stories for a form that fetches permits and blocks bad entries. Crop consultants used to type these chemical and fertilizer orders into the ERP by hand.</span></th><td>Turnaround cut in half, on about 70 work orders a week</td></tr>
+            <tr><th scope="row">The case for rebuilding auto-save<span>The plan was to patch it again. I argued for a rebuild, and we shipped on time.</span></th><td>Recurring bugs down from 7+ a week to 1 or 2</td></tr>
+            </tbody>
+          </table>
         </div>
       </div>
 
@@ -178,23 +166,23 @@
         <header>
           <p class="when"><b>Associate Software Engineer</b> June 2023 to October 2025</p>
         </header>
-        <div class="stories">
-          <article id="lookup">
-            <h4>Two people, both sure, both wrong</h4>
-            <p>During a move to SAP, a product owner and a tester were arguing over branch numbers. Neither was right, because the old and new systems had drifted apart. I led a 4-day hackathon build that put both in one search, and we chose accurate data over a prettier dashboard. It placed 2nd of 17 and went live for a 150-person group.</p>
+        <div>
+          <article class="lead" id="lookup">
+            <div>
+              <h4>Two people, both sure, both wrong</h4>
+              <p>During a move to SAP, a product owner and a tester were arguing over branch numbers. Neither was right, because the old and new systems had drifted apart.</p>
+              <p>I led a 4-day hackathon build that joined both in one search. We put accurate data ahead of a richer dashboard. It placed 2nd of 17 teams and went live for a 150-person group.</p>
+            </div>
+            <div class="slot lookup-slot"></div>
           </article>
-          <article>
-            <h4>Search rebuilt in 2 days, planned for 10</h4>
-            <p>With PM and UX, I used AI coding agents to rebuild an outdated page's categories, search and filters. Afterwards people searched more, and they updated plans they already had where they used to start new ones.</p>
-          </article>
-          <article>
-            <h4>One build for 27 tickets</h4>
-            <p>I found the same logic in 27 planned tickets and got product, design and engineering to build it once.</p>
-          </article>
-          <article>
-            <h4>Fifth person in India</h4>
-            <p>I joined Nutrien's India team fifth, before it grew past 30. I set up the handoffs that let work move between Pune and the U.S. around the clock, and taught new hires how farms work.</p>
-          </article>
+          <table class="sys two-col">
+            <thead><tr><th scope="col">What I did</th><th scope="col">What came of it</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">Search, rebuilt with AI coding agents<span>With PM and UX, I redid the categories, search and filters on an outdated page. I also wrote agent instructions the team took up.</span></th><td>2 days against a 10-day plan. People searched more and reused the plans they had</td></tr>
+            <tr><th scope="row">One build for 27 tickets<span>I found the same logic planned 27 times and got product, design and engineering to agree on building it once.</span></th><td>Shared parts, built once</td></tr>
+            <tr><th scope="row">Handoffs between India and the U.S.<span>I joined as the 5th person on Nutrien's India team, set up how work passed between time zones, and trained new hires on farming.</span></th><td>Work moved around the clock as the team grew past 30</td></tr>
+            </tbody>
+          </table>
         </div>
       </div>
 
@@ -205,20 +193,14 @@
           <p class="when"><b>Graduate Engineer</b> July 2022 to June 2023</p>
           <p class="when"><b>Software Development Intern</b> August 2021 to June 2022</p>
         </header>
-        <div class="stories three">
-          <article>
-            <h4>About $20K a week saved in peak season</h4>
-            <p>Traffic on our data pipelines peaked on Thursdays and dropped on weekends. I matched the servers to that pattern.</p>
-          </article>
-          <article>
-            <h4>A hackathon report that stayed</h4>
-            <p>I built a report on machine activity and cloud costs, over 500 million data points. It won a prize, and later became a weekly report for the whole department.</p>
-          </article>
-          <article>
-            <h4>Faster KPI reports</h4>
-            <p>As an intern I built the service behind daily KPI reports. It cut reporting time 30% for more than 50 people.</p>
-          </article>
-        </div>
+        <table class="sys two-col">
+            <thead><tr><th scope="col">What I did</th><th scope="col">What came of it</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">Matching servers to demand<span>Our data pipelines were busiest on Thursdays and quiet on weekends, so I sized the servers to follow that.</span></th><td>About $20K a week saved in peak season</td></tr>
+            <tr><th scope="row">A report on machines and cloud costs<span>A hackathon project over 500 million data points. A teammate I mentored later turned it into a report people could subscribe to.</span></th><td>Won a prize, then went to the whole department</td></tr>
+            <tr><th scope="row">Daily KPI reports<span>As an intern, I built the service behind them.</span></th><td>Reporting time down 30% for 50+ people</td></tr>
+            </tbody>
+          </table>
       </div>
     </div>
 
@@ -231,13 +213,13 @@
           <p class="when"><b>Associate Software Engineer</b> June 2023 to October 2025</p>
         </header>
         <table class="sys">
-          <thead><tr><th scope="col">What I worked on</th><th scope="col">Built with</th><th scope="col">What changed</th></tr></thead>
+          <thead><tr><th scope="col">What I worked on</th><th scope="col">Built with</th><th scope="col">Result or scale</th></tr></thead>
           <tbody>
-            <tr id="rebuild"><th scope="row">Auto-save, rebuilt<span>The plan was to patch it again. I made the case for a rewrite and shipped it on time.</span></th><td>React</td><td>Recurring bugs fell from 7+ a week to 1 or 2</td></tr>
+            <tr id="rebuild"><th scope="row">Auto-save, rebuilt<span>Bugs cascaded through tangled React state, and the plan was to patch it again. I made the case for a rewrite and shipped it on time.</span></th><td>React</td><td>Recurring bugs fell from 7+ a week to 1 or 2</td></tr>
             <tr><th scope="row">Test coverage<span>For the team's package. I also set the testing standard for its pull requests.</span></th><td>React, TypeScript</td><td>47% to 78%</td></tr>
-            <tr><th scope="row">Test tools for QA<span>One tests unreleased features with no code change. One is a GraphQL setup with the schema already loaded.</span></th><td>GraphQL, feature flags</td><td>Other teams use both</td></tr>
+            <tr><th scope="row">Test tools for QA<span>One tests unreleased features with no code change. One is a GraphQL setup with the schema already loaded.</span></th><td>GraphQL, feature flags</td><td>Other teams adopted both</td></tr>
             <tr><th scope="row">Data lookup<span>One search across the old ERP and SAP. I led the 4-day hackathon build.</span></th><td>Next.js</td><td>2nd of 17 teams, then live for a 150-person group</td></tr>
-            <tr><th scope="row">Search and filters<span>With PM and UX. I also wrote reusable agent instructions that the team took up.</span></th><td>Kiro AI agents</td><td>2 days against a 10-day plan</td></tr>
+            <tr><th scope="row">Search and filters<span>With PM and UX. I also wrote reusable agent instructions that the team took up.</span></th><td>AI coding agents (Kiro)</td><td>2 days against a 10-day plan</td></tr>
           </tbody>
         </table>
       </div>
@@ -250,7 +232,7 @@
           <p class="when"><b>Software Development Intern</b> August 2021 to June 2022</p>
         </header>
         <table class="sys">
-          <thead><tr><th scope="col">What I worked on</th><th scope="col">Built with</th><th scope="col">What changed</th></tr></thead>
+          <thead><tr><th scope="col">What I worked on</th><th scope="col">Built with</th><th scope="col">Result or scale</th></tr></thead>
           <tbody>
             <tr><th scope="row">Data pipelines<span>With custom integrity checks.</span></th><td>PySpark, Hadoop</td><td>150M+ records a day</td></tr>
             <tr><th scope="row">Autoscaling<span>Load peaked on Thursdays and dropped on weekends, so I scripted the servers to match.</span></th><td>AWS EC2</td><td>About $20K a week saved in peak season</td></tr>
@@ -266,79 +248,74 @@
 <!-- Projects: Sproutable leads on the product side, CribCheck on the engineering side -->
 <section class="projects" id="projects" data-product="3" data-engineering="3" aria-labelledby="pr-h">
   <div class="wrap">
-    <h2 id="pr-h"><span data-for="product">Two more, with teams</span><span data-for="engineering">Projects</span></h2>
+    <h2 id="pr-h"><span data-for="product">Other projects</span><span data-for="engineering">Projects</span></h2>
 
     <article class="sp" data-for="product" aria-labelledby="sp-h">
-      <figure>
-        <img src="assets/img/folio/sproutable-village.webp" width="1400" height="984" loading="lazy" alt="Sproutable's home screen in Spanish: a small drawn garden village with signs for the map, the community board, growing beds and growth.">
-        <figcaption>The team's app in Spanish. Each sign opens a part of the garden.</figcaption>
-      </figure>
       <div>
         <h3 id="sp-h">Sproutable</h3>
-        <p>A web app for community gardens, for a Design Strategy course. We began with our own guesses about what garden managers needed. I interviewed three of them, and we reset our assumptions around the problems they described.</p>
-        <p>Then I wrote the spec and built the first prototype. It's in English and Spanish, and it turns visits and harvests into reports managers can use when they apply for grants.</p>
+        <p>A web app for community gardens, from a team project in Design Strategy. We began with our own guesses about what garden managers needed. I interviewed three of them, and we reset our assumptions around the problems they described.</p>
+        <p>Then I wrote the spec and built the first prototype. It works in English and Spanish, and it turns visits and harvests into reports managers can use when they apply for grants.</p>
         <p class="go"><a href="https://github.com/zzzPranav/sproutable">Code on GitHub</a></p>
       </div>
-    </article>
-
-    <article class="cc-p" data-for="product" aria-labelledby="ccp-h">
-      <div>
-        <h3 id="ccp-h">CribCheck</h3>
-        <p>An AI app that turns a tenant's photos of damage into a report a landlord can act on. Four of us built it in 24 hours at HackCMU. I built the lookup that adds public records on lead pipes, housing violations and area blood-lead rates.</p>
-        <p>The team's model was right 92% of the time when it flagged damage, but it found only 70% of the damage that was there. So nothing in the report counts as a claim until a person confirms it.</p>
-        <p class="go"><a href="cribcheck.html">Read the case</a> <a href="https://github.com/Grbmax/gotplacestobe">Code on GitHub</a></p>
-      </div>
       <figure>
-        <img src="assets/lab/cribcheck/app-confirm.webp" width="780" height="208" loading="lazy" alt="CribCheck report item marked Unreviewed, not a claim, with Confirm and Dispute buttons.">
-        <figcaption>From the app's sample report.</figcaption>
+        <img src="assets/img/folio/sproutable-village.webp" width="1400" height="984" loading="lazy" alt="Sproutable's home screen, a small drawn garden village. Signs lead to the map, the community board, growing beds and growth.">
+        <figcaption>The team's home screen. Each sign opens a part of the garden.</figcaption>
       </figure>
     </article>
 
+    <div class="also" data-for="product">
+      <article>
+        <h3>CribCheck</h3>
+        <p>An AI app that turns a tenant's photos of damage into a report a landlord can act on. Four of us built it in 24 hours at HackCMU. I built the lookup that adds public records on lead pipes, housing violations and area blood-lead rates.</p>
+        <p>On photos it hadn't seen, the team's model was right 92% of the time when it flagged damage, and it found 70% of the damage that was there. So a person confirms every flag, and still has to look for what it missed.</p>
+        <p class="go"><a href="cribcheck.html">Read the case</a></p>
+      </article>
+      <article>
+        <h3>Pricing GTA VI</h3>
+        <p>A memo from a team economics project. It asks whether $79.99 prices the copy or the platform behind it, and has sliders to test the assumptions.</p>
+        <p class="go"><a href="https://zzzpranav.github.io/take-two-economics/">Read the memo</a></p>
+      </article>
+      <article>
+        <h3>SATHI</h3>
+        <p>From 2022 to 2023 I consulted for a nonprofit that helps missing children. I digitized handwritten records and found patterns by hour and season, which led to changes in patrols.</p>
+      </article>
+    </div>
+
     <article class="cc-e" id="cribcheck" data-for="engineering" aria-labelledby="cce-h">
-      <div class="cc-e-text">
+      <div>
         <h3 id="cce-h">CribCheck</h3>
         <p>Tenants photograph damage and get a report a landlord can act on. Four of us built it in 24 hours at HackCMU, in Next.js, TypeScript and MongoDB. I built the address lookup and parts of the interface.</p>
-        <p>The lookup takes an address and pulls Allegheny County's open data into the report:</p>
-        <ul class="ticks">
-          <li>lead pipe records from the water authority</li>
-          <li>housing inspections and violations</li>
-          <li>blood-lead rates by ZIP code and census tract, always for the area and never for one home</li>
-        </ul>
+        <p>The lookup matches an address to Allegheny County's open data, then adds lead pipe records, housing inspections and violations, and blood-lead rates for the area. If the county's service is down, the report says so and the photos still work.</p>
         <p>The team's damage model reached 92.1% precision and 70.0% recall on photos it hadn't seen.</p>
         <p class="go"><a href="cribcheck.html">Read the case</a> <a href="https://github.com/Grbmax/gotplacestobe/blob/main/src/lib/pgh.ts">The lookup on GitHub</a></p>
       </div>
-      <figure class="code">
-        <pre tabindex="0"><code>function looksLikeLeadLine(row?: Rec | null) {
-  if (!row) return false;
-  const blob = `${asText(row.public_status)} ${asText(
-    row.private_status)}`.toUpperCase();
-  if (!blob.includes("LEAD")) return false;
-  if (/\bNON[- ]?LEAD\b/.test(blob) &amp;&amp;
-      !/\bLEAD\b/.test(blob.replace(/NON[- ]?LEAD/g, "")))
-    return false;
-  return true;
-}</code></pre>
-        <figcaption>A small bug I didn't want to ship. Pipe records can say LEAD or NON-LEAD, and searching for "lead" matches both. Each address also has two pipes, the city's and the owner's, so one can be safe while the other isn't. <a href="https://github.com/Grbmax/gotplacestobe/blob/main/src/lib/water.ts">water.ts</a></figcaption>
-      </figure>
-    </article>
-
-    <article class="sp sp-e" data-for="engineering" aria-labelledby="spe-h">
-      <figure>
-        <img src="assets/img/folio/sproutable-impact.webp" width="1400" height="984" loading="lazy" alt="Sproutable's impact page in Spanish, with charts of garden visits and harvest by month.">
-        <figcaption>The grant report page, with sample data.</figcaption>
-      </figure>
       <div>
-        <h3 id="spe-h">Sproutable</h3>
-        <p>A community garden app from a team project. I built the first working version: sign-in, events, member approvals and grant reports, in English and Spanish.</p>
-        <p>Next.js, TypeScript and Mapbox.</p>
-        <p class="go"><a href="https://github.com/zzzPranav/sproutable">Code on GitHub</a></p>
+        <table class="t leadt">
+          <caption>What the pipe record says, and what a tenant reads</caption>
+          <thead><tr><th scope="col">City's side</th><th scope="col">Owner's side</th><th scope="col">In the report</th></tr></thead>
+          <tbody>
+            <tr class="pick"><td>NON-LEAD</td><td>LEAD</td><th scope="row">Lead line flagged</th></tr>
+            <tr><td>NON-LEAD</td><td>NON-LEAD</td><th scope="row">Not flagged</th></tr>
+            <tr><td>UNKNOWN</td><td>NON-LEAD</td><th scope="row">Shown as unknown</th></tr>
+            <tr><td colspan="2">No record</td><th scope="row">Treat as unknown</th></tr>
+          </tbody>
+        </table>
+        <p class="cap">Searching for the word "lead" also finds "NON-LEAD", so a plain search would have flagged safe pipes. Each pipe has two sides, and either one can be lead. <a href="https://github.com/Grbmax/gotplacestobe/blob/main/src/lib/water.ts">See the code</a></p>
       </div>
     </article>
 
-    <ul class="also" data-for="product">
-      <li><b>Pricing GTA VI</b> An economics memo on whether $79.99 prices the copy or the platform, with sliders to test the assumptions. <a href="https://zzzpranav.github.io/take-two-economics/">Read the memo</a></li>
-      <li><b>SATHI</b> For a nonprofit that helps missing children, I digitized handwritten records and found patterns by hour and season. They led to changes in patrols.</li>
-    </ul>
+    <article class="sp sp-e" data-for="engineering" aria-labelledby="spe-h">
+      <div>
+        <h3 id="spe-h">Sproutable</h3>
+        <p>A community garden app from a team project. I built the first working version, with sign-in, events, member approvals and grant reports, in English and Spanish.</p>
+        <p>Next.js, TypeScript and Mapbox.</p>
+        <p class="go"><a href="https://github.com/zzzPranav/sproutable">Code on GitHub</a></p>
+      </div>
+      <figure>
+        <img src="assets/img/folio/sproutable-impact.webp" width="1400" height="984" loading="lazy" alt="Sproutable's impact page, with charts of garden visits, harvests, events and new members.">
+        <figcaption>The grant report page, with sample data.</figcaption>
+      </figure>
+    </article>
   </div>
 </section>
 
@@ -351,7 +328,7 @@
         <h3>Carnegie Mellon University</h3>
         <p class="when">August 2026 to December 2027</p>
         <p>Master of Information Systems Management, on a 25% merit scholarship.</p>
-        <p data-for="product"><b>Courses so far:</b> Product Management Essentials I and II, Design Strategy, Economic Analysis, Decision Making Under Uncertainty, Database Management</p>
+        <p data-for="product"><b>Courses so far:</b> Product Management Essentials I and II, Design Strategy, Economic Analysis, Decision Making Under Uncertainty, Intermediate Database Management</p>
         <p data-for="engineering"><b>Courses so far:</b> Intermediate Database Management, Python, Managing Disruptive Technologies, Decision Making Under Uncertainty</p>
         <p><b>Teaching:</b> from January 2027 I'm a teaching assistant for Product Management Essentials I in the School of Computer Science.</p>
       </article>
@@ -369,7 +346,8 @@
       <div data-for="engineering"><dt>Languages</dt><dd>Java, TypeScript, JavaScript, Python, SQL (Oracle)</dd></div>
       <div data-for="engineering"><dt>Frameworks and APIs</dt><dd>React, Next.js, Node.js, Spring Boot, GraphQL (Apollo Client), REST, PySpark, Hadoop</dd></div>
       <div data-for="engineering"><dt>Cloud and tools</dt><dd>AWS (Lambda, EC2, S3, SQS, SNS), Databricks, MongoDB, Git, CI/CD, Datadog, Kiro and Cursor</dd></div>
-      <div><dt>Certificates</dt><dd>Agile Scrum Master, Scrum Foundation Professional, Design Thinking, Databricks Lakehouse Fundamentals, Six Sigma White Belt</dd></div>
+      <div data-for="product"><dt>Certificates</dt><dd>Agile Scrum Master, Scrum Foundation Professional, Design Thinking</dd></div>
+      <div data-for="engineering"><dt>Certificate</dt><dd>Databricks Lakehouse Fundamentals</dd></div>
     </dl>
   </div>
 </section>
@@ -384,8 +362,6 @@
       <li style="--r:1.328"><img src="assets/img/folio/p-sintra.webp" width="1100" height="828" loading="lazy" alt="Pranav in a pink hoodie on the walls of Pena Palace"><span>Pena Palace, Sintra, June 2024</span></li>
       <li style="--r:.75"><img src="assets/img/folio/p-trafford.webp" width="750" height="1000" loading="lazy" alt="Pranav leaning on the home dugout under the Manchester United crest"><span>Old Trafford, June 2024</span></li>
       <li style="--r:.75"><img src="assets/img/folio/p-eggs.webp" width="750" height="1000" loading="lazy" alt="A plate of fried eggs with herbs in a strip of morning light"><span>Breakfast, June 2024</span></li>
-      <li style="--r:1.333"><img src="assets/img/folio/p-dean.webp" width="1100" height="825" loading="lazy" alt="Pranav on a footbridge in Dean Village, with a small river and old stone houses behind him"><span>Dean Village, Edinburgh</span></li>
-      <li style="--r:.75"><img src="assets/img/folio/p-rome.webp" width="750" height="1000" loading="lazy" alt="Rome at sunset, with church domes above the rooftops"><span>Rome, November 2025</span></li>
     </ul>
     <p class="go" style="margin-top:20px"><a href="https://www.instagram.com/virtu0sos/">More photos on Instagram</a></p>
   </div>
@@ -394,7 +370,7 @@
 <!-- Contact -->
 <section class="contact" id="contact" aria-labelledby="contact-h">
   <div class="wrap">
-    <h2 id="contact-h"><span data-for="product">If you're hiring a product intern for Summer 2027, I'd like to talk.</span><span data-for="engineering">If you're hiring a software intern for Summer 2027, I'd like to talk.</span></h2>
+    <h2 id="contact-h"><span data-for="product">If you're hiring a product intern for Summer&nbsp;2027, I'd like to talk.</span><span data-for="engineering">If you're hiring a software intern for Summer&nbsp;2027, I'd like to talk.</span></h2>
     <a class="mail" href="mailto:pranav.srusti@gmail.com">pranav.srusti@gmail.com</a>
     <ul class="contact-links">
       <li><a href="https://www.linkedin.com/in/pranavsrusti/">LinkedIn</a></li>
@@ -428,6 +404,21 @@
     <rect x="240" y="18" width="160" height="56" fill="none" stroke="currentColor" stroke-width="3"/>
     <text x="256" y="42" class="b">Discounts</text>
     <text x="256" y="62">second release</text>
+  </svg>
+</template>
+
+<template id="tpl-lookup">
+  <svg class="season" viewBox="0 0 420 300" role="img" aria-label="Two systems hold the same branches, but one row differs. One search now reads both.">
+    <rect x="20" y="20" width="176" height="150" fill="none" stroke="currentColor" stroke-width="3"/>
+    <rect x="224" y="20" width="176" height="150" fill="none" stroke="currentColor" stroke-width="3"/>
+    <text x="34" y="46" class="b">Old system</text><text x="238" y="46" class="b">SAP</text>
+    <g stroke="currentColor" class="thin"><path d="M34 70H130M34 94H150M34 142H120M238 70H334M238 94H354M238 142H324"/></g>
+    <rect x="28" y="106" width="160" height="24" fill="currentColor"/><rect x="232" y="106" width="160" height="24" fill="currentColor"/>
+    <text x="36" y="124" class="inv">one number</text><text x="240" y="124" class="inv">another number</text>
+    <path d="M108 170V204H210M312 170V204H210M210 204V226" fill="none" stroke="currentColor" stroke-width="3"/>
+    <path d="M203 219l7 9 7-9" fill="none" stroke="currentColor" stroke-width="3"/>
+    <rect x="80" y="232" width="260" height="46" fill="currentColor"/>
+    <text x="210" y="261" text-anchor="middle" class="inv b">One search, both records</text>
   </svg>
 </template>
 
