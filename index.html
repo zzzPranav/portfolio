@@ -34,6 +34,7 @@
   <div class="wrap top-in">
     <a class="name" href="#main">Pranav Srusti</a>
     <nav class="links" aria-label="Sections">
+      <a href="#projects">Projects</a>
       <a href="#contact">Contact</a>
     </nav>
     <a class="top-cv" data-cv href="assets/resume/Pranav_Srusti_Resume.pdf">Resume</a>
@@ -86,6 +87,120 @@
     <a href="#cribcheck"><b>CribCheck</b> Finding the county records behind a tenant's photo.</a>
   </div>
 </nav>
+
+<!-- NutriTrack: leads the product side -->
+<section class="nt" id="nutritrack" data-product="1" aria-labelledby="nt-h">
+  <div class="wrap">
+    <div class="nt-top">
+      <div>
+        <h2 id="nt-h">NutriTrack</h2>
+        <p class="big">People who track every meal still learn about a deficiency at their next blood test. NutriTrack warns them in about two weeks, and shows the cause in their own meals.</p>
+        <p class="note">My project across two product management courses at Carnegie Mellon, September to December 2026. It's a concept: the market sizes are my estimates, and it has no paying customers.</p>
+        <div class="acts">
+          <a class="btn" href="nutritrack.html#try">Try the prototype</a>
+          <a class="btn line" href="nutritrack.html">Read the case</a>
+        </div>
+      </div>
+      <ol class="phones">
+        <li><img class="phone" src="assets/lab/nutritrack/s13.webp" width="600" height="1340" loading="lazy" alt="Alert screen. Iron has been slipping: 7.1 mg a day on average against a target of 18."><span>It speaks up when iron slips</span></li>
+        <li><img class="phone" src="assets/lab/nutritrack/s14.webp" width="600" height="1340" loading="lazy" alt="Cause screen. Iced tea with 9 of 14 lunches, and little vitamin C at meals."><span>It finds the cause</span></li>
+        <li><img class="phone" src="assets/lab/nutritrack/s15.webp" width="600" height="1340" loading="lazy" alt="Plan screen with three easy food swaps for the week."><span>It suggests three swaps</span></li>
+      </ol>
+    </div>
+
+    <table class="calls">
+      <caption>The decisions, in the order I made them</caption>
+      <thead><tr><th scope="col">Question</th><th scope="col">My call</th><th scope="col">Reason</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Who is it for?</th><td>About 11 million adults aged 45 to 59 who log every day to stay healthy</td><td>Casual trackers are a bigger group, 19 million, but an alert needs steady logs.</td></tr>
+        <tr><th scope="row">What does it do that others don't?</th><td>Warns you without being asked, and explains why</td><td>Cronometer and MyFitnessPal show totals and leave you to notice.</td></tr>
+        <tr><th scope="row">What does it cost?</th><td>$69.99 a year</td><td>It sits between Cronometer Gold at $59.99 and MyFitnessPal Premium at $79.99.</td></tr>
+        <tr><th scope="row">How do people start?</th><td>A 14-day free trial, no free tier</td><td>The first alert takes 14 days of meals, so people see one before they pay.</td></tr>
+        <tr><th scope="row">What can a new member cost us?</th><td>$96 at most</td><td>That's a third of the $289 or so a member is modeled to bring in.</td></tr>
+        <tr><th scope="row">When do we stop spending?</th><td>Hold back the last $1.4 million of $11.5 million</td><td>It's released only if launch hits its targets, including 40% of trials turning into paid plans. The model turns its first profit in 2031 and hasn't paid back the money by then.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- Projects: Sproutable leads on the product side, CribCheck on the engineering side -->
+<section class="projects" id="projects" data-product="3" data-engineering="3" aria-labelledby="pr-h">
+  <div class="wrap">
+    <h2 id="pr-h"><span data-for="product">Two more, with teams</span><span data-for="engineering">Projects</span></h2>
+
+    <article class="sp" data-for="product" aria-labelledby="sp-h">
+      <figure>
+        <img src="assets/img/folio/sproutable-village.webp" width="1400" height="984" loading="lazy" alt="Sproutable's home screen in Spanish: a small drawn garden village with signs for the map, the community board, growing beds and growth.">
+        <figcaption>The team's app in Spanish. Each sign opens a part of the garden.</figcaption>
+      </figure>
+      <div>
+        <h3 id="sp-h">Sproutable</h3>
+        <p>A web app for community gardens, for a Design Strategy course. We began with our own guesses about what garden managers needed. I interviewed three of them, and we reset our assumptions around the problems they described.</p>
+        <p>Then I wrote the spec and built the first prototype. It's in English and Spanish, and it turns visits and harvests into reports managers can use when they apply for grants.</p>
+        <p class="go"><a href="https://github.com/zzzPranav/sproutable">Code on GitHub</a></p>
+      </div>
+    </article>
+
+    <article class="cc-p" data-for="product" aria-labelledby="ccp-h">
+      <div>
+        <h3 id="ccp-h">CribCheck</h3>
+        <p>An AI app that turns a tenant's photos of damage into a report a landlord can act on. Four of us built it in 24 hours at HackCMU. I built the lookup that adds public records on lead pipes, housing violations and area blood-lead rates.</p>
+        <p>The team's model was right 92% of the time when it flagged damage, but it found only 70% of the damage that was there. So nothing in the report counts as a claim until a person confirms it.</p>
+        <p class="go"><a href="cribcheck.html">Read the case</a> <a href="https://github.com/Grbmax/gotplacestobe">Code on GitHub</a></p>
+      </div>
+      <figure>
+        <img src="assets/lab/cribcheck/app-confirm.webp" width="780" height="208" loading="lazy" alt="CribCheck report item marked Unreviewed, not a claim, with Confirm and Dispute buttons.">
+        <figcaption>From the app's sample report.</figcaption>
+      </figure>
+    </article>
+
+    <article class="cc-e" id="cribcheck" data-for="engineering" aria-labelledby="cce-h">
+      <div class="cc-e-text">
+        <h3 id="cce-h">CribCheck</h3>
+        <p>Tenants photograph damage and get a report a landlord can act on. Four of us built it in 24 hours at HackCMU, in Next.js, TypeScript and MongoDB. I built the address lookup and parts of the interface.</p>
+        <p>The lookup takes an address and pulls Allegheny County's open data into the report:</p>
+        <ul class="ticks">
+          <li>lead pipe records from the water authority</li>
+          <li>housing inspections and violations</li>
+          <li>blood-lead rates by ZIP code and census tract, always for the area and never for one home</li>
+        </ul>
+        <p>The team's damage model reached 92.1% precision and 70.0% recall on photos it hadn't seen.</p>
+        <p class="go"><a href="cribcheck.html">Read the case</a> <a href="https://github.com/Grbmax/gotplacestobe/blob/main/src/lib/pgh.ts">The lookup on GitHub</a></p>
+      </div>
+      <figure class="code">
+        <pre tabindex="0"><code>function looksLikeLeadLine(row?: Rec | null) {
+  if (!row) return false;
+  const blob = `${asText(row.public_status)} ${asText(
+    row.private_status)}`.toUpperCase();
+  if (!blob.includes("LEAD")) return false;
+  if (/\bNON[- ]?LEAD\b/.test(blob) &amp;&amp;
+      !/\bLEAD\b/.test(blob.replace(/NON[- ]?LEAD/g, "")))
+    return false;
+  return true;
+}</code></pre>
+        <figcaption>A small bug I didn't want to ship. Pipe records can say LEAD or NON-LEAD, and searching for "lead" matches both. Each address also has two pipes, the city's and the owner's, so one can be safe while the other isn't. <a href="https://github.com/Grbmax/gotplacestobe/blob/main/src/lib/water.ts">water.ts</a></figcaption>
+      </figure>
+    </article>
+
+    <article class="sp sp-e" data-for="engineering" aria-labelledby="spe-h">
+      <figure>
+        <img src="assets/img/folio/sproutable-impact.webp" width="1400" height="984" loading="lazy" alt="Sproutable's impact page in Spanish, with charts of garden visits and harvest by month.">
+        <figcaption>The grant report page, with sample data.</figcaption>
+      </figure>
+      <div>
+        <h3 id="spe-h">Sproutable</h3>
+        <p>A community garden app from a team project. I built the first working version: sign-in, events, member approvals and grant reports, in English and Spanish.</p>
+        <p>Next.js, TypeScript and Mapbox.</p>
+        <p class="go"><a href="https://github.com/zzzPranav/sproutable">Code on GitHub</a></p>
+      </div>
+    </article>
+
+    <ul class="also" data-for="product">
+      <li><b>Pricing GTA VI</b> An economics memo on whether $79.99 prices the copy or the platform, with sliders to test the assumptions. <a href="https://zzzpranav.github.io/take-two-economics/">Read the memo</a></li>
+      <li><b>SATHI</b> For a nonprofit that helps missing children, I digitized handwritten records and found patterns by hour and season. They led to changes in patrols.</li>
+    </ul>
+  </div>
+</section>
 
 <!-- Contact -->
 <section class="contact" id="contact" aria-labelledby="contact-h">

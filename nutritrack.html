@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en" data-side="product">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NutriTrack, a product case | Pranav Srusti</title>
+  <meta name="description" content="How I took a nutrition app from customer problem to price, launch plan, roadmap and a five-year P&amp;L. With a prototype you can use.">
+  <link rel="canonical" href="https://pranavsrusti.vercel.app/nutritrack.html">
+  <meta property="og:title" content="NutriTrack, a product case by Pranav Srusti">
+  <meta property="og:description" content="From customer problem to price, launch plan, roadmap and a five-year P&amp;L. With a prototype you can use.">
+  <meta property="og:image" content="https://pranavsrusti.vercel.app/assets/img/og-card.png">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body class="case">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top case-top">
+  <div class="wrap top-in">
+    <a class="name" href="index.html">Pranav Srusti</a>
+    <nav class="links" aria-label="Site"><a href="index.html#projects">All projects</a></nav>
+    <a class="top-cv" href="assets/resume/Pranav_Srusti_Resume.pdf">Resume</a>
+  </div>
+</header>
+
+<main id="main">
+<div class="case-hero">
+  <div class="wrap">
+    <h1>NutriTrack</h1>
+    <p class="big">An app that tells people who track their food when a nutrient is slipping, why it's happening, and what to eat this week to fix it.</p>
+    <dl class="facts">
+      <div><dt>My part</dt><dd>All of it: problem, prototype, price, launch plan, roadmap and financial model</dd></div>
+      <div><dt>Where</dt><dd>Product Management Essentials I and II, Carnegie Mellon</dd></div>
+      <div><dt>When</dt><dd>September to December 2026</dd></div>
+    </dl>
+  </div>
+</div>
+
+<section id="try">
+  <div class="wrap">
+    <h2>Try it</h2>
+    <p class="big">You're Sarah, 48. You run, you eat well, and you just went mostly plant-based. Answer four questions, log lunch, and see what the app notices.</p>
+    <div class="stage">
+      <iframe src="assets/lab/nutritrack/prototype.html" title="NutriTrack prototype. Click through it like an app." loading="lazy"></iframe>
+      <ol class="phones">
+        <li><img class="phone" src="assets/lab/nutritrack/s13.webp" width="600" height="1340" loading="lazy" alt="Alert: iron has been slipping, 7.1 mg a day against a target of 18."><span>It speaks up when iron slips</span></li>
+        <li><img class="phone" src="assets/lab/nutritrack/s14.webp" width="600" height="1340" loading="lazy" alt="Cause: iced tea with 9 of 14 lunches and little vitamin C."><span>It finds the cause</span></li>
+        <li><img class="phone" src="assets/lab/nutritrack/s15.webp" width="600" height="1340" loading="lazy" alt="Plan: three easy food swaps for the week."><span>It suggests three swaps</span></li>
+      </ol>
+      <a class="btn" href="assets/lab/nutritrack/prototype.html">Open the prototype</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap cols">
+    <h2>The problem</h2>
+    <div>
+      <p>Food apps are good at totals. They'll tell you how much iron you ate today. They won't tell you that it has been low for two weeks, or that the iced tea you drink with lunch is part of the reason.</p>
+      <p>So people who do everything right still find out from a blood test, often months later. Cronometer, the most detailed tracker I looked at, sends reminders to log. In October 2025 its users were <a href="https://forums.cronometer.com/discussion/6862/push-notifications-and-alerts">still asking for nutrient alerts</a>.</p>
+      <p>I set one success measure for the product: how long it takes someone to spot a gap.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap cols">
+    <h2>Who it's for</h2>
+    <div>
+      <p>The easy choice was the biggest group. I passed on it, because an alert is only as good as the log behind it, and casual trackers skip days.</p>
+      <table class="t stack" style="margin-top:26px">
+        <caption>Group sizes are my estimates. No source splits the market this way.</caption>
+        <thead><tr><th scope="col">Group</th><th scope="col">Size</th><th scope="col">How they track</th><th scope="col">Why or why not</th></tr></thead>
+        <tbody>
+          <tr class="pick"><th scope="row">Preventing a condition, 45 to 59</th><td class="n">About 11 million</td><td>Every day</td><td>Chosen. Steady logs, and the most to lose from a gap nobody notices.</td></tr>
+          <tr><th scope="row">Casual wellness, 30 to 44</th><td class="n">About 19 million</td><td>On and off</td><td>The largest group, but there's too little data for an alert to work.</td></tr>
+          <tr><th scope="row">Athletes, 18 to 29</th><td class="n">About 8 million</td><td>Through a wearable</td><td>Keen and willing to pay, with less at stake than the first group.</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:20px">Inside that group I start with people at a moment of change: a borderline blood test, or a new way of eating. They're already looking for answers.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap cols">
+    <h2>Where it fits</h2>
+    <div>
+      <p>I compared the options on two questions. Does it notice a problem without being asked? And does it tell you what to do?</p>
+      <svg class="map" viewBox="0 0 700 470" role="img" aria-label="Positioning map. Diet apps such as MyFitnessPal are low on both questions. Cronometer Gold is a little higher. An annual blood test gives advice but only once a year. NutriTrack aims for the empty corner: it notices on its own and gives the cause and a fix." style="margin-top:24px">
+        <rect x="350" y="20" width="330" height="190" fill="var(--side)" opacity=".18"/>
+        <rect x="20" y="20" width="660" height="380" fill="none" stroke="var(--ink)" stroke-width="2"/>
+        <path d="M350 20V400M20 210H680" stroke="var(--rule)" stroke-width="2"/>
+        <circle cx="119" cy="286" r="8" fill="var(--ink)"/><text x="136" y="291">Diet apps</text><text x="136" y="311" class="q wide">such as MyFitnessPal</text>
+        <circle cx="251" cy="210" r="8" fill="var(--ink)"/><text x="251" y="240" text-anchor="middle">Cronometer Gold</text>
+        <circle cx="185" cy="134" r="8" fill="var(--ink)"/><text x="202" y="139">Yearly blood test</text>
+        <rect x="586" y="46" width="24" height="24" fill="var(--side)" stroke="var(--ink)" stroke-width="3"/><text x="598" y="96" text-anchor="middle" font-weight="700">NutriTrack</text>
+        <text x="30" y="42" class="q">Gives the cause and a fix</text><text x="30" y="390" class="q">Totals only</text>
+        <text x="20" y="426" class="q">Only when you look</text><text x="680" y="426" text-anchor="end" class="q">On its own, in about 14 days</text>
+      </svg>
+      <p style="margin-top:14px">The corner I wanted was empty. It won't stay empty for long: a bigger app could copy the alerts within a year. What's hard to copy is each member's record of meals next to lab results, so the roadmap is built to grow that.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap cols">
+    <h2>What it costs</h2>
+    <div>
+      <p>I priced it two ways and picked a point both could support.</p>
+      <svg class="price" viewBox="0 0 780 210" role="img" aria-label="Price line in dollars a year. Cronometer Gold is 59.99, NutriTrack is 69.99 and MyFitnessPal Premium is 79.99. The value method gives a range of about 42 to 85 dollars. The comparison method gives a ceiling of about 98 dollars." style="margin-top:22px">
+        <rect x="70.5" y="100" width="489.8" height="22" fill="var(--side)" opacity=".25"/>
+        <path d="M20 111H760" stroke="var(--ink)" stroke-width="2"/>
+        <g stroke="var(--ink)" stroke-width="2"><path d="M274.3 86V111M505.5 86V111M717.4 96V126"/></g>
+        <circle cx="274.3" cy="111" r="7" fill="var(--ink)"/><circle cx="505.5" cy="111" r="7" fill="var(--ink)"/>
+        <rect x="378" y="99" width="24" height="24" fill="var(--side)" stroke="var(--ink)" stroke-width="3"/>
+        <text x="274.3" y="54" text-anchor="middle">$59.99</text><text x="274.3" y="74" text-anchor="middle" class="q">Cronometer Gold</text>
+        <text x="389.9" y="26" text-anchor="middle" font-weight="700" font-size="22">$69.99</text><text x="389.9" y="46" text-anchor="middle" font-weight="700">NutriTrack</text><path d="M389.9 56V97" stroke="var(--ink)" stroke-width="2"/>
+        <text x="505.5" y="54" text-anchor="middle">$79.99</text><text x="505.5" y="74" text-anchor="middle" class="q">MyFitnessPal Premium</text>
+        <text x="70.5" y="150" class="q">Worth 10% to 20% of the value</text><text x="70.5" y="168" class="q">a member gets: $42 to $85</text>
+        <text x="760" y="150" text-anchor="end" class="q">Cronometer's price plus what</text><text x="760" y="168" text-anchor="end" class="q">we add, less what we lack: $98</text>
+      </svg>
+      <ul class="price-list">
+        <li><b>$98</b> Ceiling: Cronometer's price plus what we add, less what we lack</li>
+        <li><b>$79.99</b> MyFitnessPal Premium</li>
+        <li class="us"><b>$69.99</b> NutriTrack</li>
+        <li><b>$59.99</b> Cronometer Gold</li>
+        <li><b>$42 to $85</b> 10% to 20% of the value a member gets</li>
+      </ul>
+      <p style="margin-top:14px">There's no free tier. Every meal photo costs money to read, and splitting off the alerts would leave a cheap plan that Cronometer already sells. The price is still a guess until people pay it, so $59.99 and $79.99 would both be tested after launch.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap cols">
+    <h2>How it launches</h2>
+    <div>
+      <p>The product has to sell itself. At about $87 a year from each member, there's no room for a sales call.</p>
+      <h3>Free for 14 days, on purpose</h3>
+      <p>The first alert needs 14 days of meals. The trial is just as long, so people see one before they're charged.</p>
+      <h3>$96 is the most a new member can cost</h3>
+      <p>With 30% of members leaving each year, one is modeled to bring in about $289 before they go. A third of that is $96. The plan spends $27 to $32.</p>
+      <h3>Dietitians and doctors spread the word</h3>
+      <p>They see many patients with borderline results. They'd get a free handout for patients and a code that stretches the trial to 30 days.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 style="margin-bottom:34px">What comes when</h2>
+    <ol class="road">
+      <li><b>v1.0</b><span>May 2028</span><p>Photo logging, 14-day alerts, the reason why, and a weekly plan of three swaps.</p></li>
+      <li><b>v1.1</b><span>2029</span><p>Better food recognition and alert timing, learned from members' corrections.</p></li>
+      <li><b>v2.0 and NutriTrack Plan</b><span>2030</span><p>Import past lab results. Launch a paid add-on for weekly meals and groceries, because the next question after "eat more lentils" is what to cook.</p></li>
+      <li><b>v3.0</b><span>2031</span><p>A forecast of where a lab value is heading, and a summary to share with a doctor.</p></li>
+    </ol>
+    <p style="max-width:70ch;margin-top:30px">I weighed two other moves for 2030. An AI coach waits until 2031, when there's enough member data to keep its advice safe. I passed on a version for adults on GLP-1 medication: their problem is eating too little, and this product wasn't built for that.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap cols">
+    <div>
+      <h2>Does it make money?</h2>
+      <p class="big">Barely, and late. That's the most useful thing the model told me.</p>
+    </div>
+    <div>
+      <p class="key"><span>Spending</span><span>Revenue</span></p>
+      <div class="pl" role="table" aria-label="Spending and revenue by year">
+        <div role="row"><b role="rowheader">2027</b><p role="cell"><i style="--v:1"></i>$7.09M</p><p role="cell"><i style="--v:0"></i>$0</p></div>
+        <div role="row"><b role="rowheader">2028</b><p role="cell"><i style="--v:.435"></i>$3.09M</p><p role="cell"><i style="--v:.01"></i>$0.07M</p></div>
+        <div role="row"><b role="rowheader">2029</b><p role="cell"><i style="--v:.154"></i>$1.09M</p><p role="cell"><i style="--v:.045"></i>$0.32M</p></div>
+        <div role="row"><b role="rowheader">2030</b><p role="cell"><i style="--v:.175"></i>$1.24M</p><p role="cell"><i style="--v:.09"></i>$0.64M</p></div>
+        <div role="row"><b role="rowheader">2031</b><p role="cell"><i style="--v:.267"></i>$1.89M</p><p role="cell"><i style="--v:.269"></i>$1.91M</p></div>
+      </div>
+      <p style="margin-top:26px">It needs $11.5 million over five years. In 2031, with 22,000 members, it makes its first profit: $14,189. Most of the money goes into the build, before the first sale, so cutting costs after launch can't fix it.</p>
+      <table class="t" style="margin-top:28px">
+        <caption>What would have to change</caption>
+        <thead><tr><th scope="col">If this happens</th><th scope="col">Profit margin in 2031</th><th scope="col">Return over five years</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">The plan as written</th><td>0.7%</td><td class="n">-79.7%</td></tr>
+          <tr><th scope="row">Price goes to $79.99</th><td>4.3%</td><td class="n">-78.3%</td></tr>
+          <tr><th scope="row">33,000 members, not 22,000</th><td>15.6%</td><td class="n">-71.1%</td></tr>
+          <tr><th scope="row">Both</th><td>17.6%</td><td class="n">-69.3%</td></tr>
+        </tbody>
+      </table>
+      <h3>What I'd tell an investor</h3>
+      <p>Release $10.1 million first. Hold the last $1.4 million until the end of 2028, and only release it if 40% of trials become paid plans, the launch reaches 1,222 members, and photo logging saves the time we think it does.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap cols">
+    <h2>What's still a guess</h2>
+    <div>
+      <ul class="ticks">
+        <li>I did no user interviews for this one. The first thing to do next is put the prototype in front of people from the target group.</li>
+        <li>The 40% trial conversion is the middle figure for health and fitness apps, not a number we've earned.</li>
+        <li>The value of each benefit rests on my own assumptions about time saved and tests avoided.</li>
+        <li>It guides food choices and never diagnoses. Where that line sits would need a clinician's review.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="wrap next">
+  <a class="btn" href="index.html#work">See my work at Nutrien</a>
+  <a class="btn line" href="cribcheck.html">Next: CribCheck</a>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap foot-in"><a href="mailto:pranav.srusti@gmail.com">pranav.srusti@gmail.com</a><a href="#main">Back to top</a></div></footer>
+</body>
+</html>
