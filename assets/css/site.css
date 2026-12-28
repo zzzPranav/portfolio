@@ -311,6 +311,34 @@ figcaption { margin-top: 10px; color: var(--soft); font-size: 15px; line-height:
   .code pre { margin-inline: calc(var(--gap) * -1); padding: 20px var(--gap); border-radius: 0; font-size: 13.5px; }
 }
 
+/* Background */
+.bg { padding: clamp(52px, 7vw, 92px) 0; border-top: 1px solid var(--rule); }
+.edu { display: grid; grid-template-columns: 1fr 1fr; gap: 32px clamp(28px, 5vw, 80px); margin-top: 32px; }
+.edu h3 { font-size: 25px; line-height: 1.15; letter-spacing: -.015em; }
+.edu p { margin-top: 10px; }
+.edu .when { margin-top: 2px; color: var(--soft); }
+.skills { margin-top: clamp(32px, 4vw, 52px); }
+.skills div { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 4px clamp(28px, 4vw, 64px); padding: 14px 0; border-top: 1px solid var(--rule); }
+.skills dt { font-weight: 700; }
+@media (max-width: 860px) { .edu { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 700px) { .bg { padding: 44px 0; } .skills div { grid-template-columns: minmax(0, 1fr); } }
+
+/* Photos */
+.away { padding: clamp(52px, 7vw, 92px) 0; border-top: 1px solid var(--rule); }
+.pics { display: grid; gap: 26px 18px; margin-top: 30px; }
+@media (min-width: 861px) { .pics { display: grid; grid-template-columns: .75fr 1.33fr .75fr; } }
+.pics img { width: 100%; aspect-ratio: var(--r); object-fit: cover; }
+.pics span { display: block; margin-top: 7px; color: var(--soft); font-size: 15px; }
+@media (max-width: 860px) {
+  .pics { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 12px; }
+  .pics li:nth-child(2), .pics li:nth-child(5) { grid-column: 1 / -1; }
+  .pics li:nth-child(2) { order: -1; }
+  .pics li:nth-child(4) { order: 1; }
+  .pics li:nth-child(6) { order: 1; }
+  .pics li:nth-child(5) { order: 2; }
+}
+@media (max-width: 700px) { .away { padding: 44px 0; } }
+
 /* Case pages (nutritrack.html, cribcheck.html) */
 .case-top .top-in { justify-content: flex-start; }
 .case-top .top-cv { margin-left: auto; }
