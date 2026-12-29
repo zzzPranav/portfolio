@@ -45,9 +45,9 @@
     <div>
       <p>A photo shows one wall. The county keeps records on the building around it. My lookup takes an address, finds it in Allegheny County's open data, and adds what it finds to the report.</p>
       <h3>Matching the address</h3>
-      <p>People type addresses in many ways. The lookup drops endings like ST and AVE, then needs the house number and every other street word to match a county parcel. The parcel number then finds the pipe record.</p>
+      <p>People type addresses in many ways. The lookup drops endings like ST and AVE, then needs the house number and every street word of three letters or more to match a county parcel. The parcel number then finds the pipe record.</p>
       <h3>Saying what it doesn't know</h3>
-      <p>If the county has no year built for a house, the lookup estimates one from its neighbors on the street, and says it's an estimate. If the county's service is down, the report says that too, and the photos still work.</p>
+      <p>If the county has no year built for a house, the lookup estimates one from its neighbors on the street, and says it's an estimate. If there's no pipe record, the report tells the tenant to treat the pipe as unknown until the utility confirms it.</p>
       <h3>Not every "lead" means lead</h3>
       <p>A pipe marked NON-LEAD still contains the word. Searching for it would have flagged safe pipes.</p>
       <table class="t leadt" style="margin:20px 0 24px">
@@ -92,7 +92,7 @@
           <tr><th scope="row">Recall</th><td>70.0%</td><td>It misses about 3 in 10 real problems.</td></tr>
         </tbody>
       </table>
-      <p style="margin-top:20px">High precision keeps false alarms away from landlords. The cost is in the misses, and hard-to-see mold is the weak spot. A person confirms or disputes every flag, and still has to look for what the model missed.</p>
+      <p style="margin-top:20px">High precision means fewer false alarms for landlords. The cost is in the misses, and hard-to-see mold is the weak spot. A person confirms or disputes every flag, and still has to look for what the model missed.</p>
     </div>
   </div>
 </section>

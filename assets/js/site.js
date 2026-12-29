@@ -46,7 +46,7 @@
       root.style.scrollBehavior = '';
     };
     if (document.startViewTransition && !calm) document.startViewTransition(change); else change();
-    history.replaceState(null, '', next === 'engineering' ? '?engineering' : location.pathname);
+    try { history.replaceState(null, '', next === 'engineering' ? '?engineering' : location.pathname); } catch (e) { /* some previews don't allow it */ }
   }
   $$('[data-set]').forEach((b) => b.addEventListener('click', () => setSide(b.dataset.set)));
   arrange();
