@@ -52,9 +52,7 @@
   arrange();
   if (location.hash && $(location.hash)) $(location.hash).scrollIntoView();
 
-  [['.season-slot', '#tpl-season'], ['.lookup-slot', '#tpl-lookup']].forEach(([slot, tpl]) => {
-    if ($(slot)) $(slot).innerHTML = $(tpl).innerHTML;
-  });
+  if ($('.season-slot')) $('.season-slot').innerHTML = $('#tpl-season').innerHTML;
 
   /* ---- the 60-second tour ---- */
   const phone = (src, alt) => `<img class="phone" src="${src}" width="600" height="1340" alt="${alt}">`;
@@ -68,14 +66,14 @@
   const TOUR = {
     product: [
       { pic: phone('assets/lab/nutritrack/s13.webp', 'NutriTrack alert: iron has been slipping'), h: 'A product concept, from problem to P&L', p: "NutriTrack is a course project: an app that tells people when a nutrient is slipping, and why. I chose who it's for, priced it at $69.99 a year, planned the launch and built the five-year P&L.", to: 'nutritrack', more: 'See the decisions' },
-      { pic: $('#tpl-season').innerHTML, h: 'Leaving discounts out to make the season', p: 'At Nutrien, farm supplies sell in one window a year. I got stakeholders to move discounts to a second release, so the crop planning tool launched in time, with staff trained.', to: 'season', more: 'Read what happened' },
-      { pic: $('#tpl-lookup').innerHTML, h: 'Two people, both sure, both wrong', p: 'They were arguing over branch numbers that had drifted apart in two systems. I led a 4-day build of one search over both. It went live for a 150-person group.', to: 'lookup', more: 'Read what happened' },
-      { pic: '<img src="assets/img/folio/sproutable-village.webp" width="1400" height="984" alt="Sproutable, a community garden app">', h: 'Asking before building', p: 'For a team project I interviewed three community garden managers, reset our first assumptions, then wrote the spec and built the first prototype in English and Spanish.', to: 'projects', more: 'See the projects' },
+      { pic: '<div class="t-bars"><p><b>Before</b><i style="width:100%"></i></p><p><b>After</b><i style="width:50%"></i></p></div>', h: 'Compliance turnaround, cut in half', p: "At Nutrien I wrote the PRDs and user stories for a form that replaced typing orders into the ERP. It handles about 70 work orders a week.", to: 'compliance', more: 'Read what changed' },
+      { pic: $('#tpl-season').innerHTML, h: 'Leaving discounts out to make the season', p: 'Farm supplies sell in one window a year. I got stakeholders to move discounts to a second release, so the crop planning tool launched in time, with staff trained.', to: 'season', more: 'Read what happened' },
+      { pic: '<img class="whole" src="assets/img/folio/sproutable-village.webp" width="1400" height="984" alt="Sproutable, a community garden app">', h: 'Three interviews, then the spec', p: 'For a team project I interviewed three community garden managers, reset our first assumptions, then wrote the spec and built the first prototype in English and Spanish.', to: 'projects', more: 'See the projects' },
       lastCard('product management')
     ],
     engineering: [
       { pic: '<div class="t-bars"><p><b>17 s</b><i style="width:100%"></i></p><p><b>4 s</b><i style="width:23.5%"></i></p></div>', h: 'From 17 seconds to 4', p: "Nutrien's farm planning app was slow to load on low-memory iPads. I fixed it with list virtualization, React render fixes and faster GraphQL calls.", to: 'speed', more: 'Feel the difference' },
-      { pic: '<div class="t-bugs"><b>7+ bugs a week</b><p><i></i><i></i><i></i><i></i><i></i><i></i><i></i></p><b>1 or 2 a week</b><p><i></i><i></i></p></div>', h: 'Rebuild it, stop patching', p: 'Auto-save kept breaking. I made the case for a rewrite, shipped it on time, and recurring bugs fell from 7+ a week to 1 or 2.', to: 'rebuild', more: 'See the work' },
+      { pic: '<div class="t-bugs"><b>7+ bugs a week</b><p><i></i><i></i><i></i><i></i><i></i><i></i><i></i></p><b>1 or 2 a week</b><p><i></i><i></i></p></div>', h: 'Auto-save, rebuilt', p: 'Auto-save kept breaking. I made the case for a rewrite, shipped it on time, and recurring bugs fell from 7+ a week to 1 or 2.', to: 'rebuild', more: 'See the work' },
       { pic: '<div class="t-bars"><p><b>47%</b><i style="width:47%"></i></p><p><b>78%</b><i style="width:78%"></i></p></div>', h: 'Test coverage, 47% to 78%', p: "I raised coverage of the team's React and TypeScript package and set the testing standard for its pull requests.", to: 'work', more: 'See the work' },
       { pic: phone('assets/lab/cribcheck/app-home.webp', 'CribCheck home screen'), h: 'County records in a 24-hour hackathon', p: "CribCheck turns a tenant's photo of damage into a report. I built the lookup that adds records on lead pipes, housing violations and area blood-lead rates.", to: 'cribcheck', more: 'See how it works' },
       lastCard('software engineering')
@@ -138,8 +136,10 @@
     });
     let run = 0;
     lanes[0].rows.forEach((r) => r.classList.add('off')); /* the still picture: 4 seconds in */
+    $('.rows').dataset.note = 'Still blank';
     go.addEventListener('click', () => {
       const id = ++run, t0 = performance.now();
+      delete $('.rows').dataset.note;
       go.textContent = 'Start again';
       $('.race figcaption').textContent = "Running in real time. These are stand-ins, not Nutrien's app.";
       (function tick(now) {
@@ -149,7 +149,7 @@
           const part = Math.min(1, t / l.secs);
           l.out.textContent = Math.max(0, Math.min(t, l.secs)).toFixed(1) + ' s';
           /* nothing shows for the first stretch, the way a slow page really feels */
-          const shown = Math.floor(Math.max(0, (part - .55) / .45) * N);
+          const shown = Math.round(Math.max(0, (part - .55) / .45) * N);
           l.rows.forEach((r, i) => r.classList.toggle('off', i >= shown));
         });
         if (t < 17) requestAnimationFrame(tick);

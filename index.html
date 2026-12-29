@@ -57,7 +57,7 @@
         <span data-for="product">I'm Pranav Srusti, a software engineer moving into product management.</span>
         <span data-for="engineering">I'm Pranav Srusti, a software engineer who has shipped farm software for four years.</span>
       </h1>
-      <p class="lede" data-for="product">I spent four years building farm software at Nutrien and John Deere, writing PRDs as well as code. In my master's at Carnegie Mellon I've taken a nutrition app concept from customer problem to price, launch plan and five-year P&amp;L. From January I'm a teaching assistant for the first of those product courses.</p>
+      <p class="lede" data-for="product">I spent four years building farm software at Nutrien and John Deere, writing PRDs as well as code. In my master's at Carnegie Mellon I've taken a nutrition app concept from customer problem to price, launch plan and five-year P&amp;L. From January I'm a teaching assistant for the course it started in.</p>
       <p class="lede" data-for="engineering">At Nutrien I worked in React and TypeScript on farm planning apps. At John Deere I built Java services and PySpark pipelines on AWS. Now I'm in a master's program in information systems at Carnegie Mellon.</p>
       <div class="acts">
         <a class="btn" data-cv href="assets/resume/Pranav_Srusti_Resume.pdf">Open resume</a>
@@ -80,14 +80,14 @@
 
 <nav class="start" aria-label="Good places to start">
   <div class="wrap start-in" data-for="product">
-    <a href="#nutritrack"><b>NutriTrack</b> A course concept, from customer problem to five-year P&amp;L. You can use the prototype.</a>
-    <a href="#season"><b>Leaving discounts out</b> How a crop planning tool made its once-a-year buying season.</a>
-    <a href="#lookup"><b>Two people, both wrong</b> The argument that turned into a lookup tool for a 150-person group.</a>
+    <a href="#nutritrack"><b>NutriTrack</b> A course project I took from customer problem to price, launch plan and P&amp;L. You can use the prototype.</a>
+    <a href="#compliance"><b>Compliance form, Nutrien</b> I wrote the PRDs. Turnaround halved on about 70 work orders a week.</a>
+    <a href="#season"><b>Crop planning launch, Nutrien</b> I got discounts moved to a second release, so it made the once-a-year buying season.</a>
   </div>
   <div class="wrap start-in" data-for="engineering">
-    <a href="#speed"><b>17 seconds to 4</b> Cutting a farm planning app's load time on low-memory iPads.</a>
-    <a href="#rebuild"><b>Auto-save, rebuilt</b> From 7+ recurring bugs a week to 1 or 2.</a>
-    <a href="#cribcheck"><b>CribCheck</b> Finding the county records behind a tenant's photo.</a>
+    <a href="#speed"><b>17 seconds to 4, Nutrien</b> Cutting a farm planning app's load time on low-memory iPads.</a>
+    <a href="#rebuild"><b>Auto-save rebuilt, Nutrien</b> Recurring bugs fell from 7+ a week to 1 or&nbsp;2.</a>
+    <a href="#cribcheck"><b>CribCheck, HackCMU</b> The lookup that finds county records for a tenant's address.</a>
   </div>
 </nav>
 
@@ -96,11 +96,11 @@
   <div class="wrap nt-top">
     <div>
       <h2 id="nt-h">NutriTrack</h2>
-      <p class="big">A concept for an app that warns people when a nutrient is slipping, and shows the cause in their own meals. I built the whole case over two product management courses.</p>
+      <p class="big">A concept for an app that warns people when a nutrient is slipping, and shows the cause in their own meals. My project across two product management courses.</p>
       <dl class="calls">
-        <div><dt>Who is it for?</dt><dd><b>11 million people, 45 to 59, who log every day.</b> I passed on 19 million casual trackers, because an alert needs steady logs. Both sizes are my estimates.</dd></div>
-        <div><dt>What does it cost?</dt><dd><b>$69.99 a year, after 14 free days.</b> That's between Cronometer Gold and MyFitnessPal Premium, and about 16% of the value I estimate a member gets.</dd></div>
-        <div><dt>When do we stop spending?</dt><dd><b>Hold back the last $1.4 million of $11.5 million.</b> It's released only if launch hits its targets, including 40% of trials turning into paid plans.</dd></div>
+        <div><dt>Who is it for?</dt><dd><b>People aged 45 to 59 who log every day.</b> I estimate 11 million of them. I passed on a bigger casual group, because an alert needs steady logs.</dd></div>
+        <div><dt>What does it cost?</dt><dd><b>$69.99 a year, after 14 free days.</b> That's $10 above Cronometer Gold and $10 below MyFitnessPal Premium.</dd></div>
+        <div><dt>When do we stop spending?</dt><dd><b>Hold back the last $1.4 million of $11.5 million.</b> Release it only if launch hits its targets, including 40% of trials turning into paid plans. My model doesn't pay back within five years, and I haven't tested it with users yet.</dd></div>
       </dl>
       <div class="acts">
         <a class="btn" href="nutritrack.html#try">Try the prototype</a>
@@ -124,9 +124,9 @@
       <button type="button" class="btn js-only" id="race-go">Run both from zero</button>
     </div>
     <figure class="race" id="race">
-      <div class="lane" data-secs="17"><p><b>Before</b> <output aria-live="off">4.0 s</output></p><div class="pad"><div class="rows"></div></div></div>
-      <div class="lane" data-secs="4"><p><b>After</b> <output aria-live="off">4.0 s</output></p><div class="pad"><div class="rows"></div></div></div>
-      <figcaption>Both screens, 4 seconds in. The left one has 13 seconds to go. These are stand-ins, not Nutrien's app.</figcaption>
+      <div class="lane" data-secs="17"><p><b>Before</b> <output aria-live="off">17 s</output></p><div class="pad"><div class="rows"></div></div></div>
+      <div class="lane" data-secs="4"><p><b>After</b> <output aria-live="off">4 s</output></p><div class="pad"><div class="rows"></div></div></div>
+      <figcaption>The two screens after 4 seconds. They're stand-ins, not Nutrien's app.</figcaption>
     </figure>
   </div>
 </section>
@@ -152,11 +152,20 @@
             </div>
             <div class="slot season-slot"></div>
           </article>
+          <article class="lead" id="compliance">
+            <div>
+              <h4>A form that halved compliance turnaround</h4>
+              <p>I wrote the PRDs, user stories and acceptance criteria for moving chemical and fertilizer orders into Nutrien's new Digital Hub. It handles about 70 work orders a week.</p>
+            </div>
+            <dl class="ba">
+              <div><dt>Before</dt><dd>Crop consultants typed each order into the ERP by hand.</dd></div>
+              <div><dt>After</dt><dd>The form fetches the permit and the work order, and blocks bad entries. <b>Turnaround is half what it was.</b></dd></div>
+            </dl>
+          </article>
           <table class="sys two-col">
-            <thead><tr><th scope="col">What I did</th><th scope="col">What came of it</th></tr></thead>
+            <thead><tr><th scope="col">What I did</th><th scope="col">Result</th></tr></thead>
             <tbody>
-            <tr><th scope="row">Requirements for a compliance form<span>I wrote the PRDs and user stories for a form that fetches permits and blocks bad entries. Crop consultants used to type these chemical and fertilizer orders into the ERP by hand.</span></th><td>Turnaround cut in half, on about 70 work orders a week</td></tr>
-            <tr><th scope="row">The case for rebuilding auto-save<span>The plan was to patch it again. I argued for a rebuild, and we shipped on time.</span></th><td>Recurring bugs down from 7+ a week to 1 or 2</td></tr>
+              <tr><th scope="row">The case for rebuilding auto-save<span>The plan was to patch it again. I argued for a rebuild, and we shipped on time.</span></th><td>Recurring bugs down from 7+ a week to 1 or&nbsp;2</td></tr>
             </tbody>
           </table>
         </div>
@@ -165,22 +174,21 @@
       <div class="job same">
         <header>
           <p class="when"><b>Associate Software Engineer</b> June 2023 to October 2025</p>
+          <p>I joined as the 5th person on Nutrien's India team, which grew past 30. I set up handoffs with the U.S. teams and trained new hires on farming.</p>
         </header>
         <div>
-          <article class="lead" id="lookup">
+          <article class="lead plain" id="lookup">
+            <h4>Two people, both sure, both wrong</h4>
             <div>
-              <h4>Two people, both sure, both wrong</h4>
               <p>During a move to SAP, a product owner and a tester were arguing over branch numbers. Neither was right, because the old and new systems had drifted apart.</p>
               <p>I led a 4-day hackathon build that joined both in one search. We put accurate data ahead of a richer dashboard. It placed 2nd of 17 teams and went live for a 150-person group.</p>
             </div>
-            <div class="slot lookup-slot"></div>
           </article>
           <table class="sys two-col">
-            <thead><tr><th scope="col">What I did</th><th scope="col">What came of it</th></tr></thead>
+            <thead><tr><th scope="col">What I did</th><th scope="col">Result</th></tr></thead>
             <tbody>
-            <tr><th scope="row">Search, rebuilt with AI coding agents<span>With PM and UX, I redid the categories, search and filters on an outdated page. I also wrote agent instructions the team took up.</span></th><td>2 days against a 10-day plan. People searched more and reused the plans they had</td></tr>
-            <tr><th scope="row">One build for 27 tickets<span>I found the same logic planned 27 times and got product, design and engineering to agree on building it once.</span></th><td>Shared parts, built once</td></tr>
-            <tr><th scope="row">Handoffs between India and the U.S.<span>I joined as the 5th person on Nutrien's India team, set up how work passed between time zones, and trained new hires on farming.</span></th><td>Work moved around the clock as the team grew past 30</td></tr>
+              <tr><th scope="row">Search, rebuilt with AI coding agents<span>With PM and UX, I redid the categories, search and filters on an outdated page. I also wrote agent instructions the team took up.</span></th><td>2 days against a 10-day plan. People searched more and reused the plans they had</td></tr>
+              <tr><th scope="row">The same logic in 27 tickets<span>I spotted it in planning and got product, design and engineering to agree on building it once.</span></th><td>27 tickets, one shared build</td></tr>
             </tbody>
           </table>
         </div>
@@ -198,7 +206,6 @@
             <tbody>
             <tr><th scope="row">Matching servers to demand<span>Our data pipelines were busiest on Thursdays and quiet on weekends, so I sized the servers to follow that.</span></th><td>About $20K a week saved in peak season</td></tr>
             <tr><th scope="row">A report on machines and cloud costs<span>A hackathon project over 500 million data points. A teammate I mentored later turned it into a report people could subscribe to.</span></th><td>Won a prize, then went to the whole department</td></tr>
-            <tr><th scope="row">Daily KPI reports<span>As an intern, I built the service behind them.</span></th><td>Reporting time down 30% for 50+ people</td></tr>
             </tbody>
           </table>
       </div>
@@ -215,7 +222,7 @@
         <table class="sys">
           <thead><tr><th scope="col">What I worked on</th><th scope="col">Built with</th><th scope="col">Result or scale</th></tr></thead>
           <tbody>
-            <tr id="rebuild"><th scope="row">Auto-save, rebuilt<span>Bugs cascaded through tangled React state, and the plan was to patch it again. I made the case for a rewrite and shipped it on time.</span></th><td>React</td><td>Recurring bugs fell from 7+ a week to 1 or 2</td></tr>
+            <tr id="rebuild"><th scope="row">Auto-save, rebuilt<span>Bugs cascaded through tangled React state, and the plan was to patch it again. I made the case for a rewrite and shipped it on time.</span></th><td>React</td><td>Recurring bugs fell from 7+ a week to 1 or&nbsp;2</td></tr>
             <tr><th scope="row">Test coverage<span>For the team's package. I also set the testing standard for its pull requests.</span></th><td>React, TypeScript</td><td>47% to 78%</td></tr>
             <tr><th scope="row">Test tools for QA<span>One tests unreleased features with no code change. One is a GraphQL setup with the schema already loaded.</span></th><td>GraphQL, feature flags</td><td>Other teams adopted both</td></tr>
             <tr><th scope="row">Data lookup<span>One search across the old ERP and SAP. I led the 4-day hackathon build.</span></th><td>Next.js</td><td>2nd of 17 teams, then live for a 150-person group</td></tr>
@@ -312,7 +319,7 @@
         <p class="go"><a href="https://github.com/zzzPranav/sproutable">Code on GitHub</a></p>
       </div>
       <figure>
-        <img src="assets/img/folio/sproutable-impact.webp" width="1400" height="984" loading="lazy" alt="Sproutable's impact page, with charts of garden visits, harvests, events and new members.">
+        <img src="assets/img/folio/sproutable-impact.webp" width="1300" height="989" loading="lazy" alt="Charts of garden visits, harvests, events and new members, with a button to export the grant report as a PDF.">
         <figcaption>The grant report page, with sample data.</figcaption>
       </figure>
     </article>
@@ -329,13 +336,13 @@
         <p class="when">August 2026 to December 2027</p>
         <p>Master of Information Systems Management, on a 25% merit scholarship.</p>
         <p data-for="product"><b>Courses so far:</b> Product Management Essentials I and II, Design Strategy, Economic Analysis, Decision Making Under Uncertainty, Intermediate Database Management</p>
-        <p data-for="engineering"><b>Courses so far:</b> Intermediate Database Management, Python, Managing Disruptive Technologies, Decision Making Under Uncertainty</p>
+        <p data-for="engineering"><b>Courses so far:</b> Intermediate Database Management, Managing Disruptive Technologies, Decision Making Under Uncertainty</p>
         <p><b>Teaching:</b> from January 2027 I'm a teaching assistant for Product Management Essentials I in the School of Computer Science.</p>
       </article>
       <article>
         <h3>Vishwakarma Institute of Technology</h3>
         <p class="when">August 2018 to June 2022</p>
-        <p>B.Tech in Electronics and Telecommunication Engineering. GPA 3.92/4.0.</p>
+        <p>B.Tech in Electronics and Telecommunication Engineering. GPA&nbsp;3.92/4.0.</p>
         <p><b>Exchange:</b> a computer science semester at Hof University in Germany, with the top grade in a master's-level course, Data Engineering and Analysis.</p>
         <p><b>Published:</b> first author of <a href="https://ieeexplore.ieee.org/document/9908912">Developing Complex Full Stack Java-Based Spring Cloud Applications</a>, IEEE ASIANCON 2022.</p>
       </article>
@@ -404,21 +411,6 @@
     <rect x="240" y="18" width="160" height="56" fill="none" stroke="currentColor" stroke-width="3"/>
     <text x="256" y="42" class="b">Discounts</text>
     <text x="256" y="62">second release</text>
-  </svg>
-</template>
-
-<template id="tpl-lookup">
-  <svg class="season" viewBox="0 0 420 300" role="img" aria-label="Two systems hold the same branches, but one row differs. One search now reads both.">
-    <rect x="20" y="20" width="176" height="150" fill="none" stroke="currentColor" stroke-width="3"/>
-    <rect x="224" y="20" width="176" height="150" fill="none" stroke="currentColor" stroke-width="3"/>
-    <text x="34" y="46" class="b">Old system</text><text x="238" y="46" class="b">SAP</text>
-    <g stroke="currentColor" class="thin"><path d="M34 70H130M34 94H150M34 142H120M238 70H334M238 94H354M238 142H324"/></g>
-    <rect x="28" y="106" width="160" height="24" fill="currentColor"/><rect x="232" y="106" width="160" height="24" fill="currentColor"/>
-    <text x="36" y="124" class="inv">one number</text><text x="240" y="124" class="inv">another number</text>
-    <path d="M108 170V204H210M312 170V204H210M210 204V226" fill="none" stroke="currentColor" stroke-width="3"/>
-    <path d="M203 219l7 9 7-9" fill="none" stroke="currentColor" stroke-width="3"/>
-    <rect x="80" y="232" width="260" height="46" fill="currentColor"/>
-    <text x="210" y="261" text-anchor="middle" class="inv b">One search, both records</text>
   </svg>
 </template>
 
