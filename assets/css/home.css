@@ -231,7 +231,6 @@ h3 {
   line-height: 1.42;
 }
 .face {
-  border-radius: 999px 999px 10px 10px;
   overflow: hidden;
   aspect-ratio: 4/5;
   width: min(100%, 320px);
@@ -273,7 +272,7 @@ h3 {
   color: var(--ink);
   text-decoration: underline;
 }
-/* the ground: far hills behind the portrait, a near one in front of it, and a tractor */
+/* the ground: far hills behind the portrait, a near one in front of it */
 .hero .wrap {
   position: relative;
 }
@@ -284,9 +283,8 @@ h3 {
 .hero .face {
   position: relative;
   z-index: 2;
-  aspect-ratio: 10/13;
-  align-self: end;
-  transform: translateY(66px);
+  border-radius: 10px;
+  align-self: center;
 }
 .land {
   position: relative;
@@ -307,12 +305,6 @@ h3 {
   width: 100%;
   height: 58px;
   z-index: 3;
-}
-.land .tr0 {
-  width: clamp(84px, 7vw, 100px);
-  left: calc(50% + 68px);
-  bottom: 40px;
-  z-index: 1;
 }
 .hero .acts .btn:not(.solid) {
   background: #eaf0ec;
@@ -340,9 +332,6 @@ h3 {
   }
 }
 @media (max-width: 1199px) {
-  .land .tr0 {
-    left: calc(50% + 86px);
-  }
 }
 .js .top.quiet .side.sm {
   visibility: hidden;
@@ -569,11 +558,20 @@ h3 {
 .scene .sm {
   font-size: 25px;
 }
+.cam {
+  transform: translateX(-170px);
+}
 .rig {
-  transform: translateX(548px);
+  transform: translateX(718px);
 }
 .bx {
-  transform: translate(230px, 131px);
+  transform: translate(552px, 131px);
+}
+.cable {
+  transform: scaleX(0.146);
+}
+.hook {
+  transform: translateX(-20px);
 }
 .door {
   transform: translateY(-152px);
@@ -583,6 +581,15 @@ h3 {
 }
 .A .la {
   opacity: 1;
+}
+.B .cam {
+  transform: none;
+}
+.B .cable {
+  transform: scaleX(0);
+}
+.B .hook {
+  transform: none;
 }
 .B .rig {
   transform: translateX(36px);
@@ -596,16 +603,30 @@ h3 {
 .B .lbb {
   opacity: 1;
 }
+.A.run .cam {
+  animation: aCam 7.8s linear both;
+}
 .A.run .rig {
-  animation: aRig 4.4s linear both;
+  animation: aRig 7.8s linear both;
 }
 .A.run .bx {
-  animation: aBx 4.4s linear both;
+  animation: aBx 7.8s linear both;
 }
 .A.run .door {
   animation: aDoor 4.4s linear both;
 }
-.A.run .la,
+.A.run .cable {
+  animation: aCable 7.8s linear both;
+}
+.A.run .hook {
+  animation: aHook 7.8s linear both;
+}
+.A.run .la {
+  animation: seen 0.5s 4.1s both;
+}
+.A.run .l2 {
+  animation-delay: 7.4s;
+}
 .B.run .lbb {
   animation: seen 0.5s 4.1s both;
 }
@@ -628,18 +649,26 @@ h3 {
     transform: translateX(-340px);
     animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1);
   }
-  36% {
+  20.26% {
     transform: translateX(224px);
   }
-  40% {
+  22.56% {
     transform: translateX(212px);
   }
-  52% {
+  29.36% {
     transform: translateX(212px);
     animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1);
   }
-  100% {
+  56.41% {
     transform: translateX(548px);
+  }
+  73.08% {
+    transform: translateX(548px);
+    animation-timing-function: cubic-bezier(0.55, 0, 0.35, 1);
+  }
+  94.87%,
+  100% {
+    transform: translateX(718px);
   }
 }
 @keyframes aBx {
@@ -647,26 +676,80 @@ h3 {
     transform: translate(-332px, 0);
     animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1);
   }
-  36% {
+  20.26% {
     transform: translate(232px, 0);
   }
-  40% {
+  22.56% {
     transform: translate(222px, 0) rotate(-3deg);
   }
-  52%,
-  72% {
+  29.36%,
+  40.64% {
     transform: translate(224px, 0);
     animation-timing-function: cubic-bezier(0.6, 0, 1, 0.6);
   }
-  81% {
+  45.64% {
     transform: translate(230px, 131px) rotate(2deg);
   }
-  86% {
+  48.46% {
     transform: translate(230px, 123px);
   }
-  90%,
-  100% {
+  50.77% {
     transform: translate(230px, 131px);
+  }
+  73.08% {
+    transform: translate(230px, 131px);
+    animation-timing-function: cubic-bezier(0.55, 0, 0.35, 1);
+  }
+  94.87%,
+  100% {
+    transform: translate(552px, 131px);
+  }
+}
+@keyframes aCam {
+  0%,
+  73.08% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.55, 0, 0.35, 1);
+  }
+  94.87%,
+  100% {
+    transform: translateX(-170px);
+  }
+}
+@keyframes aCable {
+  0%,
+  60.26% {
+    transform: scaleX(0);
+    animation-timing-function: ease-in-out;
+  }
+  69.23% {
+    transform: scaleX(1);
+  }
+  73.08% {
+    transform: scaleX(1);
+    animation-timing-function: cubic-bezier(0.55, 0, 0.35, 1);
+  }
+  94.87%,
+  100% {
+    transform: scaleX(0.146);
+  }
+}
+@keyframes aHook {
+  0%,
+  60.26% {
+    transform: none;
+    animation-timing-function: ease-in-out;
+  }
+  69.23% {
+    transform: translateX(-172px);
+  }
+  73.08% {
+    transform: translateX(-172px);
+    animation-timing-function: cubic-bezier(0.55, 0, 0.35, 1);
+  }
+  94.87%,
+  100% {
+    transform: translateX(-20px);
   }
 }
 @keyframes aDoor {
@@ -699,6 +782,31 @@ h3 {
 }
 .run .wh {
   animation: roll 4s cubic-bezier(0.2, 0.6, 0.35, 1) both;
+}
+.A.run .wh {
+  animation: rollA 7.8s linear both;
+}
+@keyframes rollA {
+  0% {
+    transform: rotate(-1250deg);
+    animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1);
+  }
+  20.26%,
+  29.36% {
+    transform: rotate(-540deg);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1);
+  }
+  56.41% {
+    transform: rotate(-200deg);
+  }
+  73.08% {
+    transform: rotate(-200deg);
+    animation-timing-function: cubic-bezier(0.55, 0, 0.35, 1);
+  }
+  94.87%,
+  100% {
+    transform: none;
+  }
 }
 @keyframes roll {
   from {
@@ -1807,9 +1915,8 @@ dialog::backdrop {
   .hero .face {
     position: relative;
     z-index: 2;
-    height: 172px;
-    aspect-ratio: auto;
-    margin-bottom: -4px;
+    aspect-ratio: 4/5;
+    margin-bottom: 14px;
   }
   .land {
     position: absolute;
@@ -1822,12 +1929,6 @@ dialog::backdrop {
   }
   .land .near {
     height: 34px;
-  }
-  .land .tr0 {
-    width: clamp(30px, 10vw, 42px);
-    left: auto;
-    right: calc(var(--gap) + 128px + 11px);
-    bottom: 23px;
   }
   .hero .hire {
     margin-top: 18px;
@@ -1975,6 +2076,14 @@ dialog::backdrop {
   }
   .story.big {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 360px) {
+  .hero .face {
+    width: 106px;
+    height: 160px;
+    aspect-ratio: auto;
+    justify-self: end;
   }
 }
 @media (prefers-reduced-motion: reduce) {

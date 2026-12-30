@@ -157,7 +157,6 @@
   // the sun follows the reader; the tractor follows the road
   const sun = $('#sun'),
     tr = $('#tr'),
-    tr0 = $('#tr0'),
     road = $('.road'),
     dusk = $('#dusk'),
     clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -167,7 +166,6 @@
     sun.style.transform = `translateX(${p * (innerWidth - 18)}px)`;
     sun.classList.toggle('up', scrollY > 30);
     sun.classList.toggle('moon', dusk.getBoundingClientRect().bottom < 120);
-    if (!calm && scrollY < innerHeight * 1.2) tr0.style.transform = `translateX(${scrollY * 0.9}px)`;
     const r = road.getBoundingClientRect(),
       wide = innerWidth > 860,
       k = calm ? 1 : clamp(wide ? (innerHeight * 0.92 - r.top) / (innerHeight * 0.62) : (innerHeight * 0.62 - r.top) / r.height, 0, 1);
@@ -219,7 +217,7 @@
       {
         pic: () => copy('#rig').replaceAll('"op"', '"op2"').replaceAll('#op)', '#op2)'),
         h: 'Leaving discounts out to make the season',
-        p: 'Farm supplies sell in one window a year. I got stakeholders to move discounts to a second release, and the planning tool launched in time.',
+        p: 'Farm supplies sell in one window a year. I got stakeholders to move discounts to a second release, so the planning tool launched in time. Discounts followed that same season.',
         to: 'season',
         more: 'Make the call yourself',
       },
