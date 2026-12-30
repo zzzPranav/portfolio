@@ -993,97 +993,488 @@
         <section id="skills">
           <div class="wrap">
             <h2>Skills, and where I used them</h2>
-            <div class="kit" data-for="product">
-              <div>
-                <h3>Product</h3>
-                <dl>
-                  <div>
-                    <dt>User interviews</dt>
-                    <dd>community garden managers, for Sproutable</dd>
-                  </div>
-                  <div>
-                    <dt>PRDs and user stories</dt>
-                    <dd>farm chemical orders, at Nutrien</dd>
-                  </div>
-                  <div>
-                    <dt>Go-to-market</dt>
-                    <dd>a free-trial launch plan, for NutriTrack</dd>
-                  </div>
-                  <div>
-                    <dt>Financial modeling</dt>
-                    <dd>a five-year plan, for NutriTrack</dd>
-                  </div>
-                </dl>
-                <p>Also roadmaps, pricing, competitive analysis, Jira and Figma.</p>
+            <p class="hint wide">Each dot is a place I used it. The ring marks the one you're reading about.</p>
+            <p class="hint slim">Tap a place to see what I did there.</p>
+            <div class="field" data-for="product">
+              <table>
+                <colgroup>
+                  <col class="cs" />
+                  <col class="cw" />
+                  <col />
+                  <col />
+                  <col />
+                  <col />
+                  <col />
+                </colgroup>
+                <thead>
+                  <tr class="kind">
+                    <td colspan="2"></td>
+                    <th colspan="2" scope="colgroup"><span>Jobs</span></th>
+                    <th colspan="3" scope="colgroup"><span>Projects</span></th>
+                  </tr>
+                  <tr>
+                    <td colspan="2"></td>
+                    <th scope="col">John Deere<small>2021 to 2023</small></th>
+                    <th scope="col">Nutrien<small>2023 to 2026</small></th>
+                    <th scope="col">NutriTrack<small>course</small></th>
+                    <th scope="col">Sproutable<small>course</small></th>
+                    <th scope="col">CribCheck<small>hackathon</small></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="gr">
+                    <th colspan="7" scope="rowgroup">Product</th>
+                  </tr>
+                  <tr class="one">
+                    <th scope="row">User interviews</th>
+                    <td class="did2">Three community garden managers</td>
+                    <td class="no"></td>
+                    <td class="no"></td>
+                    <td class="no"></td>
+                    <td>
+                      <span class="dot proj on"><i></i><b>Sproutable</b></span>
+                    </td>
+                    <td class="no"></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">PRDs and user stories</th>
+                    <td class="did2" aria-live="polite">A form to replace hand-typed orders</td>
+                    <td class="no"></td>
+                    <td>
+                      <button type="button" class="dot job on" aria-pressed="true" data-t="A form to replace hand-typed orders"><i></i><b>Nutrien</b></button>
+                    </td>
+                    <td class="no"></td>
+                    <td>
+                      <button type="button" class="dot proj" aria-pressed="false" data-t="The spec, after the interviews"><i></i><b>Sproutable</b></button>
+                    </td>
+                    <td class="no"></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Prioritization</th>
+                    <td class="did2" aria-live="polite">Discounts moved to the second release</td>
+                    <td class="no"></td>
+                    <td>
+                      <button type="button" class="dot job on" aria-pressed="true" data-t="Discounts moved to the second release"><i></i><b>Nutrien</b></button>
+                    </td>
+                    <td>
+                      <button type="button" class="dot proj" aria-pressed="false" data-t="Daily trackers over casual ones"><i></i><b>NutriTrack</b></button>
+                    </td>
+                    <td class="no"></td>
+                    <td class="no"></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Prototyping</th>
+                    <td class="did2" aria-live="polite">An app you can click through</td>
+                    <td class="no"></td>
+                    <td class="no"></td>
+                    <td>
+                      <button type="button" class="dot proj on" aria-pressed="true" data-t="An app you can click through"><i></i><b>NutriTrack</b></button>
+                    </td>
+                    <td>
+                      <button type="button" class="dot proj" aria-pressed="false" data-t="First version, in English and Spanish"><i></i><b>Sproutable</b></button>
+                    </td>
+                    <td class="no"></td>
+                  </tr>
+                  <tr class="one">
+                    <th scope="row">Pricing and launch</th>
+                    <td class="did2">$69.99 a year, after a 14-day free trial</td>
+                    <td class="no"></td>
+                    <td class="no"></td>
+                    <td>
+                      <span class="dot proj on"><i></i><b>NutriTrack</b></span>
+                    </td>
+                    <td class="no"></td>
+                    <td class="no"></td>
+                  </tr>
+                  <tr class="one">
+                    <th scope="row">Financial modeling</th>
+                    <td class="did2">A five-year plan with staged funding</td>
+                    <td class="no"></td>
+                    <td class="no"></td>
+                    <td>
+                      <span class="dot proj on"><i></i><b>NutriTrack</b></span>
+                    </td>
+                    <td class="no"></td>
+                    <td class="no"></td>
+                  </tr>
+                </tbody>
+                <tbody>
+                  <tr class="gr">
+                    <th colspan="7" scope="rowgroup">Technical</th>
+                  </tr>
+                  <tr>
+                    <th scope="row">React and TypeScript</th>
+                    <td class="did2" aria-live="polite">Three years on farm planning software</td>
+                    <td class="no"></td>
+                    <td>
+                      <button type="button" class="dot job on" aria-pressed="true" data-t="Three years on farm planning software"><i></i><b>Nutrien</b></button>
+                    </td>
+                    <td class="no"></td>
+                    <td>
+                      <button type="button" class="dot proj" aria-pressed="false" data-t="Next.js, TypeScript and Mapbox"><i></i><b>Sproutable</b></button>
+                    </td>
+                    <td>
+                      <button type="button" class="dot proj" aria-pressed="false" data-t="Next.js, in a 24-hour build"><i></i><b>CribCheck</b></button>
+                    </td>
+                  </tr>
+                  <tr class="one">
+                    <th scope="row">Data analysis</th>
+                    <td class="did2">Load patterns that cut server costs</td>
+                    <td>
+                      <span class="dot job on"><i></i><b>John Deere</b></span>
+                    </td>
+                    <td class="no"></td>
+                    <td class="no"></td>
+                    <td class="no"></td>
+                    <td class="no"></td>
+                  </tr>
+                  <tr class="one">
+                    <th scope="row">AWS and Databricks</th>
+                    <td class="did2">Report on 500 million data points</td>
+                    <td>
+                      <span class="dot job on"><i></i><b>John Deere</b></span>
+                    </td>
+                    <td class="no"></td>
+                    <td class="no"></td>
+                    <td class="no"></td>
+                    <td class="no"></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">AI coding agents</th>
+                    <td class="did2" aria-live="polite">Search rebuilt in 2 days, planned as 10</td>
+                    <td class="no"></td>
+                    <td>
+                      <button type="button" class="dot job on" aria-pressed="true" data-t="Search rebuilt in 2 days, planned as 10"><i></i><b>Nutrien</b></button>
+                    </td>
+                    <td class="no"></td>
+                    <td>
+                      <button type="button" class="dot proj" aria-pressed="false" data-t="The first version, built from my spec"><i></i><b>Sproutable</b></button>
+                    </td>
+                    <td class="no"></td>
+                  </tr>
+                </tbody>
+              </table>
+              <div class="places">
+                <details>
+                  <summary><b>Nutrien</b><small>2023 to 2026</small><span>PRDs and user stories, prioritization, React and TypeScript, AI coding agents</span></summary>
+                  <dl>
+                    <div>
+                      <dt>PRDs and user stories</dt>
+                      <dd>A form to replace hand-typed orders</dd>
+                    </div>
+                    <div>
+                      <dt>Prioritization</dt>
+                      <dd>Discounts moved to the second release</dd>
+                    </div>
+                    <div>
+                      <dt>React and TypeScript</dt>
+                      <dd>Three years on farm planning software</dd>
+                    </div>
+                    <div>
+                      <dt>AI coding agents</dt>
+                      <dd>Search rebuilt in 2 days, planned as 10</dd>
+                    </div>
+                  </dl>
+                </details>
+                <details>
+                  <summary><b>John Deere</b><small>2021 to 2023</small><span>Data analysis, AWS and Databricks</span></summary>
+                  <dl>
+                    <div>
+                      <dt>Data analysis</dt>
+                      <dd>Load patterns that cut server costs</dd>
+                    </div>
+                    <div>
+                      <dt>AWS and Databricks</dt>
+                      <dd>Report on 500 million data points</dd>
+                    </div>
+                  </dl>
+                </details>
+                <details>
+                  <summary><b>NutriTrack</b><small>course</small><span>Prioritization, prototyping, pricing and launch, financial modeling</span></summary>
+                  <dl>
+                    <div>
+                      <dt>Prioritization</dt>
+                      <dd>Daily trackers over casual ones</dd>
+                    </div>
+                    <div>
+                      <dt>Prototyping</dt>
+                      <dd>An app you can click through</dd>
+                    </div>
+                    <div>
+                      <dt>Pricing and launch</dt>
+                      <dd>$69.99 a year, after a 14-day free trial</dd>
+                    </div>
+                    <div>
+                      <dt>Financial modeling</dt>
+                      <dd>A five-year plan with staged funding</dd>
+                    </div>
+                  </dl>
+                </details>
+                <details>
+                  <summary><b>Sproutable</b><small>course</small><span>User interviews, PRDs and user stories, prototyping, React and TypeScript, AI coding agents</span></summary>
+                  <dl>
+                    <div>
+                      <dt>User interviews</dt>
+                      <dd>Three community garden managers</dd>
+                    </div>
+                    <div>
+                      <dt>PRDs and user stories</dt>
+                      <dd>The spec, after the interviews</dd>
+                    </div>
+                    <div>
+                      <dt>Prototyping</dt>
+                      <dd>First version, in English and Spanish</dd>
+                    </div>
+                    <div>
+                      <dt>React and TypeScript</dt>
+                      <dd>Next.js, TypeScript and Mapbox</dd>
+                    </div>
+                    <div>
+                      <dt>AI coding agents</dt>
+                      <dd>The first version, built from my spec</dd>
+                    </div>
+                  </dl>
+                </details>
+                <details>
+                  <summary><b>CribCheck</b><small>hackathon</small><span>React and TypeScript</span></summary>
+                  <dl>
+                    <div>
+                      <dt>React and TypeScript</dt>
+                      <dd>Next.js, in a 24-hour build</dd>
+                    </div>
+                  </dl>
+                </details>
               </div>
-              <div>
-                <h3>Technical</h3>
-                <dl>
-                  <div>
-                    <dt>React and TypeScript</dt>
-                    <dd>three years at Nutrien</dd>
-                  </div>
-                  <div>
-                    <dt>AWS</dt>
-                    <dd>Lambda, EC2 and S3, at John Deere</dd>
-                  </div>
-                  <div>
-                    <dt>AI coding agents</dt>
-                    <dd>I wrote guides my team adopted</dd>
-                  </div>
-                  <div>
-                    <dt>Databricks</dt>
-                    <dd>a weekly report on 500 million data points</dd>
-                  </div>
-                </dl>
-                <p>Also Python, SQL, GraphQL and REST APIs.</p>
-              </div>
+              <p class="also">Also Python, SQL, GraphQL, REST APIs, go-to-market, competitive analysis, roadmaps, Jira and Figma.</p>
             </div>
-            <div class="kit" data-for="engineering">
-              <div>
-                <h3>Front end</h3>
-                <dl>
-                  <div>
-                    <dt>React and TypeScript</dt>
-                    <dd>three years at Nutrien</dd>
-                  </div>
-                  <div>
-                    <dt>GraphQL</dt>
-                    <dd>I built QA a test setup with the schema loaded</dd>
-                  </div>
-                  <div>
-                    <dt>Next.js</dt>
-                    <dd>CribCheck, Sproutable and the SAP search</dd>
-                  </div>
-                  <div>
-                    <dt>AI coding agents</dt>
-                    <dd>a search page rebuilt in 2 days, planned as 10</dd>
-                  </div>
-                </dl>
-                <p>Also JavaScript, Node.js, Apollo Client, unit testing and profiling.</p>
+            <div class="field" data-for="engineering">
+              <table>
+                <colgroup>
+                  <col class="cs" />
+                  <col class="cw" />
+                  <col />
+                  <col />
+                  <col />
+                  <col />
+                </colgroup>
+                <thead>
+                  <tr class="kind">
+                    <td colspan="2"></td>
+                    <th colspan="2" scope="colgroup"><span>Jobs</span></th>
+                    <th colspan="2" scope="colgroup"><span>Projects</span></th>
+                  </tr>
+                  <tr>
+                    <td colspan="2"></td>
+                    <th scope="col">John Deere<small>2021 to 2023</small></th>
+                    <th scope="col">Nutrien<small>2023 to 2026</small></th>
+                    <th scope="col">Sproutable<small>course</small></th>
+                    <th scope="col">CribCheck<small>hackathon</small></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="gr">
+                    <th colspan="6" scope="rowgroup">Front end</th>
+                  </tr>
+                  <tr>
+                    <th scope="row">React and TypeScript</th>
+                    <td class="did2" aria-live="polite">Three years on farm planning software</td>
+                    <td class="no"></td>
+                    <td>
+                      <button type="button" class="dot job on" aria-pressed="true" data-t="Three years on farm planning software"><i></i><b>Nutrien</b></button>
+                    </td>
+                    <td>
+                      <button type="button" class="dot proj" aria-pressed="false" data-t="Sign-in, events and grant reports"><i></i><b>Sproutable</b></button>
+                    </td>
+                    <td>
+                      <button type="button" class="dot proj" aria-pressed="false" data-t="Parts of the interface"><i></i><b>CribCheck</b></button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Next.js</th>
+                    <td class="did2" aria-live="polite">One search over two systems, in 4 days</td>
+                    <td class="no"></td>
+                    <td>
+                      <button type="button" class="dot job on" aria-pressed="true" data-t="One search over two systems, in 4 days"><i></i><b>Nutrien</b></button>
+                    </td>
+                    <td>
+                      <button type="button" class="dot proj" aria-pressed="false" data-t="The whole app, with Mapbox"><i></i><b>Sproutable</b></button>
+                    </td>
+                    <td>
+                      <button type="button" class="dot proj" aria-pressed="false" data-t="The address lookup I wrote"><i></i><b>CribCheck</b></button>
+                    </td>
+                  </tr>
+                  <tr class="one">
+                    <th scope="row">GraphQL</th>
+                    <td class="did2">QA test setup other teams adopted</td>
+                    <td class="no"></td>
+                    <td>
+                      <span class="dot job on"><i></i><b>Nutrien</b></span>
+                    </td>
+                    <td class="no"></td>
+                    <td class="no"></td>
+                  </tr>
+                  <tr class="one">
+                    <th scope="row">Profiling</th>
+                    <td class="did2">Traced the iPad app's re-renders</td>
+                    <td class="no"></td>
+                    <td>
+                      <span class="dot job on"><i></i><b>Nutrien</b></span>
+                    </td>
+                    <td class="no"></td>
+                    <td class="no"></td>
+                  </tr>
+                  <tr class="one">
+                    <th scope="row">Unit testing</th>
+                    <td class="did2">Set the team's testing standard</td>
+                    <td class="no"></td>
+                    <td>
+                      <span class="dot job on"><i></i><b>Nutrien</b></span>
+                    </td>
+                    <td class="no"></td>
+                    <td class="no"></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">AI coding agents</th>
+                    <td class="did2" aria-live="polite">Search rebuilt in 2 days, planned as 10</td>
+                    <td class="no"></td>
+                    <td>
+                      <button type="button" class="dot job on" aria-pressed="true" data-t="Search rebuilt in 2 days, planned as 10"><i></i><b>Nutrien</b></button>
+                    </td>
+                    <td>
+                      <button type="button" class="dot proj" aria-pressed="false" data-t="The first version, built from my spec"><i></i><b>Sproutable</b></button>
+                    </td>
+                    <td class="no"></td>
+                  </tr>
+                </tbody>
+                <tbody>
+                  <tr class="gr">
+                    <th colspan="6" scope="rowgroup">Back end and data</th>
+                  </tr>
+                  <tr class="one">
+                    <th scope="row">Java and Spring Boot</th>
+                    <td class="did2">REST APIs behind an internal dashboard</td>
+                    <td>
+                      <span class="dot job on"><i></i><b>John Deere</b></span>
+                    </td>
+                    <td class="no"></td>
+                    <td class="no"></td>
+                    <td class="no"></td>
+                  </tr>
+                  <tr class="one">
+                    <th scope="row">PySpark and Hadoop</th>
+                    <td class="did2">Pipelines with integrity checks built in</td>
+                    <td>
+                      <span class="dot job on"><i></i><b>John Deere</b></span>
+                    </td>
+                    <td class="no"></td>
+                    <td class="no"></td>
+                    <td class="no"></td>
+                  </tr>
+                  <tr class="one">
+                    <th scope="row">AWS</th>
+                    <td class="did2">Lambda, EC2, S3, SQS and SNS</td>
+                    <td>
+                      <span class="dot job on"><i></i><b>John Deere</b></span>
+                    </td>
+                    <td class="no"></td>
+                    <td class="no"></td>
+                    <td class="no"></td>
+                  </tr>
+                  <tr class="one">
+                    <th scope="row">Databricks</th>
+                    <td class="did2">Report on 500 million data points</td>
+                    <td>
+                      <span class="dot job on"><i></i><b>John Deere</b></span>
+                    </td>
+                    <td class="no"></td>
+                    <td class="no"></td>
+                    <td class="no"></td>
+                  </tr>
+                </tbody>
+              </table>
+              <div class="places">
+                <details>
+                  <summary><b>Nutrien</b><small>2023 to 2026</small><span>React and TypeScript, Next.js, GraphQL, profiling, unit testing, AI coding agents</span></summary>
+                  <dl>
+                    <div>
+                      <dt>React and TypeScript</dt>
+                      <dd>Three years on farm planning software</dd>
+                    </div>
+                    <div>
+                      <dt>Next.js</dt>
+                      <dd>One search over two systems, in 4 days</dd>
+                    </div>
+                    <div>
+                      <dt>GraphQL</dt>
+                      <dd>QA test setup other teams adopted</dd>
+                    </div>
+                    <div>
+                      <dt>Profiling</dt>
+                      <dd>Traced the iPad app's re-renders</dd>
+                    </div>
+                    <div>
+                      <dt>Unit testing</dt>
+                      <dd>Set the team's testing standard</dd>
+                    </div>
+                    <div>
+                      <dt>AI coding agents</dt>
+                      <dd>Search rebuilt in 2 days, planned as 10</dd>
+                    </div>
+                  </dl>
+                </details>
+                <details>
+                  <summary><b>John Deere</b><small>2021 to 2023</small><span>Java and Spring Boot, PySpark and Hadoop, AWS, Databricks</span></summary>
+                  <dl>
+                    <div>
+                      <dt>Java and Spring Boot</dt>
+                      <dd>REST APIs behind an internal dashboard</dd>
+                    </div>
+                    <div>
+                      <dt>PySpark and Hadoop</dt>
+                      <dd>Pipelines with integrity checks built in</dd>
+                    </div>
+                    <div>
+                      <dt>AWS</dt>
+                      <dd>Lambda, EC2, S3, SQS and SNS</dd>
+                    </div>
+                    <div>
+                      <dt>Databricks</dt>
+                      <dd>Report on 500 million data points</dd>
+                    </div>
+                  </dl>
+                </details>
+                <details>
+                  <summary><b>Sproutable</b><small>course</small><span>React and TypeScript, Next.js, AI coding agents</span></summary>
+                  <dl>
+                    <div>
+                      <dt>React and TypeScript</dt>
+                      <dd>Sign-in, events and grant reports</dd>
+                    </div>
+                    <div>
+                      <dt>Next.js</dt>
+                      <dd>The whole app, with Mapbox</dd>
+                    </div>
+                    <div>
+                      <dt>AI coding agents</dt>
+                      <dd>The first version, built from my spec</dd>
+                    </div>
+                  </dl>
+                </details>
+                <details>
+                  <summary><b>CribCheck</b><small>hackathon</small><span>React and TypeScript, Next.js</span></summary>
+                  <dl>
+                    <div>
+                      <dt>React and TypeScript</dt>
+                      <dd>Parts of the interface</dd>
+                    </div>
+                    <div>
+                      <dt>Next.js</dt>
+                      <dd>The address lookup I wrote</dd>
+                    </div>
+                  </dl>
+                </details>
               </div>
-              <div>
-                <h3>Back end and data</h3>
-                <dl>
-                  <div>
-                    <dt>Java and Spring Boot</dt>
-                    <dd>services and REST APIs at John Deere</dd>
-                  </div>
-                  <div>
-                    <dt>PySpark and Hadoop</dt>
-                    <dd>data pipelines at John Deere</dd>
-                  </div>
-                  <div>
-                    <dt>AWS</dt>
-                    <dd>Lambda, EC2, S3, SQS and SNS</dd>
-                  </div>
-                  <div>
-                    <dt>Databricks</dt>
-                    <dd>a weekly report on 500 million data points</dd>
-                  </div>
-                </dl>
-                <p>Also Python, SQL, MongoDB, Git, CI/CD, Datadog, Kiro and Cursor.</p>
-              </div>
+              <p class="also">Also JavaScript, Node.js, Apollo Client, Python, SQL, MongoDB, Git, CI/CD, Datadog, Kiro and Cursor.</p>
             </div>
             <p class="cert" data-for="engineering">Certified: Databricks Lakehouse Fundamentals.</p>
             <p class="cert" data-for="product">Certified: Agile Scrum Master, Scrum Foundation Professional, Design Thinking.</p>

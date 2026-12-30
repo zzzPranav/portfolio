@@ -1135,28 +1135,6 @@ h3 {
   margin-top: 12px;
   font-weight: 600;
 }
-.kit {
-  display: grid;
-  gap: clamp(26px, 3vw, 40px);
-  margin-top: clamp(30px, 4vw, 50px);
-}
-.kit div {
-  display: grid;
-  grid-template-columns: 210px minmax(0, 1fr);
-  gap: 8px 40px;
-  align-items: baseline;
-}
-.kit h3 {
-  color: var(--nsoft);
-  font-weight: 500;
-  font-size: 20px;
-}
-.kit p {
-  font-size: clamp(22px, 2.5vw, 34px);
-  line-height: 1.32;
-  font-weight: 600;
-  letter-spacing: -0.012em;
-}
 
 .road .ti {
   margin-top: 12px;
@@ -1314,42 +1292,212 @@ h3 {
 .tenth .on {
   background: var(--wheat);
 }
-.kit {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 48px clamp(36px, 6vw, 92px);
-}
-.kit > div {
-  display: block;
-}
-.kit h3 {
-  color: var(--nsoft);
-  font-size: 20px;
-}
-.kit dl {
-  display: grid;
-  gap: 20px;
-  margin-top: 18px;
-}
-.kit dl div {
-  display: block;
-}
-.kit dt {
-  font-size: clamp(25px, 2.5vw, 34px);
-  line-height: 1.12;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-.kit dd {
-  margin-top: 3px;
-  font-size: 18px;
+/* skills: a field at night, a light wherever a skill was used */
+.hint {
+  margin-top: 14px;
   color: var(--nsoft);
 }
-.kit > div > p {
-  margin-top: 24px;
-  font-size: 18px;
+.field {
+  margin-top: clamp(22px, 2.4vw, 32px);
+}
+.field table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.field .cs {
+  width: 22%;
+}
+.field .cw {
+  width: 35%;
+}
+.field thead th {
+  font-size: 16px;
+  font-weight: 600;
+  padding-bottom: 2px;
+  text-align: center;
+  white-space: nowrap;
+}
+.field thead small {
+  display: block;
+  font-size: 14px;
   font-weight: 400;
-  line-height: 1.5;
+  color: var(--nsoft);
+}
+.field .kind th {
+  padding: 0 6px 8px;
+  color: var(--nsoft);
+  font-size: 15px;
+  font-weight: 400;
+}
+.field .kind span {
+  display: block;
+  border-bottom: 1px solid rgba(240, 236, 225, 0.4);
+  padding-bottom: 4px;
+}
+.field tbody th {
+  text-align: left;
+  font-size: 20px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+.field .gr th {
+  height: 40px;
+  padding-bottom: 6px;
+  vertical-align: bottom;
+  font-size: 16px;
+  font-weight: 400;
   letter-spacing: 0;
+  color: var(--nsoft);
+}
+.field tbody tr:not(.gr) {
+  border-top: 1px solid rgba(240, 236, 225, 0.16);
+}
+.field tbody td {
+  height: 44px;
+  padding: 0;
+  text-align: center;
+}
+.field .did2 {
+  text-align: left;
+  color: var(--nsoft);
+  font-size: 18px;
+  line-height: 1.25;
+  padding-right: 16px;
+}
+.dot {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+}
+.dot i {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--wheat);
+  box-shadow: 0 0 18px 3px rgba(255, 217, 130, 0.26);
+  transition:
+    transform 0.2s var(--ease),
+    box-shadow 0.2s;
+}
+.dot b {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+button.dot.on i {
+  box-shadow:
+    0 0 0 4px #2a3048,
+    0 0 0 6px var(--wheat);
+}
+button.dot:not(.on):hover i {
+  transform: scale(1.2);
+}
+.also {
+  margin-top: 26px;
+  max-width: none;
+  color: var(--nsoft);
+}
+.places,
+.hint.slim {
+  display: none;
+}
+.places details {
+  border-top: 1px solid rgba(240, 236, 225, 0.18);
+}
+.places details:last-child {
+  border-bottom: 1px solid rgba(240, 236, 225, 0.18);
+}
+.places summary {
+  display: grid;
+  grid-template-columns: 1fr auto 14px;
+  gap: 2px 12px;
+  align-items: center;
+  padding: 11px 2px 11px 0;
+  cursor: pointer;
+  list-style: none;
+}
+.places summary::-webkit-details-marker {
+  display: none;
+}
+.places summary b {
+  font-size: 19px;
+  font-weight: 650;
+}
+.places summary b::before {
+  content: '';
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  margin-right: 10px;
+  border-radius: 50%;
+  background: var(--wheat);
+  box-shadow: 0 0 14px 3px rgba(255, 217, 130, 0.3);
+}
+.places small {
+  font-size: 15px;
+  color: var(--nsoft);
+}
+.places summary::after {
+  content: '';
+  grid-area: 1 / 3;
+  justify-self: end;
+  width: 9px;
+  height: 9px;
+  margin-top: -5px;
+  border: solid var(--nsoft);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.places [open] > summary::after {
+  margin-top: 5px;
+  transform: rotate(225deg);
+}
+.places summary span {
+  grid-column: 1 / -1;
+  padding-left: 21px;
+  font-size: 17px;
+  line-height: 1.35;
+  color: var(--nsoft);
+}
+.places [open] > summary span {
+  display: none;
+}
+.places dl {
+  display: grid;
+  gap: 10px;
+  padding: 0 0 14px 21px;
+}
+.places dt {
+  font-weight: 600;
+}
+.places dd {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.35;
+  color: var(--nsoft);
+}
+@media (max-width: 1160px) {
+  .field .cs {
+    width: 21%;
+  }
+  .field .cw {
+    width: 28%;
+  }
+  .field thead th {
+    font-size: 14px;
+  }
+  .field thead small {
+    font-size: 12.5px;
+  }
 }
 .cert {
   margin-top: 40px;
@@ -2071,8 +2219,28 @@ dialog::backdrop {
   .trio .dr {
     height: auto;
   }
-  .kit {
-    grid-template-columns: minmax(0, 1fr);
+  /* on a phone: the places, each with its skills, and the proof one tap away */
+  .field table,
+  .hint.wide {
+    display: none;
+  }
+  .places,
+  .hint.slim {
+    display: block;
+  }
+  .hint {
+    margin-top: 8px;
+  }
+  .field {
+    margin-top: 18px;
+  }
+  .also {
+    margin-top: 20px;
+    font-size: 16px;
+  }
+  .cert {
+    margin-top: 14px;
+    font-size: 16px;
   }
   .story.big {
     grid-template-columns: minmax(0, 1fr);

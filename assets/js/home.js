@@ -132,6 +132,19 @@
     b.setAttribute('aria-checked', on);
     b.lastElementChild.textContent = 'New feature: ' + (on ? 'on' : 'off');
   };
+  // skills: pick a light, and its row says what I did there
+  all('button.dot').forEach((d) => {
+    const row = d.closest('tr'),
+      tell = () => {
+        row.querySelectorAll('.dot').forEach((x) => {
+          x.classList.toggle('on', x === d);
+          x.setAttribute('aria-pressed', x === d);
+        });
+        row.querySelector('.did2').textContent = d.dataset.t;
+      };
+    d.onclick = tell;
+    d.onpointerenter = (e) => e.pointerType === 'mouse' && tell();
+  });
   // the same test as water.ts
   const box = $('#try'),
     pipe = () => {
