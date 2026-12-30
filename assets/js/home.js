@@ -108,13 +108,24 @@
     { threshold: 0.6 },
   );
   pi.observe($('.pads'));
-  all('.seg2 button').forEach(
-    (b) =>
-      (b.onclick = () => {
-        $('.knot').classList.toggle('b', b.dataset.k === 'b');
-        all('.seg2 button').forEach((x) => x.setAttribute('aria-pressed', x === b));
-      }),
-  );
+  const knot = $('.knot'),
+    layers = (k) => {
+      knot.classList.toggle('b', k === 'b');
+      all('.seg2 button').forEach((x) => x.setAttribute('aria-pressed', x.dataset.k === k));
+    };
+  all('.seg2 button').forEach((b) => (b.onclick = () => layers(b.dataset.k)));
+  if (!calm) {
+    layers('b');
+    const ki = new IntersectionObserver(
+      (es) => {
+        if (!es[0].isIntersecting) return;
+        ki.disconnect();
+        setTimeout(() => layers('a'), 1400);
+      },
+      { threshold: 0.6 },
+    );
+    ki.observe(knot);
+  }
   $('#flag').onclick = (e) => {
     const b = e.currentTarget,
       on = b.getAttribute('aria-checked') !== 'true';
@@ -146,6 +157,7 @@
   // the sun follows the reader; the tractor follows the road
   const sun = $('#sun'),
     tr = $('#tr'),
+    tr0 = $('#tr0'),
     road = $('.road'),
     dusk = $('#dusk'),
     clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -153,7 +165,9 @@
     const h = document.documentElement,
       p = scrollY / Math.max(1, h.scrollHeight - innerHeight);
     sun.style.transform = `translateX(${p * (innerWidth - 18)}px)`;
+    sun.classList.toggle('up', scrollY > 30);
     sun.classList.toggle('moon', dusk.getBoundingClientRect().bottom < 120);
+    if (!calm && scrollY < innerHeight * 1.2) tr0.style.transform = `translateX(${scrollY * 0.9}px)`;
     const r = road.getBoundingClientRect(),
       wide = innerWidth > 860,
       k = calm ? 1 : clamp(wide ? (innerHeight * 0.92 - r.top) / (innerHeight * 0.62) : (innerHeight * 0.62 - r.top) / r.height, 0, 1);
@@ -162,6 +176,10 @@
   addEventListener('scroll', move, { passive: true });
   addEventListener('resize', move);
   move();
+  // one switch at a time: the small one in the bar waits until the big one is gone
+  new IntersectionObserver((es) => $('.top').classList.toggle('quiet', es[0].isIntersecting), { rootMargin: '-56px 0px 0px' }).observe(
+    $('.side.lg'),
+  );
   // the 60-second tour borrows its pictures from the page
   const tour = $('#tour'),
     steps = $('#tour-steps'),
@@ -218,23 +236,23 @@
       {
         pic: () => copy('#ipad .race'),
         h: 'From 17 seconds to 4',
-        p: "Nutrien's farm planning app was slow to load on low-memory iPads. I fixed it with list virtualization, React render fixes and faster GraphQL calls.",
+        p: "Nutrien's farm planning app was slow to load on low-memory iPads. I profiled it, then fixed it with memo, list virtualization and faster GraphQL calls.",
         to: 'speed',
         more: 'Watch both load',
       },
       {
-        pic: () => copy('.knot'),
+        pic: () => copy('.knot').replace('knot b', 'knot'),
         h: 'Auto-save, rebuilt',
-        p: 'Bugs kept setting each other off through tangled React state. I made the case for a rewrite and shipped it on time. Recurring bugs fell from 7+ a week to 1 or 2.',
+        p: "One lost edit or wrong total could cost us people's trust in the new app. I made the case for a rewrite in strict layers and shipped it on time. Recurring bugs fell from 7+ a week to 1 or 2.",
         to: 'autosave',
         more: 'See before and after',
       },
       {
-        pic: () => copy('.flow svg'),
+        pic: () => copy('#week').replace('week flat', 'week'),
         h: '150 million records a day',
-        p: 'At John Deere I built PySpark and Hadoop pipelines with integrity checks. At least five teams used what came out.',
-        to: 'pipe',
-        more: 'See the pipeline',
+        p: 'At John Deere I built PySpark and Hadoop pipelines, then matched the servers to the weekly load. That saved about $20K a week in peak season.',
+        to: 'servers',
+        more: 'See the week',
       },
       {
         pic: () => pic('cribcheck-crack', 'A crack in a wall', 'whole'),
